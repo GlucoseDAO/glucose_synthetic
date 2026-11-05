@@ -1,0 +1,1536 @@
+{
+  "evaluation_kind": "fresh strict past-only checkpoint inference",
+  "date": "2026-11-05",
+  "models": [
+    {
+      "label": "real",
+      "protocol": "strict past-only; 288-step history; state reset at every origin",
+      "origins": 3013,
+      "people": 88,
+      "mard": 19.245550420686637,
+      "mae_mgdl": 30.19930269771187,
+      "mard_by_horizon": {
+        "30": 10.808872542976225,
+        "60": 18.51056497656787,
+        "90": 22.797650419000536,
+        "120": 24.865113744201917
+      },
+      "weights_sha256": "99a95b63a630bdb595b68a8d1e129f0268f1eb14e5e3a2fd2da70782b7dba1e9",
+      "windows_sha256": "085b1e9b5d8cb57c0829672689b569bc3e7301864461ff9f4737b34b8c87f106",
+      "checkpoint_bundle_sha256": {
+        "best_model.pt": "99a95b63a630bdb595b68a8d1e129f0268f1eb14e5e3a2fd2da70782b7dba1e9",
+        "scalers.json": "0ead6987e6706aeeece548cfea134cae7f28db675ea54634cc17ee4484e2aeb2",
+        "tuning_meta.json": "ba0e25c8efe3d3e0f871ddc43c2b7fe0b49462ff1030e0f145037082d044f337",
+        "best_info.json": "ca9016b8d5ade6ad70c2ee392d48fc3049a96a6d006b9e5e2950306a3eea2b89"
+      },
+      "architecture_source_sha256": "76755c96fae424b1824307301dd3c001c8ca7e1c3008c5432f80c1c02a37cde0",
+      "forecasting_commit": "76cbbc9c0b8b95d3c21e3c81a6b75d26894ac093",
+      "device": "cuda",
+      "batch_size": 32,
+      "torch_version": "2.10.0+cu128",
+      "inference_dtype": "float32",
+      "paired_mard_vs_baseline": {
+        "right_minus_left": 0.0,
+        "people": 88,
+        "estimand": "origin-weighted paired mean",
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "seed": 42,
+        "repeats": 2000
+      },
+      "routes": {
+        "carbs_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.7806173249253237,
+          "mean_change_120min_mgdl": 21.812742304809856,
+          "mean_curve_mgdl": [
+            -0.5694017533721063,
+            0.09079003294480428,
+            0.751123711313475,
+            1.7565645723694232,
+            3.3373890094016425,
+            6.4512209849542765,
+            9.56520981888339,
+            12.09315300051097,
+            14.309051879568825,
+            18.468103091660584,
+            20.681454261908925,
+            20.996264455486997,
+            21.02344160842769,
+            21.020904611916073,
+            20.847241825492446,
+            20.775569230822523,
+            20.399168112647523,
+            20.030132205075613,
+            19.984892222559257,
+            20.093508043361982,
+            20.295744342974874,
+            20.85710440178943,
+            21.435735701881608,
+            21.812742304809856
+          ],
+          "mean_response_ci": {
+            "right_minus_left": 21.812744140625,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              17.898867020543864,
+              25.429968687799022
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": 0.0,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": 0.0,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        },
+        "carbs_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.8058413541320942,
+          "mean_change_120min_mgdl": 15.656615338608786,
+          "mean_curve_mgdl": [
+            0.5336313725625642,
+            1.4146726629166677,
+            2.2367452044760787,
+            3.058368538528275,
+            3.945087327776737,
+            4.81720071736262,
+            5.51321311239147,
+            6.313723466976354,
+            7.247765360976864,
+            8.598409621691015,
+            9.908608422341079,
+            11.08773613419202,
+            11.909617050834324,
+            12.666701766608206,
+            13.43535792151045,
+            13.986201233457102,
+            14.291688485435184,
+            14.587020308085942,
+            14.896409566165836,
+            15.015836558071355,
+            15.169830810972277,
+            15.410188280543021,
+            15.611646390776281,
+            15.656615338608786
+          ],
+          "mean_response_ci": {
+            "right_minus_left": 15.656615257263184,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              14.06663401153494,
+              17.166263545999275
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": 0.0,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": 0.0,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        },
+        "bolus_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.7534019249917027,
+          "mean_change_120min_mgdl": -21.088104783598467,
+          "mean_curve_mgdl": [
+            1.6307881504366495,
+            2.912661417275222,
+            4.979711090098019,
+            5.7562439567497545,
+            6.302045589817983,
+            6.558938000790115,
+            4.227796393140305,
+            2.7796527521973466,
+            0.6517334465485176,
+            -1.702524378890814,
+            -4.4422334306389635,
+            -9.007307374829514,
+            -12.383698461540822,
+            -14.881645671086101,
+            -16.944749708710578,
+            -17.985628773119217,
+            -19.29938270576444,
+            -19.51210383564936,
+            -19.332334244959466,
+            -20.400508838201574,
+            -20.262216486964082,
+            -20.613974605728693,
+            -20.64481931408497,
+            -21.088104783598467
+          ],
+          "mean_response_ci": {
+            "right_minus_left": -21.088104248046875,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -24.718466363491046,
+              -17.660960147953947
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": 0.0,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": 0.0,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.8771988051775639,
+          "mean_change_120min_mgdl": -23.481856490779943,
+          "mean_curve_mgdl": [
+            -1.1264744583570478,
+            -3.029431530141846,
+            -5.618876969659997,
+            -7.790428947856408,
+            -10.392704844989137,
+            -13.221941546906358,
+            -15.858438003747676,
+            -18.103317180979186,
+            -20.16075069833902,
+            -22.160596011288728,
+            -23.61982925192209,
+            -25.082584546959918,
+            -25.91409219336043,
+            -26.35809809940818,
+            -27.024408574045754,
+            -27.035136530813173,
+            -26.955959492255158,
+            -26.543133901196622,
+            -26.09664989285322,
+            -25.619582593065143,
+            -25.09392790188237,
+            -24.553422966471867,
+            -23.93771907098658,
+            -23.481856490779943
+          ],
+          "mean_response_ci": {
+            "right_minus_left": -23.481855392456055,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -25.4838491109452,
+              -21.639559796589705
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": 0.0,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": 0.0,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        }
+      },
+      "meal_bolus_offset": true,
+      "origin_order_sha256": "44fb08c357d1534afe3837d26ad4e5920b2113f04aff842a6ccb71e15dffd8a2",
+      "source_predictions_sha256": "5fa496386edb814c31e92b78a96581941790d927335d9c90b672f9851918599f"
+    },
+    {
+      "label": "synthetic_realval",
+      "protocol": "strict past-only; 288-step history; state reset at every origin",
+      "origins": 3013,
+      "people": 88,
+      "mard": 23.000997973177498,
+      "mae_mgdl": 33.924477370522006,
+      "mard_by_horizon": {
+        "30": 13.222594191704395,
+        "60": 22.364032890742166,
+        "90": 27.394982221679953,
+        "120": 29.022382588583497
+      },
+      "weights_sha256": "29912d05ac5571ec826e2d52bb94eae94fb859468ef77c722b734454f502013d",
+      "windows_sha256": "085b1e9b5d8cb57c0829672689b569bc3e7301864461ff9f4737b34b8c87f106",
+      "checkpoint_bundle_sha256": {
+        "best_model.pt": "29912d05ac5571ec826e2d52bb94eae94fb859468ef77c722b734454f502013d",
+        "scalers.json": "812f0bce9efd92961d4017f2dcd454123a3223d27b1abf5af02a9d13e8a30d8a",
+        "tuning_meta.json": "edc0a900b2c670c35f9fb8880d83246628b4d308c0c0cf3aec91fb633e57c249",
+        "best_info.json": "1743ce0750ef1e5af78e797b4f52dfc66a8b28e4cda8bf64c9b1b8b249957b59"
+      },
+      "architecture_source_sha256": "76755c96fae424b1824307301dd3c001c8ca7e1c3008c5432f80c1c02a37cde0",
+      "forecasting_commit": "76cbbc9c0b8b95d3c21e3c81a6b75d26894ac093",
+      "device": "cuda",
+      "batch_size": 32,
+      "torch_version": "2.10.0+cu128",
+      "inference_dtype": "float32",
+      "paired_mard_vs_baseline": {
+        "right_minus_left": 3.7554475524908653,
+        "people": 88,
+        "estimand": "origin-weighted paired mean",
+        "ci95": [
+          3.191519693255299,
+          4.3550654331860015
+        ],
+        "seed": 42,
+        "repeats": 2000
+      },
+      "routes": {
+        "carbs_at_origin": {
+          "sign": true,
+          "dose": false,
+          "share_right_sign_120min": 0.8310653833388649,
+          "mean_change_120min_mgdl": 18.150160626482023,
+          "mean_curve_mgdl": [
+            -0.8300121027569497,
+            -0.6297616284430878,
+            -0.6781167373125473,
+            -0.557424854844502,
+            0.9375535070480716,
+            4.470816837922308,
+            8.437882016672868,
+            12.011515730368194,
+            16.404945241862897,
+            20.607642786866045,
+            24.43349089877296,
+            27.50277764782176,
+            29.343344154446537,
+            30.655927273825952,
+            31.597908421366704,
+            30.889958620625322,
+            29.370898335707217,
+            27.652019303224034,
+            26.017304470797846,
+            24.604916674806713,
+            22.528448719539952,
+            21.16034077221161,
+            19.75402208360532,
+            18.150160626482023
+          ],
+          "mean_response_ci": {
+            "right_minus_left": 18.150161743164062,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              16.636859839013464,
+              19.622371357595462
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": -3.6625816822052,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -6.734485785525453,
+              -0.3189290859799255
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": 0.05044805841354132,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.017452818835606544,
+              0.0858371092543301
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        },
+        "carbs_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.9462329903750415,
+          "mean_change_120min_mgdl": 33.62212583894473,
+          "mean_curve_mgdl": [
+            3.2684261627146625,
+            6.235244847198598,
+            10.010746560538285,
+            15.311456349218085,
+            20.51100131344091,
+            25.428982674857924,
+            29.69612438481708,
+            33.20265505917635,
+            37.25169513853056,
+            40.10404976238019,
+            41.98310694297287,
+            43.70009757749986,
+            44.93162966961486,
+            46.174016555598755,
+            46.846400796793404,
+            45.991617603472925,
+            45.377109024954365,
+            44.439326103050924,
+            42.863987738770426,
+            41.42356963842919,
+            39.038707582490844,
+            37.40618958142442,
+            35.580352526189,
+            33.62212583894473
+          ],
+          "mean_response_ci": {
+            "right_minus_left": 33.622127532958984,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              32.2196836745278,
+              35.124951657387456
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": 17.96550941467285,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              16.685160605565414,
+              19.323448715312647
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": 0.14039163624294723,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.11864730002331499,
+              0.1638905713321884
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.8964487222037836,
+          "mean_change_120min_mgdl": -32.53679684076521,
+          "mean_curve_mgdl": [
+            0.6904819803779164,
+            1.4049136367225583,
+            2.9987508911173326,
+            4.057851789482717,
+            5.408516339119431,
+            6.151578810141405,
+            6.391420830930146,
+            6.280011832575603,
+            5.711746932421259,
+            4.790668715443122,
+            3.4060051022595124,
+            1.3961955075876442,
+            -0.9778008003627348,
+            -2.456522080971876,
+            -4.664308548606672,
+            -8.813166148948227,
+            -11.466964525437378,
+            -14.617193640485144,
+            -19.039172562815367,
+            -23.22550078479705,
+            -27.13917785350801,
+            -29.003314706047153,
+            -31.00043894593359,
+            -32.53679684076521
+          ],
+          "mean_response_ci": {
+            "right_minus_left": -32.53679656982422,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -35.33691379575223,
+              -29.71585876708188
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": -11.448691368103027,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -13.271599677000653,
+              -9.583571728561155
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": 0.143046797212081,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.11865746260177443,
+              0.16901492287055667
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.9777630268835048,
+          "mean_change_120min_mgdl": -53.512115732285416,
+          "mean_curve_mgdl": [
+            -0.6557911437015932,
+            -1.5880301684744524,
+            -4.455484238962299,
+            -5.7682303812588485,
+            -7.695780191000537,
+            -10.778565985081087,
+            -14.10940224159765,
+            -16.787908420505772,
+            -19.97094242825209,
+            -23.30931755098203,
+            -26.32584705204019,
+            -29.454151985596233,
+            -32.24851773056603,
+            -34.54197310307396,
+            -37.37705627438874,
+            -40.60788081596747,
+            -42.660080065254036,
+            -44.5502532661614,
+            -46.68245132488544,
+            -48.58186668238686,
+            -50.562351632466395,
+            -51.6264202918003,
+            -52.670270916456566,
+            -53.512115732285416
+          ],
+          "mean_response_ci": {
+            "right_minus_left": -53.512115478515625,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -56.4216028369639,
+              -50.40228037822029
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": -30.03026008605957,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -31.880040296630703,
+              -28.103868204857104
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": 0.10056422170594093,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.08435385258644287,
+              0.1174829813059218
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        }
+      },
+      "meal_bolus_offset": true,
+      "origin_order_sha256": "44fb08c357d1534afe3837d26ad4e5920b2113f04aff842a6ccb71e15dffd8a2",
+      "source_predictions_sha256": "ffe30ebdaa73cb47d999c45d706611a233fae1eb073fbc0a748584b95752d38a"
+    },
+    {
+      "label": "synthetic_tail",
+      "protocol": "strict past-only; 288-step history; state reset at every origin",
+      "origins": 3013,
+      "people": 88,
+      "mard": 25.462681668711305,
+      "mae_mgdl": 36.65324514536536,
+      "mard_by_horizon": {
+        "30": 15.208599584189416,
+        "60": 24.980565201010798,
+        "90": 30.096442359795155,
+        "120": 31.565119529849852
+      },
+      "weights_sha256": "baacae54b66934b39d64f101ff85ac439a50f22e070bdab6f381ce224d5f515a",
+      "windows_sha256": "085b1e9b5d8cb57c0829672689b569bc3e7301864461ff9f4737b34b8c87f106",
+      "checkpoint_bundle_sha256": {
+        "best_model.pt": "baacae54b66934b39d64f101ff85ac439a50f22e070bdab6f381ce224d5f515a",
+        "scalers.json": "f29b3a66a895b937b2c816a8229468461178201cf8ba0ae06381a6297f04c0e5",
+        "tuning_meta.json": "45e56401e58dbaa08bb19110f7c082589438f0c6690792f9fc9b3fec80f7b2d0",
+        "best_info.json": "410d1f29ed51c7d637b7810defa79ffadff865d69d590b73149f5156e1957e7b"
+      },
+      "architecture_source_sha256": "76755c96fae424b1824307301dd3c001c8ca7e1c3008c5432f80c1c02a37cde0",
+      "forecasting_commit": "76cbbc9c0b8b95d3c21e3c81a6b75d26894ac093",
+      "device": "cuda",
+      "batch_size": 32,
+      "torch_version": "2.10.0+cu128",
+      "inference_dtype": "float32",
+      "paired_mard_vs_baseline": {
+        "right_minus_left": 6.217131248024667,
+        "people": 88,
+        "estimand": "origin-weighted paired mean",
+        "ci95": [
+          5.3494489636639155,
+          7.145057567769804
+        ],
+        "seed": 42,
+        "repeats": 2000
+      },
+      "routes": {
+        "carbs_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.7597079322933953,
+          "mean_change_120min_mgdl": 21.73740409625712,
+          "mean_curve_mgdl": [
+            -1.0755710025740508,
+            -2.088747744302278,
+            -1.6838162862459292,
+            0.9161613507402169,
+            4.565343513070963,
+            9.390232306479458,
+            14.741574201004632,
+            20.625141086825256,
+            26.797085023583108,
+            31.675119146175494,
+            35.896766382794105,
+            39.43585440822111,
+            42.17012766354748,
+            43.90743320691716,
+            44.495801514816414,
+            43.820789508078924,
+            42.82322769089074,
+            41.06006415943509,
+            38.46560907474674,
+            35.62309326921394,
+            31.841247490225463,
+            28.63196830357027,
+            25.06571497823802,
+            21.73740409625712
+          ],
+          "mean_response_ci": {
+            "right_minus_left": 21.737403869628906,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              19.02848691256134,
+              24.56402217218494
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": -0.07533816993236542,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -2.739273235628828,
+              2.624740135779925
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": -0.02090939263192831,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -0.052512801798569986,
+              0.010894052709793501
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        },
+        "carbs_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.9561898440092931,
+          "mean_change_120min_mgdl": 56.23542780833429,
+          "mean_curve_mgdl": [
+            3.39245508740283,
+            8.684172764830995,
+            15.362378574628352,
+            22.740488279629417,
+            29.008484148797187,
+            34.04705989697111,
+            39.02312564818202,
+            43.10251643133053,
+            47.17853509552883,
+            50.8146977264779,
+            54.3613122167122,
+            57.15661332934076,
+            59.2260344942424,
+            61.064622035186396,
+            62.25537132037822,
+            62.69082899628547,
+            62.96830430966139,
+            62.76447422750519,
+            62.326232023900666,
+            61.77867377654999,
+            60.54527241187439,
+            59.53704960085884,
+            57.94804167597151,
+            56.23542780833429
+          ],
+          "mean_response_ci": {
+            "right_minus_left": 56.23542785644531,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              53.42970306313006,
+              59.07879161079215
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": 40.57881546020508,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              38.42927084663459,
+              42.8978518028897
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": 0.15034848987719882,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.12572511452715904,
+              0.17711337754187292
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        },
+        "bolus_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.7673415200796548,
+          "mean_change_120min_mgdl": -31.715616681351836,
+          "mean_curve_mgdl": [
+            1.8544460085195598,
+            3.3162388743018534,
+            7.811430271780456,
+            11.372976858276408,
+            15.003026660320334,
+            18.802704334733814,
+            21.05102994977696,
+            23.214894519784384,
+            23.841943337598433,
+            23.396404343588266,
+            21.827826572422012,
+            19.040304518837964,
+            15.205004558189739,
+            11.431527466620475,
+            7.317274839981742,
+            3.1718308733342853,
+            -1.5527752984848049,
+            -6.3002079907660065,
+            -10.92779450934075,
+            -15.420791037882676,
+            -20.711245634608833,
+            -24.892562996617116,
+            -28.646367864675234,
+            -31.715616681351836
+          ],
+          "mean_response_ci": {
+            "right_minus_left": -31.715618133544922,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -36.34428575293305,
+              -27.11775367830626
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": -10.627511978149414,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -13.037745340517699,
+              -8.14901294279346
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": 0.013939595087952207,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -0.007337569313227866,
+              0.03461281436178626
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.9462329903750415,
+          "mean_change_120min_mgdl": -55.45967666532287,
+          "mean_curve_mgdl": [
+            1.304345406609202,
+            3.2982234986485968,
+            4.292770245207373,
+            4.1109609075293685,
+            2.740734682738326,
+            0.6546392887088891,
+            -2.062121689141568,
+            -5.632872998971619,
+            -9.8316343847478,
+            -13.620706486061012,
+            -17.674834139039262,
+            -21.83539689232098,
+            -26.162544088430117,
+            -30.31982135424533,
+            -33.743551918331114,
+            -37.03158621814929,
+            -40.09165643134309,
+            -42.99729838657727,
+            -45.715979070628634,
+            -48.23446048125056,
+            -50.55238590563329,
+            -52.53864119814909,
+            -54.249271635909516,
+            -55.45967666532287
+          ],
+          "mean_response_ci": {
+            "right_minus_left": -55.45967483520508,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -59.13518755028788,
+              -51.96904463303052
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": -31.977819442749023,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -34.26366971421967,
+              -29.673341998285206
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": 0.0690341851974776,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.05410549617053029,
+              0.08381717682135438
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        }
+      },
+      "meal_bolus_offset": true,
+      "origin_order_sha256": "44fb08c357d1534afe3837d26ad4e5920b2113f04aff842a6ccb71e15dffd8a2",
+      "source_predictions_sha256": "999054fb141d000b1e87e0dab9bd172f744e31bc99aff2945282cdfbf3e7aa1f"
+    },
+    {
+      "label": "finetune_tail",
+      "protocol": "strict past-only; 288-step history; state reset at every origin",
+      "origins": 3013,
+      "people": 88,
+      "mard": 19.271490587597786,
+      "mae_mgdl": 30.75392942495058,
+      "mard_by_horizon": {
+        "30": 10.913110032051,
+        "60": 18.50728922749357,
+        "90": 22.78274829179073,
+        "120": 24.882814799055847
+      },
+      "weights_sha256": "af0d838090b324da8486746303ec630359a53b7ed88f20c51370f498914efbad",
+      "windows_sha256": "085b1e9b5d8cb57c0829672689b569bc3e7301864461ff9f4737b34b8c87f106",
+      "checkpoint_bundle_sha256": {
+        "best_model.pt": "af0d838090b324da8486746303ec630359a53b7ed88f20c51370f498914efbad",
+        "scalers.json": "0ead6987e6706aeeece548cfea134cae7f28db675ea54634cc17ee4484e2aeb2",
+        "tuning_meta.json": "05b76d92be5502fe07aa54efcdd21d498e05c7e72461629fa5a9aa2948ddf057",
+        "best_info.json": "1231a26f11193c28f2fa0eb5c7eea27c15a5542d6e41f4f2ebed6c3b82b6a343"
+      },
+      "architecture_source_sha256": "76755c96fae424b1824307301dd3c001c8ca7e1c3008c5432f80c1c02a37cde0",
+      "forecasting_commit": "76cbbc9c0b8b95d3c21e3c81a6b75d26894ac093",
+      "device": "cuda",
+      "batch_size": 32,
+      "torch_version": "2.10.0+cu128",
+      "inference_dtype": "float32",
+      "paired_mard_vs_baseline": {
+        "right_minus_left": 0.025940166911146582,
+        "people": 88,
+        "estimand": "origin-weighted paired mean",
+        "ci95": [
+          -0.21890628226191933,
+          0.26306960170745597
+        ],
+        "seed": 42,
+        "repeats": 2000
+      },
+      "routes": {
+        "carbs_at_origin": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.6342515765018254,
+          "mean_change_120min_mgdl": 10.122859076174873,
+          "mean_curve_mgdl": [
+            -2.2745798138182622,
+            -4.39134035259238,
+            -4.783342296247105,
+            -3.430747428764903,
+            -2.02793292511827,
+            -0.9036222521822752,
+            0.3988366479933796,
+            2.224728394061119,
+            3.7995746642934733,
+            5.523189076228352,
+            6.940807391906394,
+            7.704292648067278,
+            8.60639822953886,
+            9.260799965666966,
+            9.74821694997945,
+            10.084983895317961,
+            10.279918079395213,
+            9.970246879357338,
+            9.631145163307227,
+            9.697434422505324,
+            10.26816734316497,
+            10.569910295690923,
+            10.201803565064894,
+            10.122859076174873
+          ],
+          "mean_response_ci": {
+            "right_minus_left": 10.122859954833984,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              7.063751145307122,
+              13.037045499381717
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": -11.6898832321167,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -12.817914935491126,
+              -10.459985538815548
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": -0.14636574842349817,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -0.16913151353620995,
+              -0.12558094610581172
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        },
+        "carbs_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.8171257882509128,
+          "mean_change_120min_mgdl": 15.18607516562547,
+          "mean_curve_mgdl": [
+            0.9611028702283594,
+            2.1901154364615314,
+            3.3390834731118764,
+            4.666315143938442,
+            5.718570344597645,
+            6.498787299762958,
+            7.09155026172191,
+            8.091619214938797,
+            8.706294058170819,
+            9.234772356491012,
+            9.730372836255093,
+            10.026426283022593,
+            10.343061488291136,
+            10.724509529445482,
+            11.043112775395567,
+            11.589320043848078,
+            12.260499291431062,
+            12.830856247277422,
+            13.367258519458487,
+            14.114402612736168,
+            14.5590307765572,
+            15.101686683399038,
+            15.186836283190322,
+            15.18607516562547
+          ],
+          "mean_response_ci": {
+            "right_minus_left": 15.186075210571289,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              13.393001240875783,
+              16.879363548464575
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": -0.4705401659011841,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -1.253937502425206,
+              0.32345191950909435
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": 0.011284434118818453,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -0.003941236597362909,
+              0.026426326866586903
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.8211085297046133,
+          "mean_change_120min_mgdl": -25.43645165522867,
+          "mean_curve_mgdl": [
+            0.774898740487996,
+            1.214086464857525,
+            1.3697841187232442,
+            1.1465948201713474,
+            0.8228522641612096,
+            -0.5908653216230644,
+            -6.094763283867239,
+            -8.917256954457725,
+            -10.941008990997101,
+            -14.154542702675815,
+            -16.605911382123793,
+            -18.806486006318,
+            -20.937975798340048,
+            -21.82803921489038,
+            -22.880046435538773,
+            -23.855552501786082,
+            -24.839109211556746,
+            -25.81068945706504,
+            -26.232496850956647,
+            -26.37944275336609,
+            -26.05915849738211,
+            -25.817065929282435,
+            -25.757869198834268,
+            -25.43645165522867
+          ],
+          "mean_response_ci": {
+            "right_minus_left": -25.436452865600586,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -28.3053927798205,
+              -22.613703470992085
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": -4.348346710205078,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -5.271904282686435,
+              -3.2939216097475317
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": 0.06770660471291072,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.054215752647197135,
+              0.08240318770854109
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.8914702953866578,
+          "mean_change_120min_mgdl": -24.76852263036931,
+          "mean_curve_mgdl": [
+            -0.13190104943195372,
+            -1.1602217455540154,
+            -3.304474912606083,
+            -5.17508354782069,
+            -8.021768538927343,
+            -11.140946876634763,
+            -14.186359535923758,
+            -16.88760450295424,
+            -18.315833299056344,
+            -20.254306441242814,
+            -21.888059290706458,
+            -23.193658996490875,
+            -24.52138528402881,
+            -25.678314100101545,
+            -26.147414012798787,
+            -26.451876078497087,
+            -26.59078288339437,
+            -26.410218051134294,
+            -26.09229053582142,
+            -25.699080226985554,
+            -25.36695929045223,
+            -25.12568950937944,
+            -25.03644212076445,
+            -24.76852263036931
+          ],
+          "mean_response_ci": {
+            "right_minus_left": -24.768524169921875,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -26.606105326472445,
+              -22.936150288047106
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": -1.2866661548614502,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -2.006820794892531,
+              -0.5885258819070494
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": 0.014271490209093926,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              0.0028978189524254553,
+              0.02661878131868428
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        }
+      },
+      "meal_bolus_offset": false,
+      "origin_order_sha256": "44fb08c357d1534afe3837d26ad4e5920b2113f04aff842a6ccb71e15dffd8a2",
+      "source_predictions_sha256": "ff197d81c3b9f0f0008c9a491fb1b9f6c8d373a461038a4966e14fa2c7bc560c"
+    },
+    {
+      "label": "finetune_realval",
+      "protocol": "strict past-only; 288-step history; state reset at every origin",
+      "origins": 3013,
+      "people": 88,
+      "mard": 19.613890963233903,
+      "mae_mgdl": 31.162418573115538,
+      "mard_by_horizon": {
+        "30": 11.090435918769249,
+        "60": 18.813045817556308,
+        "90": 23.201935515694007,
+        "120": 25.35014660091604
+      },
+      "weights_sha256": "eca9bb9ead3ed34a46ea20cdb345e53833f2cd6ba11313682a59c210b11e2fb3",
+      "windows_sha256": "085b1e9b5d8cb57c0829672689b569bc3e7301864461ff9f4737b34b8c87f106",
+      "checkpoint_bundle_sha256": {
+        "best_model.pt": "eca9bb9ead3ed34a46ea20cdb345e53833f2cd6ba11313682a59c210b11e2fb3",
+        "scalers.json": "0ead6987e6706aeeece548cfea134cae7f28db675ea54634cc17ee4484e2aeb2",
+        "tuning_meta.json": "4a8586b9dd222c21b0df99e2f7ce10284f310d1b2870a5ec05f50727fd7462d7",
+        "best_info.json": "3260a534e57d51f37e581804775112fb990d04fbe76aa9eb4c6508f77a0da55e"
+      },
+      "architecture_source_sha256": "76755c96fae424b1824307301dd3c001c8ca7e1c3008c5432f80c1c02a37cde0",
+      "forecasting_commit": "76cbbc9c0b8b95d3c21e3c81a6b75d26894ac093",
+      "device": "cuda",
+      "batch_size": 32,
+      "torch_version": "2.10.0+cu128",
+      "inference_dtype": "float32",
+      "paired_mard_vs_baseline": {
+        "right_minus_left": 0.3683405425472641,
+        "people": 88,
+        "estimand": "origin-weighted paired mean",
+        "ci95": [
+          0.12692488844106575,
+          0.6149605512462677
+        ],
+        "seed": 42,
+        "repeats": 2000
+      },
+      "routes": {
+        "carbs_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.7719880517756389,
+          "mean_change_120min_mgdl": 17.53083529062458,
+          "mean_curve_mgdl": [
+            -0.23876508731126705,
+            -0.3129888155355115,
+            0.523214927037768,
+            2.825504076350301,
+            4.702666910945716,
+            6.885860820406899,
+            9.28678370898956,
+            11.71243383747535,
+            14.198506825950666,
+            16.16307463014478,
+            17.247688106077277,
+            17.689620546277006,
+            17.71138974989604,
+            17.910163481845597,
+            18.052008645620766,
+            18.03797777886807,
+            17.636004116540725,
+            17.33284732933817,
+            17.098242277644854,
+            17.310997703088862,
+            17.550929730729017,
+            17.866760929992655,
+            17.64315923519242,
+            17.53083529062458
+          ],
+          "mean_response_ci": {
+            "right_minus_left": 17.530834197998047,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              14.823463443040076,
+              20.133199046608258
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": -4.281907081604004,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -5.545794431648423,
+              -2.834990285242646
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": -0.0086292731496847,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -0.025398115530850533,
+              0.005653477490068885
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        },
+        "carbs_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.8201128443411881,
+          "mean_change_120min_mgdl": 14.057408694606899,
+          "mean_curve_mgdl": [
+            1.1430426128196274,
+            2.2181603095874096,
+            3.4914394230530816,
+            5.613848463704805,
+            7.414907148420078,
+            8.856277949462648,
+            10.042931396859135,
+            11.160362628540485,
+            12.18091587936447,
+            13.41560239820357,
+            14.160478401373995,
+            14.755924523648257,
+            15.096077004580494,
+            15.442607149110852,
+            15.804475482341818,
+            15.788587026409322,
+            15.71620359525228,
+            15.567005216976435,
+            15.252942771164633,
+            15.041956403031525,
+            14.742078151253423,
+            14.363227472010934,
+            14.137403319137578,
+            14.057408694606899
+          ],
+          "mean_response_ci": {
+            "right_minus_left": 14.057408332824707,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              12.690466350911255,
+              15.367054249430835
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": -1.5992066860198975,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -2.28955614106821,
+              -0.8607541071732204
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": 0.014271490209093926,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -0.0017207266448156415,
+              0.03212674182312414
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        },
+        "bolus_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.7208762031198142,
+          "mean_change_120min_mgdl": -15.207097070936424,
+          "mean_curve_mgdl": [
+            2.26356534834443,
+            3.7011090090929217,
+            4.7318536813497305,
+            5.692485538385178,
+            5.863489550449031,
+            5.2253616287428954,
+            3.28303177887682,
+            1.6248818507354361,
+            0.03474421078605665,
+            -2.0046794738161813,
+            -3.30088349857324,
+            -4.883330960784923,
+            -6.903311668975861,
+            -8.385754079783908,
+            -9.57837156769923,
+            -10.579449153207602,
+            -11.67932116118848,
+            -12.5685421576185,
+            -13.335282526734735,
+            -13.871487461448389,
+            -13.902243611981138,
+            -14.26069697580423,
+            -14.84695614353589,
+            -15.207097070936424
+          ],
+          "mean_response_ci": {
+            "right_minus_left": -15.207097053527832,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -17.888246730618587,
+              -12.586841465519424
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": 5.881007671356201,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              4.788143342787875,
+              7.106659842255394
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": -0.032525721871888486,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -0.04811657362631296,
+              -0.01694356461012591
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        },
+        "bolus_30min_before": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.7865914371058745,
+          "mean_change_120min_mgdl": -17.244266665737534,
+          "mean_curve_mgdl": [
+            -1.4002511068471357,
+            -2.9935911123514414,
+            -4.739051403573609,
+            -7.119481073753643,
+            -9.480565526578026,
+            -11.702889596589015,
+            -14.125805508841164,
+            -15.807783175575112,
+            -17.159282588104137,
+            -18.907574013938866,
+            -19.88581809908933,
+            -20.47894136699141,
+            -21.032594176253486,
+            -21.411642401866487,
+            -21.229412732154398,
+            -21.152201328727045,
+            -21.102753799696757,
+            -20.77647504607111,
+            -20.28606158793665,
+            -19.42910449322062,
+            -18.739888407406205,
+            -17.812988680065015,
+            -17.52326926843217,
+            -17.244266665737534
+          ],
+          "mean_response_ci": {
+            "right_minus_left": -17.244266510009766,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -18.602082384011837,
+              -15.906315120547259
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_response_vs_baseline": {
+            "right_minus_left": 6.237590312957764,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              5.326371390386748,
+              7.252046203606282
+            ],
+            "seed": 42,
+            "repeats": 2000
+          },
+          "paired_right_sign_share_vs_baseline": {
+            "right_minus_left": -0.09060736807168934,
+            "people": 88,
+            "estimand": "origin-weighted paired mean",
+            "ci95": [
+              -0.10820406985115875,
+              -0.07301023466988811
+            ],
+            "seed": 42,
+            "repeats": 2000
+          }
+        }
+      },
+      "meal_bolus_offset": true,
+      "origin_order_sha256": "44fb08c357d1534afe3837d26ad4e5920b2113f04aff842a6ccb71e15dffd8a2",
+      "source_predictions_sha256": "4293c9a7a389442bef761d19edb231f669131da684360e20f34db0f30cf68c35"
+    }
+  ],
+  "interval_method": "paired origin-weighted person-cluster percentile bootstrap; 2000 draws; seed 42",
+  "limitations": [
+    "Known-person monitoring benchmark; not an untouched final test",
+    "Conditional-trained checkpoints evaluated with all future inputs withheld",
+    "Only origins already logging both event channels; different from historical full cohort",
+    "Confidence intervals conditional on these checkpoints; no training-seed uncertainty",
+    "Four response routes are descriptive, not a new preregistered success criterion",
+    "No multiplicity adjustment; response intervals are descriptive",
+    "Response plausibility is not a calibrated causal treatment effect"
+  ]
+}

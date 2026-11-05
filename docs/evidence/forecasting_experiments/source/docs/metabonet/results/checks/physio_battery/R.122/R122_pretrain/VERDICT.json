@@ -1,0 +1,138 @@
+[
+  {
+    "label": "R122_pretrain",
+    "run_dir": "data/output/metabonet/physio_battery/R122_pretrain/checkpoint",
+    "pair": "data/input/metabonet/additional_masked",
+    "routes": {
+      "carbs_announced_first_step": {
+        "kind": "meal",
+        "sign": true,
+        "dose": true,
+        "size_ratio_120min": 0.105,
+        "change_60g_120min": 26.24,
+        "teacher_60g_120min": 250.1,
+        "share_right_sign_120min": 0.805
+      },
+      "carbs_logged_at_origin": {
+        "kind": "meal",
+        "sign": true,
+        "dose": true,
+        "size_ratio_120min": 0.111,
+        "change_60g_120min": 28.036,
+        "teacher_60g_120min": 252.33,
+        "share_right_sign_120min": 0.831
+      },
+      "carbs_logged_30min_before": {
+        "kind": "meal",
+        "sign": true,
+        "dose": true,
+        "size_ratio_120min": 0.095,
+        "change_60g_120min": 24.884,
+        "teacher_60g_120min": 260.58,
+        "share_right_sign_120min": 0.801
+      },
+      "bolus_at_origin": {
+        "kind": "bolus",
+        "sign": false,
+        "dose": false,
+        "size_ratio_120min": -0.007,
+        "change_60g_120min": 1.004,
+        "teacher_60g_120min": -149.83,
+        "share_right_sign_120min": 0.483
+      },
+      "bolus_30min_before": {
+        "kind": "bolus",
+        "sign": true,
+        "dose": false,
+        "size_ratio_120min": 0.126,
+        "change_60g_120min": -24.258,
+        "teacher_60g_120min": -192.99,
+        "share_right_sign_120min": 0.801
+      },
+      "carbs_announced_in_1h": {
+        "kind": "meal",
+        "causal": false,
+        "sign": true,
+        "dose": true,
+        "size_ratio_120min": 0.167,
+        "change_60g_120min": 28.513,
+        "teacher_60g_120min": 171.24,
+        "share_right_sign_120min": 0.909
+      }
+    },
+    "offset": true,
+    "passed": 10,
+    "checks": 14,
+    "mard_announced": 24.102,
+    "mard_withheld": 24.07,
+    "file": "R122_pretrain_ilet.json"
+  },
+  {
+    "label": "R122_pretrain",
+    "run_dir": "data/output/metabonet/physio_battery/R122_pretrain/checkpoint",
+    "pair": "data/input/person/livia/test_pair",
+    "routes": {
+      "carbs_announced_first_step": {
+        "kind": "meal",
+        "sign": false,
+        "dose": true,
+        "size_ratio_120min": 0.072,
+        "change_60g_120min": 17.986,
+        "teacher_60g_120min": 250.1,
+        "share_right_sign_120min": 0.694
+      },
+      "carbs_logged_at_origin": {
+        "kind": "meal",
+        "sign": false,
+        "dose": true,
+        "size_ratio_120min": 0.1,
+        "change_60g_120min": 25.319,
+        "teacher_60g_120min": 252.33,
+        "share_right_sign_120min": 0.735
+      },
+      "carbs_logged_30min_before": {
+        "kind": "meal",
+        "sign": true,
+        "dose": true,
+        "size_ratio_120min": 0.127,
+        "change_60g_120min": 33.195,
+        "teacher_60g_120min": 260.58,
+        "share_right_sign_120min": 0.858
+      },
+      "bolus_at_origin": {
+        "kind": "bolus",
+        "sign": false,
+        "dose": true,
+        "size_ratio_120min": 0.045,
+        "change_60g_120min": -6.813,
+        "teacher_60g_120min": -149.83,
+        "share_right_sign_120min": 0.594
+      },
+      "bolus_30min_before": {
+        "kind": "bolus",
+        "sign": true,
+        "dose": false,
+        "size_ratio_120min": 0.16,
+        "change_60g_120min": -30.81,
+        "teacher_60g_120min": -192.99,
+        "share_right_sign_120min": 0.804
+      },
+      "carbs_announced_in_1h": {
+        "kind": "meal",
+        "causal": false,
+        "sign": true,
+        "dose": true,
+        "size_ratio_120min": 0.15,
+        "change_60g_120min": 25.759,
+        "teacher_60g_120min": 171.24,
+        "share_right_sign_120min": 0.9
+      }
+    },
+    "offset": true,
+    "passed": 9,
+    "checks": 14,
+    "mard_announced": 27.207,
+    "mard_withheld": 26.877,
+    "file": "R122_pretrain_livia.json"
+  }
+]

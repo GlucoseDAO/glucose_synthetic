@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# Generic pre-commit leak gate. Refuses a commit whose STAGED ADDED LINES or STAGED FILE NAMES
+# match any pattern in a local, git-ignored list; refuses to run at all without that list.
+#
+# The hook itself names nothing: the words it guards against would otherwise sit in the one
+# file every clone ships, which is the leak it exists to prevent. The list lives in
+# `$LEAK_WORDS_FILE`, default `<repo>/.leak_words` (git-ignored; see `.leak_words.template`):
+# one extended regex or literal per line, `#` comments allowed, matched case-insensitively.
+#
+# Identical copies live in the cluster-agent-kit and in each project repo that installs it
+# (`git config core.hooksPath .githooks`); tests/test_pre_commit.sh diffs them. Four leaks in
+# three days were caught by a person reading a pushed file; none by a gate (2026-09-19).
+#
+# THE OVERRIDE, and why it is not `--no-verify`. A pattern list is a blunt instrument: a word
+# that names a machine in one sentence names a model family in another, and a formal match
+# then stalls everybody. On 2026-09-19 a package name in a ledger row blocked every commit in
+# a three-session checkout, and an account name in a generated view blocked the refresh chain
+# for an hour. `--no-verify` is the wrong lever for that, because it waives EVERY pattern
+# including the one that matters, silently and without a record. These two do not:
+#
+#   .leak_allow          a local, git-ignored file of exceptions, one extended regex per line,
+#                        matched against the offending "file:line: text". Standing exceptions
+#                        live here -- "this word, in this file, is prose and not an identity".
+#   LEAK_ALLOW='<ere>'   a one-shot exception for a single commit, same matching.
+#
+# Neither is silent: every waived hit is printed and appended to `.git/leak-waivers.log` with
+# the time, the commit's staged files and the reason from `LEAK_ALLOW_REASON` if one was
+# given. A hit that no exception covers still refuses, so a waiver narrows the gate rather
+# than opening it.
+set -uo pipefail
+top=$(git rev-parse --show-toplevel 2>/dev/null) || exit 1
+cd "$top" || exit 1
+list=${LEAK_WORDS_FILE:-$top/.leak_words}
+if [ ! -s "$list" ]; then
+  echo "pre-commit: no pattern list at $list (or it is empty). Copy .leak_words.template to .leak_words," >&2
+  echo "            fill it with the real values, one per line; it is git-ignored. Refusing to commit blind." >&2
+  exit 1
+fi
+patterns=$(grep -vE '^\s*(#|$)' "$list") || true
+if [ -z "$patterns" ]; then
+  echo "pre-commit: $list has no patterns, only comments. Refusing to commit blind." >&2
+  exit 1
+fi
+# Added lines, each prefixed with the file and its NEW line number, from the staged diff.
+added=$(git diff --cached -U0 --no-color --diff-filter=ACMR \
+  | awk '/^\+\+\+ b\//{f=substr($0,7); next} /^@@/{split($3,a,","); n=substr(a[1],2)+0; next} /^\+/{print f ":" n ": " substr($0,2); n++}')
+hits=$(printf '%s\n' "$added" | grep -inE -f <(printf '%s\n' "$patterns") 2>/dev/null | cut -d: -f2- || true)
+names=$(git diff --cached --name-only --diff-filter=ACMR | grep -iE -f <(printf '%s\n' "$patterns") 2>/dev/null || true)
+
+# --- the override ---------------------------------------------------------------------------
+allow_file=${LEAK_ALLOW_FILE:-$top/.leak_allow}
+allows=""
+[ -s "$allow_file" ] && allows=$(grep -vE '^\s*(#|$)' "$allow_file" || true)
+[ -n "${LEAK_ALLOW:-}" ] && allows=$(printf '%s\n%s\n' "$allows" "$LEAK_ALLOW")
+allows=$(printf '%s\n' "$allows" | grep -v '^$' || true)
+waived=""
+if [ -n "$allows" ]; then
+  if [ -n "$hits" ]; then
+    waived=$(printf '%s\n' "$hits" | grep -iE -f <(printf '%s\n' "$allows") 2>/dev/null || true)
+    hits=$(printf '%s\n' "$hits" | grep -ivE -f <(printf '%s\n' "$allows") 2>/dev/null || true)
+  fi
+  if [ -n "$names" ]; then
+    waived_names=$(printf '%s\n' "$names" | grep -iE -f <(printf '%s\n' "$allows") 2>/dev/null || true)
+    names=$(printf '%s\n' "$names" | grep -ivE -f <(printf '%s\n' "$allows") 2>/dev/null || true)
+    [ -n "$waived_names" ] && waived=$(printf '%s\n%s\n' "$waived" "$waived_names")
+  fi
+fi
+waived=$(printf '%s\n' "$waived" | grep -v '^$' || true)
+if [ -n "$waived" ]; then
+  n=$(printf '%s\n' "$waived" | grep -c .)
+  echo "pre-commit: WAIVED $n match(es) -- a pattern matched, an exception says it is not a leak:" >&2
+  printf '%s\n' "$waived" | cut -c1-200 | sed 's/^/  waived  /' >&2
+  echo "  Source: ${LEAK_ALLOW:+LEAK_ALLOW (one-shot)}${LEAK_ALLOW:+ }${allow_file}. Reason: ${LEAK_ALLOW_REASON:-none given}" >&2
+  {
+    printf '%s\twaived=%s\treason=%s\tfiles=%s\n' \
+      "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$n" "${LEAK_ALLOW_REASON:-none given}" \
+      "$(git diff --cached --name-only --diff-filter=ACMR | tr '\n' ',' )"
+    printf '%s\n' "$waived" | sed 's/^/\t/'
+  } >> "$top/.git/leak-waivers.log" 2>/dev/null || true
+fi
+
+if [ -n "$hits" ] || [ -n "$names" ]; then
+  echo "pre-commit: refusing -- staged content matches the local pattern list ($list):" >&2
+  [ -n "$hits" ] && printf '%s\n' "$hits" | cut -c1-200 | sed 's/^/  line  /' >&2
+  [ -n "$names" ] && printf '%s\n' "$names" | sed 's/^/  path  /' >&2
+  echo "  Reword or unstage. If this is a FORMAL match and not a leak -- the same word used as" >&2
+  echo "  prose rather than as an identity -- waive that one line instead of the whole gate:" >&2
+  echo "    LEAK_ALLOW='<extended regex matching the line above>' LEAK_ALLOW_REASON='why' git commit ..." >&2
+  echo "  or add the regex to $allow_file for a standing exception. Both are logged." >&2
+  echo "  Bypassing with --no-verify waives every pattern including the one that matters; do not." >&2
+  exit 1
+fi
+# --- repo-local hooks, run only once the leak gate has passed ------------------------------
+# Every executable in $top/.githooks/pre-commit.d/ runs in name order against the same staged
+# index, and the first non-zero exit refuses the commit. The list of hooks is a property of the
+# repository, not of this file, which still names nothing.
+if [ -d "$top/.githooks/pre-commit.d" ]; then
+  for h in "$top"/.githooks/pre-commit.d/*; do
+    [ -x "$h" ] || continue
+    "$h" || { echo "pre-commit: $(basename "$h") refused the commit" >&2; exit 1; }
+  done
+fi
+exit 0

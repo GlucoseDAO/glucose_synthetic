@@ -1,0 +1,2087 @@
+{
+ "tuning": "docs/synthetic/generator_config_v4.json",
+ "base_patient": "adult#001",
+ "midpoint_behaviour": {
+  "basal_factor": 0.8595779861814504,
+  "carb_count_sigma": 0.18597973745459073,
+  "miss_bolus_prob": 0.325,
+  "bolus_delay_min": 13.162351035967015,
+  "meal_scale": 1.085813522633519,
+  "snack_prob": 0.37832445590213737,
+  "correction_threshold": 262.3756462286288,
+  "target": 130.28340063969267,
+  "log_prob": 0.628254072600448,
+  "dose_factor": 0.8364537869648538,
+  "loop": true
+ },
+ "window": "non-overlapping 24h, first day dropped (fasting start)",
+ "sweep_days_including_warmup": 12,
+ "null": "same published patient and same midpoint behaviour, a different meal seed",
+ "null_rms_cohen_d": 0.32183544858908575,
+ "null_energy": 0.6258538713271502,
+ "null_novelty_rate": 0.45454545454545453,
+ "useful_user_rule": "rms Cohen d at least 1.5 times the meal-seed null, or novelty at least 0.15 above that null",
+ "seconds": 788.7,
+ "anchors_energy_on_long_runs": {
+  "same_user_two_meal_seeds": 0.15644388598923697,
+  "other_published_adult": 1.5970336372126832,
+  "loop_vs_mdi": 4.210275598631258,
+  "adult_vs_adolescent": 1.8596655013375676,
+  "adult_vs_child": 5.728562758943479
+ },
+ "icc_person_vs_day": 0.31323687664701644,
+ "icc_people": [
+  "adult_loop",
+  "adult_mdi",
+  "adult_other",
+  "adolescent",
+  "child"
+ ],
+ "icc_days": 20,
+ "length": {
+  "adult_loop": {
+   "base_name": "adult#001",
+   "loop": true,
+   "seed": 11,
+   "days_after_warmup": 48,
+   "clock": {
+    "median_r": 0.6437466369227809,
+    "p90_r": 0.8038321379376362,
+    "max_r": 0.9146748222932186,
+    "mean_template_r2": 0.6358204034242054,
+    "n_days": 48
+   },
+   "literal": {
+    "closest_rmse_mgdl": 19.09283732321032,
+    "pairs_rmse_under_5": 0,
+    "pairs_rmse_under_10": 0,
+    "pairs": 1128,
+    "threshold_mgdl": 5.0
+   },
+   "saturation": {
+    "holdout_days": 12,
+    "same_user_floor": 0.918786034277904,
+    "days_to_close_80pct_of_gap": 10,
+    "days_within_25pct_of_floor": 10,
+    "curve": [
+     {
+      "days": 2,
+      "energy_to_holdout": 2.7418893650003033,
+      "ratio_to_floor": 2.9842523315618528,
+      "fraction_of_gap_closed": 0.0
+     },
+     {
+      "days": 3,
+      "energy_to_holdout": 2.6829139507481106,
+      "ratio_to_floor": 2.92006392201714,
+      "fraction_of_gap_closed": 0.03234891476437818
+     },
+     {
+      "days": 5,
+      "energy_to_holdout": 1.8902839286528472,
+      "ratio_to_floor": 2.057371203011882,
+      "fraction_of_gap_closed": 0.4671185785229244
+     },
+     {
+      "days": 7,
+      "energy_to_holdout": 1.380945288504643,
+      "ratio_to_floor": 1.5030107522149714,
+      "fraction_of_gap_closed": 0.7464985958620296
+     },
+     {
+      "days": 10,
+      "energy_to_holdout": 1.1293244239452926,
+      "ratio_to_floor": 1.2291484435033406,
+      "fraction_of_gap_closed": 0.8845164801580592
+     },
+     {
+      "days": 14,
+      "energy_to_holdout": 0.8524659899401783,
+      "ratio_to_floor": 0.9278177487864755,
+      "fraction_of_gap_closed": 1.0363775564555886
+     },
+     {
+      "days": 21,
+      "energy_to_holdout": 0.8227772669935245,
+      "ratio_to_floor": 0.8955047598651898,
+      "fraction_of_gap_closed": 1.052662274083135
+     },
+     {
+      "days": 28,
+      "energy_to_holdout": 0.753056431992774,
+      "ratio_to_floor": 0.8196211129663274,
+      "fraction_of_gap_closed": 1.0909052161182
+     },
+     {
+      "days": 35,
+      "energy_to_holdout": 0.9123948844482292,
+      "ratio_to_floor": 0.9930439192682139,
+      "fraction_of_gap_closed": 1.003505643219434
+     }
+    ]
+   },
+   "daily_mean_glucose_autocorr": {
+    "lag1": 0.029455067109723187,
+    "lag2": -0.01421761337469806,
+    "lag7": -0.17095367254013685
+   },
+   "odd_even_energy": 0.3480231989548157,
+   "label": "length:adult_loop"
+  },
+  "adult_mdi": {
+   "base_name": "adult#001",
+   "loop": false,
+   "seed": 11,
+   "days_after_warmup": 48,
+   "clock": {
+    "median_r": 0.748366527505389,
+    "p90_r": 0.9015149725273736,
+    "max_r": 0.9650861844359014,
+    "mean_template_r2": 0.726325636496188,
+    "n_days": 48
+   },
+   "literal": {
+    "closest_rmse_mgdl": 17.456004496083004,
+    "pairs_rmse_under_5": 0,
+    "pairs_rmse_under_10": 0,
+    "pairs": 1128,
+    "threshold_mgdl": 5.0
+   },
+   "saturation": {
+    "holdout_days": 12,
+    "same_user_floor": 1.0008436758600523,
+    "days_to_close_80pct_of_gap": 5,
+    "days_within_25pct_of_floor": 5,
+    "curve": [
+     {
+      "days": 2,
+      "energy_to_holdout": 2.2558927865810885,
+      "ratio_to_floor": 2.2539911486601922,
+      "fraction_of_gap_closed": 0.0
+     },
+     {
+      "days": 3,
+      "energy_to_holdout": 1.5281195843531847,
+      "ratio_to_floor": 1.5268314335303461,
+      "fraction_of_gap_closed": 0.5798762741720855
+     },
+     {
+      "days": 5,
+      "energy_to_holdout": 1.1167791522934172,
+      "ratio_to_floor": 1.1158377469226035,
+      "fraction_of_gap_closed": 0.9076247491488528
+     },
+     {
+      "days": 7,
+      "energy_to_holdout": 1.1714366803826524,
+      "ratio_to_floor": 1.1704492006466494,
+      "fraction_of_gap_closed": 0.8640746381433688
+     },
+     {
+      "days": 10,
+      "energy_to_holdout": 1.0748886986645338,
+      "ratio_to_floor": 1.073982605466186,
+      "fraction_of_gap_closed": 0.9410022905303347
+     },
+     {
+      "days": 14,
+      "energy_to_holdout": 0.9257279391538011,
+      "ratio_to_floor": 0.9249475832060365,
+      "fraction_of_gap_closed": 1.059850834572598
+     },
+     {
+      "days": 21,
+      "energy_to_holdout": 0.8630362772424496,
+      "ratio_to_floor": 0.8623087681508492,
+      "fraction_of_gap_closed": 1.1098023953329055
+     },
+     {
+      "days": 28,
+      "energy_to_holdout": 1.06540191057345,
+      "ratio_to_floor": 1.0645038144023051,
+      "fraction_of_gap_closed": 0.9485611884332491
+     },
+     {
+      "days": 35,
+      "energy_to_holdout": 1.2174937351792892,
+      "ratio_to_floor": 1.2164674309732373,
+      "fraction_of_gap_closed": 0.8273772257447602
+     }
+    ]
+   },
+   "daily_mean_glucose_autocorr": {
+    "lag1": 0.22168780397105056,
+    "lag2": 0.06313991925001688,
+    "lag7": 0.09664067517536122
+   },
+   "odd_even_energy": 0.41578457287476756,
+   "label": "length:adult_mdi"
+  },
+  "adult_other": {
+   "base_name": "adult#002",
+   "loop": true,
+   "seed": 11,
+   "days_after_warmup": 48,
+   "clock": {
+    "median_r": 0.6243120548793111,
+    "p90_r": 0.7935619018341415,
+    "max_r": 0.9248754596388102,
+    "mean_template_r2": 0.6142747285236815,
+    "n_days": 48
+   },
+   "literal": {
+    "closest_rmse_mgdl": 13.439525654332021,
+    "pairs_rmse_under_5": 0,
+    "pairs_rmse_under_10": 0,
+    "pairs": 1128,
+    "threshold_mgdl": 5.0
+   },
+   "saturation": {
+    "holdout_days": 12,
+    "same_user_floor": 0.8806423351442545,
+    "days_to_close_80pct_of_gap": 7,
+    "days_within_25pct_of_floor": 10,
+    "curve": [
+     {
+      "days": 2,
+      "energy_to_holdout": 2.7036950093836545,
+      "ratio_to_floor": 3.0701397167566027,
+      "fraction_of_gap_closed": 0.0
+     },
+     {
+      "days": 3,
+      "energy_to_holdout": 1.9963411263130446,
+      "ratio_to_floor": 2.2669147810002026,
+      "fraction_of_gap_closed": 0.38800518112606186
+     },
+     {
+      "days": 5,
+      "energy_to_holdout": 1.2809212192928259,
+      "ratio_to_floor": 1.4545305945154263,
+      "fraction_of_gap_closed": 0.7804348224246606
+     },
+     {
+      "days": 7,
+      "energy_to_holdout": 1.1835661877437245,
+      "ratio_to_floor": 1.3439805702162266,
+      "fraction_of_gap_closed": 0.833837026828721
+     },
+     {
+      "days": 10,
+      "energy_to_holdout": 0.9463418817011773,
+      "ratio_to_floor": 1.0746041201234788,
+      "fraction_of_gap_closed": 0.9639617946945316
+     },
+     {
+      "days": 14,
+      "energy_to_holdout": 0.7497414954691308,
+      "ratio_to_floor": 0.851357543861798,
+      "fraction_of_gap_closed": 1.0718031034016815
+     },
+     {
+      "days": 21,
+      "energy_to_holdout": 0.603433998448307,
+      "ratio_to_floor": 0.6852202924692019,
+      "fraction_of_gap_closed": 1.1520572283034016
+     },
+     {
+      "days": 28,
+      "energy_to_holdout": 0.6328896175001084,
+      "ratio_to_floor": 0.7186681723590285,
+      "fraction_of_gap_closed": 1.1358999227751396
+     },
+     {
+      "days": 35,
+      "energy_to_holdout": 0.6475565159548262,
+      "ratio_to_floor": 0.735322945664147,
+      "fraction_of_gap_closed": 1.1278546815915094
+     }
+    ]
+   },
+   "daily_mean_glucose_autocorr": {
+    "lag1": -0.14222886286135883,
+    "lag2": -0.07868904484149693,
+    "lag7": -0.2699346136883764
+   },
+   "odd_even_energy": 0.37151091808356984,
+   "label": "length:adult_other"
+  },
+  "adult_other_meals": {
+   "base_name": "adult#001",
+   "loop": true,
+   "seed": 29,
+   "days_after_warmup": 48,
+   "clock": {
+    "median_r": 0.563862865026322,
+    "p90_r": 0.7672821805650001,
+    "max_r": 0.9070315962000106,
+    "mean_template_r2": 0.5618812016604234,
+    "n_days": 48
+   },
+   "literal": {
+    "closest_rmse_mgdl": 20.60990367324984,
+    "pairs_rmse_under_5": 0,
+    "pairs_rmse_under_10": 0,
+    "pairs": 1128,
+    "threshold_mgdl": 5.0
+   },
+   "saturation": {
+    "holdout_days": 12,
+    "same_user_floor": 0.8069486625445803,
+    "days_to_close_80pct_of_gap": 10,
+    "days_within_25pct_of_floor": 14,
+    "curve": [
+     {
+      "days": 2,
+      "energy_to_holdout": 3.4884127529195137,
+      "ratio_to_floor": 4.322967389176129,
+      "fraction_of_gap_closed": 0.0
+     },
+     {
+      "days": 3,
+      "energy_to_holdout": 2.8438648825009567,
+      "ratio_to_floor": 3.5242203308613154,
+      "fraction_of_gap_closed": 0.2403716211349426
+     },
+     {
+      "days": 5,
+      "energy_to_holdout": 2.286837142215253,
+      "ratio_to_floor": 2.833931386668499,
+      "fraction_of_gap_closed": 0.4481043080223578
+     },
+     {
+      "days": 7,
+      "energy_to_holdout": 1.4014592792515845,
+      "ratio_to_floor": 1.7367390818051702,
+      "fraction_of_gap_closed": 0.778288801688231
+     },
+     {
+      "days": 10,
+      "energy_to_holdout": 1.094340955809158,
+      "ratio_to_floor": 1.356146935491947,
+      "fraction_of_gap_closed": 0.8928226209345234
+     },
+     {
+      "days": 14,
+      "energy_to_holdout": 0.9558024884183398,
+      "ratio_to_floor": 1.1844650506072758,
+      "fraction_of_gap_closed": 0.9444878540764101
+     },
+     {
+      "days": 21,
+      "energy_to_holdout": 0.7642831756526949,
+      "ratio_to_floor": 0.947127383844535,
+      "fraction_of_gap_closed": 1.015911265433325
+     },
+     {
+      "days": 28,
+      "energy_to_holdout": 0.6927860962090975,
+      "ratio_to_floor": 0.8585256142869239,
+      "fraction_of_gap_closed": 1.0425747138457933
+     },
+     {
+      "days": 35,
+      "energy_to_holdout": 0.598284699379537,
+      "ratio_to_floor": 0.7414160617020472,
+      "fraction_of_gap_closed": 1.0778171760397757
+     }
+    ]
+   },
+   "daily_mean_glucose_autocorr": {
+    "lag1": -0.4424107488235361,
+    "lag2": 0.16093005228512272,
+    "lag7": -0.15931624119339644
+   },
+   "odd_even_energy": 0.4571620748640708,
+   "label": "length:adult_other_meals"
+  },
+  "adolescent": {
+   "base_name": "adolescent#001",
+   "loop": true,
+   "seed": 11,
+   "days_after_warmup": 20,
+   "clock": {
+    "median_r": 0.5741182609163267,
+    "p90_r": 0.7775787459228102,
+    "max_r": 0.8820390449271841,
+    "mean_template_r2": 0.5929026491090383,
+    "n_days": 20
+   },
+   "literal": {
+    "closest_rmse_mgdl": 19.086374958411728,
+    "pairs_rmse_under_5": 0,
+    "pairs_rmse_under_10": 0,
+    "pairs": 190,
+    "threshold_mgdl": 5.0
+   },
+   "saturation": {
+    "holdout_days": 8,
+    "same_user_floor": 1.349554776011248,
+    "days_to_close_80pct_of_gap": 5,
+    "days_within_25pct_of_floor": 3,
+    "curve": [
+     {
+      "days": 2,
+      "energy_to_holdout": 2.0739304548627544,
+      "ratio_to_floor": 1.5367515952131081,
+      "fraction_of_gap_closed": 0.0
+     },
+     {
+      "days": 3,
+      "energy_to_holdout": 1.6362692942263735,
+      "ratio_to_floor": 1.2124511900602808,
+      "fraction_of_gap_closed": 0.6041908548479848
+     },
+     {
+      "days": 5,
+      "energy_to_holdout": 1.1174291674490684,
+      "ratio_to_floor": 0.8279983794001667,
+      "fraction_of_gap_closed": 1.3204492024500514
+     },
+     {
+      "days": 7,
+      "energy_to_holdout": 1.0859024261395014,
+      "ratio_to_floor": 0.8046375333863817,
+      "fraction_of_gap_closed": 1.363971841641296
+     },
+     {
+      "days": 10,
+      "energy_to_holdout": 0.7332896731248333,
+      "ratio_to_floor": 0.5433567322788843,
+      "fraction_of_gap_closed": 1.8507534431077253
+     }
+    ]
+   },
+   "daily_mean_glucose_autocorr": {
+    "lag1": 0.060817754371889236,
+    "lag2": -0.3370561298410051,
+    "lag7": 0.12836931187207215
+   },
+   "odd_even_energy": 1.4314448515498377,
+   "label": "length:adolescent"
+  },
+  "child": {
+   "base_name": "child#001",
+   "loop": true,
+   "seed": 11,
+   "days_after_warmup": 20,
+   "clock": {
+    "median_r": 0.13239727419405353,
+    "p90_r": 0.4544869175876315,
+    "max_r": 0.6970337983018224,
+    "mean_template_r2": 0.2282332087169014,
+    "n_days": 20
+   },
+   "literal": {
+    "closest_rmse_mgdl": 50.29105148399354,
+    "pairs_rmse_under_5": 0,
+    "pairs_rmse_under_10": 0,
+    "pairs": 190,
+    "threshold_mgdl": 5.0
+   },
+   "saturation": {
+    "holdout_days": 8,
+    "same_user_floor": 1.4066757122890583,
+    "days_to_close_80pct_of_gap": 5,
+    "days_within_25pct_of_floor": 5,
+    "curve": [
+     {
+      "days": 2,
+      "energy_to_holdout": 3.40795820520501,
+      "ratio_to_floor": 2.4227035239410655,
+      "fraction_of_gap_closed": 0.0
+     },
+     {
+      "days": 3,
+      "energy_to_holdout": 2.1776798639469233,
+      "ratio_to_floor": 1.5481036922171802,
+      "fraction_of_gap_closed": 0.6147449675960139
+     },
+     {
+      "days": 5,
+      "energy_to_holdout": 1.1204807618173316,
+      "ratio_to_floor": 0.7965451823960145,
+      "fraction_of_gap_closed": 1.143005773290271
+     },
+     {
+      "days": 7,
+      "energy_to_holdout": 0.9086369352488735,
+      "ratio_to_floor": 0.6459462741204686,
+      "fraction_of_gap_closed": 1.248859808049648
+     },
+     {
+      "days": 10,
+      "energy_to_holdout": 0.8024583657650028,
+      "ratio_to_floor": 0.5704643641420215,
+      "fraction_of_gap_closed": 1.3019150712919523
+     }
+    ]
+   },
+   "daily_mean_glucose_autocorr": {
+    "lag1": -0.012511473595480856,
+    "lag2": -0.31734797329584247,
+    "lag7": -0.1103975491195983
+   },
+   "odd_even_energy": 1.1230054356381158,
+   "label": "length:child"
+  }
+ },
+ "thresholds": {
+  "Vmx": {
+   "first_useful": null,
+   "levels": [
+    {
+     "level": "x1.05",
+     "rms_cohen_d": 0.12777386514155123,
+     "rms_ratio_vs_meal_seed": 0.397016132628357,
+     "max_abs_cohen_d": 0.26165050464258577,
+     "energy": 0.5925743211391685,
+     "energy_ratio_vs_meal_seed": 0.9468253665709362,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.262
+      },
+      {
+       "n_bolus": 0.232
+      },
+      {
+       "std_g": -0.188
+      }
+     ]
+    },
+    {
+     "level": "x1.10",
+     "rms_cohen_d": 0.15071548714343166,
+     "rms_ratio_vs_meal_seed": 0.4682998339808824,
+     "max_abs_cohen_d": 0.30696809467186964,
+     "energy": 0.6173509151525147,
+     "energy_ratio_vs_meal_seed": 0.9864138314641969,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.307
+      },
+      {
+       "basal": -0.265
+      },
+      {
+       "std_g": -0.211
+      }
+     ]
+    },
+    {
+     "level": "x1.20",
+     "rms_cohen_d": 0.2226988582048463,
+     "rms_ratio_vs_meal_seed": 0.6919649752106225,
+     "max_abs_cohen_d": 0.4556909495657187,
+     "energy": 0.6810389842845828,
+     "energy_ratio_vs_meal_seed": 1.0881757155874263,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "basal": -0.456
+      },
+      {
+       "max_g": -0.336
+      },
+      {
+       "mean_g": -0.296
+      }
+     ]
+    },
+    {
+     "level": "x1.40",
+     "rms_cohen_d": 0.360423564378324,
+     "rms_ratio_vs_meal_seed": 1.1199001413871812,
+     "max_abs_cohen_d": 0.7849689954096944,
+     "energy": 0.827990563851662,
+     "energy_ratio_vs_meal_seed": 1.3229774581339127,
+     "novelty_rate": 0.09090909090909091,
+     "largest_effects": [
+      {
+       "basal": -0.785
+      },
+      {
+       "mean_g": -0.612
+      },
+      {
+       "ac_1h": -0.556
+      }
+     ]
+    },
+    {
+     "level": "x0.80",
+     "rms_cohen_d": 0.3076251661189875,
+     "rms_ratio_vs_meal_seed": 0.9558461240599953,
+     "max_abs_cohen_d": 0.5464323771150191,
+     "energy": 0.8404910960136771,
+     "energy_ratio_vs_meal_seed": 1.342951021827794,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "mean_g": 0.546
+      },
+      {
+       "n_bolus": 0.541
+      },
+      {
+       "basal": 0.468
+      }
+     ]
+    }
+   ]
+  },
+  "kabs": {
+   "first_useful": null,
+   "levels": [
+    {
+     "level": "x1.05",
+     "rms_cohen_d": 0.11167258381354869,
+     "rms_ratio_vs_meal_seed": 0.34698658678873634,
+     "max_abs_cohen_d": 0.2301601795299894,
+     "energy": 0.5934719442484333,
+     "energy_ratio_vs_meal_seed": 0.9482596040988776,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.23
+      },
+      {
+       "bolus": 0.21
+      },
+      {
+       "n_bolus": 0.155
+      }
+     ]
+    },
+    {
+     "level": "x1.10",
+     "rms_cohen_d": 0.13541122005465495,
+     "rms_ratio_vs_meal_seed": 0.42074675318798016,
+     "max_abs_cohen_d": 0.3092208432180436,
+     "energy": 0.6213714610470848,
+     "energy_ratio_vs_meal_seed": 0.9928379283321197,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "max_g": -0.26
+      },
+      {
+       "bolus": 0.205
+      }
+     ]
+    },
+    {
+     "level": "x1.20",
+     "rms_cohen_d": 0.11341470766776192,
+     "rms_ratio_vs_meal_seed": 0.35239967556391827,
+     "max_abs_cohen_d": 0.21382060487850216,
+     "energy": 0.5818269740556374,
+     "energy_ratio_vs_meal_seed": 0.9296530719253173,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.214
+      },
+      {
+       "bolus": 0.195
+      },
+      {
+       "n_bolus": 0.155
+      }
+     ]
+    },
+    {
+     "level": "x1.40",
+     "rms_cohen_d": 0.1399129557663868,
+     "rms_ratio_vs_meal_seed": 0.4347344469969353,
+     "max_abs_cohen_d": 0.2319156324135327,
+     "energy": 0.5983476746060941,
+     "energy_ratio_vs_meal_seed": 0.9560501293013846,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "n_bolus": 0.232
+      },
+      {
+       "max_g": -0.203
+      },
+      {
+       "tar180": 0.2
+      }
+     ]
+    },
+    {
+     "level": "x0.80",
+     "rms_cohen_d": 0.19901828489937481,
+     "rms_ratio_vs_meal_seed": 0.6183852206830023,
+     "max_abs_cohen_d": 0.3892451274252517,
+     "energy": 0.6809353756758147,
+     "energy_ratio_vs_meal_seed": 1.0880101679835612,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.389
+      },
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "std_g": -0.293
+      }
+     ]
+    }
+   ]
+  },
+  "kmax": {
+   "first_useful": null,
+   "levels": [
+    {
+     "level": "x1.05",
+     "rms_cohen_d": 0.15530488937121187,
+     "rms_ratio_vs_meal_seed": 0.48255992325290004,
+     "max_abs_cohen_d": 0.3391080658049621,
+     "energy": 0.6327249250504758,
+     "energy_ratio_vs_meal_seed": 1.0109786869397408,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.339
+      },
+      {
+       "std_g": -0.261
+      },
+      {
+       "n_bolus": 0.232
+      }
+     ]
+    },
+    {
+     "level": "x1.10",
+     "rms_cohen_d": 0.19661184409194105,
+     "rms_ratio_vs_meal_seed": 0.610907980938333,
+     "max_abs_cohen_d": 0.39696014126719853,
+     "energy": 0.679752161828862,
+     "energy_ratio_vs_meal_seed": 1.0861196086994207,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.397
+      },
+      {
+       "std_g": -0.326
+      },
+      {
+       "n_bolus": 0.309
+      }
+     ]
+    },
+    {
+     "level": "x1.20",
+     "rms_cohen_d": 0.2934443077724779,
+     "rms_ratio_vs_meal_seed": 0.9117836741071453,
+     "max_abs_cohen_d": 0.6754832832023564,
+     "energy": 0.7804989887124352,
+     "energy_ratio_vs_meal_seed": 1.2470946086142334,
+     "novelty_rate": 0.09090909090909091,
+     "largest_effects": [
+      {
+       "ac_1h": -0.675
+      },
+      {
+       "std_g": -0.482
+      },
+      {
+       "tar180": -0.441
+      }
+     ]
+    },
+    {
+     "level": "x1.40",
+     "rms_cohen_d": 0.3731126633824903,
+     "rms_ratio_vs_meal_seed": 1.1593274296482934,
+     "max_abs_cohen_d": 1.0516804167634923,
+     "energy": 0.8438879380787876,
+     "energy_ratio_vs_meal_seed": 1.3483785540693176,
+     "novelty_rate": 0.18181818181818182,
+     "largest_effects": [
+      {
+       "ac_1h": -1.052
+      },
+      {
+       "max_g": -0.459
+      },
+      {
+       "tar180": -0.413
+      }
+     ]
+    }
+   ]
+  },
+  "p2u": {
+   "first_useful": null,
+   "levels": [
+    {
+     "level": "x1.10",
+     "rms_cohen_d": 0.14451603200452667,
+     "rms_ratio_vs_meal_seed": 0.44903702385203187,
+     "max_abs_cohen_d": 0.3064919110728259,
+     "energy": 0.6292450565451047,
+     "energy_ratio_vs_meal_seed": 1.0054184936345656,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.306
+      },
+      {
+       "std_g": -0.232
+      },
+      {
+       "n_bolus": 0.232
+      }
+     ]
+    },
+    {
+     "level": "x1.25",
+     "rms_cohen_d": 0.16486514569891716,
+     "rms_ratio_vs_meal_seed": 0.5122653406319274,
+     "max_abs_cohen_d": 0.3244319346271015,
+     "energy": 0.6380453572677398,
+     "energy_ratio_vs_meal_seed": 1.0194797643653415,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.324
+      },
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "std_g": -0.23
+      }
+     ]
+    },
+    {
+     "level": "x1.50",
+     "rms_cohen_d": 0.1848983238450693,
+     "rms_ratio_vs_meal_seed": 0.5745119894519278,
+     "max_abs_cohen_d": 0.35163348421152335,
+     "energy": 0.6554862277028066,
+     "energy_ratio_vs_meal_seed": 1.0473470848919089,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.352
+      },
+      {
+       "std_g": -0.325
+      },
+      {
+       "tar180": -0.259
+      }
+     ]
+    }
+   ]
+  },
+  "ki": {
+   "first_useful": null,
+   "levels": [
+    {
+     "level": "x1.10",
+     "rms_cohen_d": 0.14889276091007678,
+     "rms_ratio_vs_meal_seed": 0.4626362992728642,
+     "max_abs_cohen_d": 0.312966639768709,
+     "energy": 0.6384870375107878,
+     "energy_ratio_vs_meal_seed": 1.020185488597919,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.313
+      },
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "bolus": 0.198
+      }
+     ]
+    },
+    {
+     "level": "x1.25",
+     "rms_cohen_d": 0.1603007344956755,
+     "rms_ratio_vs_meal_seed": 0.4980829029195751,
+     "max_abs_cohen_d": 0.32562088324614663,
+     "energy": 0.6433182485029398,
+     "energy_ratio_vs_meal_seed": 1.0279048799981947,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.326
+      },
+      {
+       "std_g": -0.242
+      },
+      {
+       "n_bolus": 0.232
+      }
+     ]
+    },
+    {
+     "level": "x1.50",
+     "rms_cohen_d": 0.11955846383963795,
+     "rms_ratio_vs_meal_seed": 0.37148941909220273,
+     "max_abs_cohen_d": 0.2319156324135327,
+     "energy": 0.5679538518756049,
+     "energy_ratio_vs_meal_seed": 0.9074863604681939,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "n_bolus": 0.232
+      },
+      {
+       "bolus": 0.174
+      },
+      {
+       "max_g": -0.164
+      }
+     ]
+    }
+   ]
+  },
+  "ksc": {
+   "first_useful": null,
+   "levels": [
+    {
+     "level": "x1.10",
+     "rms_cohen_d": 0.14898223026281524,
+     "rms_ratio_vs_meal_seed": 0.4629142964702851,
+     "max_abs_cohen_d": 0.3092208432180436,
+     "energy": 0.6409988385551468,
+     "energy_ratio_vs_meal_seed": 1.0241988871873255,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "max_g": -0.29
+      },
+      {
+       "bolus": 0.201
+      }
+     ]
+    },
+    {
+     "level": "x1.25",
+     "rms_cohen_d": 0.13141047613795767,
+     "rms_ratio_vs_meal_seed": 0.408315730023079,
+     "max_abs_cohen_d": 0.27684142962380026,
+     "energy": 0.6123433259229989,
+     "energy_ratio_vs_meal_seed": 0.9784126199051839,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.277
+      },
+      {
+       "std_g": -0.206
+      },
+      {
+       "bolus": 0.189
+      }
+     ]
+    },
+    {
+     "level": "x1.50",
+     "rms_cohen_d": 0.1560032010238547,
+     "rms_ratio_vs_meal_seed": 0.4847297018018579,
+     "max_abs_cohen_d": 0.3039065873687009,
+     "energy": 0.6313164369390201,
+     "energy_ratio_vs_meal_seed": 1.0087281805899615,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.304
+      },
+      {
+       "ac_1h": -0.262
+      },
+      {
+       "n_bolus": 0.232
+      }
+     ]
+    }
+   ]
+  },
+  "basal_factor": {
+   "first_useful": {
+    "level": "+0.20",
+    "rms_ratio_vs_meal_seed": 1.633760639906578,
+    "novelty_rate": 0.18181818181818182,
+    "max_abs_cohen_d": 1.0071494100346032,
+    "largest_effects": [
+     {
+      "mean_g": -1.007
+     },
+     {
+      "ac_1h": -0.827
+     },
+     {
+      "tar180": -0.76
+     }
+    ]
+   },
+   "levels": [
+    {
+     "level": "+0.03",
+     "rms_cohen_d": 0.158843757097465,
+     "rms_ratio_vs_meal_seed": 0.4935558149166909,
+     "max_abs_cohen_d": 0.31073929596111727,
+     "energy": 0.6057801321592304,
+     "energy_ratio_vs_meal_seed": 0.9679258368645184,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.311
+      },
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "bolus": 0.221
+      }
+     ]
+    },
+    {
+     "level": "+0.05",
+     "rms_cohen_d": 0.19102604077088522,
+     "rms_ratio_vs_meal_seed": 0.5935518961889874,
+     "max_abs_cohen_d": 0.3536393602258738,
+     "energy": 0.6583009165811937,
+     "energy_ratio_vs_meal_seed": 1.0518444428333378,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.354
+      },
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "std_g": -0.254
+      }
+     ]
+    },
+    {
+     "level": "+0.10",
+     "rms_cohen_d": 0.3334361708644079,
+     "rms_ratio_vs_meal_seed": 1.0360455081196907,
+     "max_abs_cohen_d": 0.6214302444979469,
+     "energy": 0.8481141940525632,
+     "energy_ratio_vs_meal_seed": 1.355131338013617,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.621
+      },
+      {
+       "tar180": -0.566
+      },
+      {
+       "mean_g": -0.565
+      }
+     ]
+    },
+    {
+     "level": "+0.20",
+     "rms_cohen_d": 0.5258020884315253,
+     "rms_ratio_vs_meal_seed": 1.633760639906578,
+     "max_abs_cohen_d": 1.0071494100346032,
+     "energy": 1.3404983886616844,
+     "energy_ratio_vs_meal_seed": 2.141871209998429,
+     "novelty_rate": 0.18181818181818182,
+     "largest_effects": [
+      {
+       "mean_g": -1.007
+      },
+      {
+       "ac_1h": -0.827
+      },
+      {
+       "tar180": -0.76
+      }
+     ]
+    }
+   ]
+  },
+  "meal_scale": {
+   "first_useful": null,
+   "levels": [
+    {
+     "level": "+0.03",
+     "rms_cohen_d": 0.15491309450057705,
+     "rms_ratio_vs_meal_seed": 0.48134254688136474,
+     "max_abs_cohen_d": 0.29309512457082776,
+     "energy": 0.6235113752351955,
+     "energy_ratio_vs_meal_seed": 0.9962571197538695,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "bolus": 0.293
+      },
+      {
+       "max_g": -0.266
+      },
+      {
+       "n_bolus": 0.232
+      }
+     ]
+    },
+    {
+     "level": "+0.05",
+     "rms_cohen_d": 0.18599384955849788,
+     "rms_ratio_vs_meal_seed": 0.5779159827604068,
+     "max_abs_cohen_d": 0.35520950525713674,
+     "energy": 0.6621451085462837,
+     "energy_ratio_vs_meal_seed": 1.0579867583820748,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "bolus": 0.355
+      },
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "ac_1h": -0.248
+      }
+     ]
+    },
+    {
+     "level": "+0.10",
+     "rms_cohen_d": 0.23658010338980495,
+     "rms_ratio_vs_meal_seed": 0.7350964737631079,
+     "max_abs_cohen_d": 0.493935348022137,
+     "energy": 0.655025585836623,
+     "energy_ratio_vs_meal_seed": 1.046611063454178,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "bolus": 0.494
+      },
+      {
+       "n_bolus": 0.387
+      },
+      {
+       "ac_1h": -0.327
+      }
+     ]
+    },
+    {
+     "level": "+0.20",
+     "rms_cohen_d": 0.42052392444630926,
+     "rms_ratio_vs_meal_seed": 1.3066426532250255,
+     "max_abs_cohen_d": 0.8212583898787961,
+     "energy": 0.9623954121277496,
+     "energy_ratio_vs_meal_seed": 1.5377318192295408,
+     "novelty_rate": 0.09090909090909091,
+     "largest_effects": [
+      {
+       "ac_1h": -0.821
+      },
+      {
+       "bolus": 0.791
+      },
+      {
+       "carbs": 0.473
+      }
+     ]
+    }
+   ]
+  },
+  "dose_factor": {
+   "first_useful": null,
+   "levels": [
+    {
+     "level": "+0.03",
+     "rms_cohen_d": 0.12516369926425142,
+     "rms_ratio_vs_meal_seed": 0.38890588284467814,
+     "max_abs_cohen_d": 0.2901709321321924,
+     "energy": 0.608910509212226,
+     "energy_ratio_vs_meal_seed": 0.9729276067606724,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "bolus": 0.29
+      },
+      {
+       "n_bolus": 0.232
+      },
+      {
+       "max_g": -0.231
+      }
+     ]
+    },
+    {
+     "level": "+0.05",
+     "rms_cohen_d": 0.15820617160271117,
+     "rms_ratio_vs_meal_seed": 0.4915747233447432,
+     "max_abs_cohen_d": 0.3504600175453241,
+     "energy": 0.6205338924462005,
+     "energy_ratio_vs_meal_seed": 0.9914996469229016,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "bolus": 0.35
+      },
+      {
+       "max_g": -0.341
+      },
+      {
+       "n_bolus": 0.232
+      }
+     ]
+    },
+    {
+     "level": "+0.10",
+     "rms_cohen_d": 0.19587732665552032,
+     "rms_ratio_vs_meal_seed": 0.6086257045774137,
+     "max_abs_cohen_d": 0.4847463873753371,
+     "energy": 0.6085808395729018,
+     "energy_ratio_vs_meal_seed": 0.9724008549829368,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "bolus": 0.485
+      },
+      {
+       "max_g": -0.329
+      },
+      {
+       "n_bolus": 0.232
+      }
+     ]
+    },
+    {
+     "level": "+0.20",
+     "rms_cohen_d": 0.301996221107202,
+     "rms_ratio_vs_meal_seed": 0.9383559904017467,
+     "max_abs_cohen_d": 0.8028257989011587,
+     "energy": 0.7205085392294119,
+     "energy_ratio_vs_meal_seed": 1.1512408442909243,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "bolus": 0.803
+      },
+      {
+       "basal": -0.428
+      },
+      {
+       "tbr70": 0.332
+      }
+     ]
+    }
+   ]
+  },
+  "miss_bolus_prob": {
+   "first_useful": null,
+   "levels": [
+    {
+     "level": "+0.05",
+     "rms_cohen_d": 0.23626868933380796,
+     "rms_ratio_vs_meal_seed": 0.7341288548840745,
+     "max_abs_cohen_d": 0.4699300749811594,
+     "energy": 0.6302482964030283,
+     "energy_ratio_vs_meal_seed": 1.0070214874065722,
+     "novelty_rate": 0.18181818181818182,
+     "largest_effects": [
+      {
+       "mean_g": 0.47
+      },
+      {
+       "basal": 0.448
+      },
+      {
+       "std_g": -0.334
+      }
+     ]
+    },
+    {
+     "level": "+0.10",
+     "rms_cohen_d": 0.307300064752378,
+     "rms_ratio_vs_meal_seed": 0.954835976271631,
+     "max_abs_cohen_d": 0.6476274480821866,
+     "energy": 0.6901457618219284,
+     "energy_ratio_vs_meal_seed": 1.1027266802048288,
+     "novelty_rate": 0.18181818181818182,
+     "largest_effects": [
+      {
+       "basal": 0.648
+      },
+      {
+       "mean_g": 0.531
+      },
+      {
+       "bolus": -0.415
+      }
+     ]
+    },
+    {
+     "level": "+0.20",
+     "rms_cohen_d": 0.4566782524802958,
+     "rms_ratio_vs_meal_seed": 1.418980583035075,
+     "max_abs_cohen_d": 1.0057731191546178,
+     "energy": 0.9562059705176607,
+     "energy_ratio_vs_meal_seed": 1.5278422237606113,
+     "novelty_rate": 0.5454545454545454,
+     "largest_effects": [
+      {
+       "basal": 1.006
+      },
+      {
+       "mean_g": 0.76
+      },
+      {
+       "bolus": -0.726
+      }
+     ]
+    }
+   ]
+  },
+  "log_prob": {
+   "first_useful": null,
+   "levels": [
+    {
+     "level": "+0.05",
+     "rms_cohen_d": 0.16425011978891751,
+     "rms_ratio_vs_meal_seed": 0.5103543457036313,
+     "max_abs_cohen_d": 0.3092208432180436,
+     "energy": 0.6113705412365542,
+     "energy_ratio_vs_meal_seed": 0.9768582879260881,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "carbs": 0.287
+      },
+      {
+       "max_g": -0.248
+      }
+     ]
+    },
+    {
+     "level": "+0.10",
+     "rms_cohen_d": 0.17828751946870344,
+     "rms_ratio_vs_meal_seed": 0.5539710440546841,
+     "max_abs_cohen_d": 0.34745893644592696,
+     "energy": 0.6172093125390319,
+     "energy_ratio_vs_meal_seed": 0.9861875763909758,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "carbs": 0.347
+      },
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "n_meals": 0.256
+      }
+     ]
+    },
+    {
+     "level": "+0.20",
+     "rms_cohen_d": 0.28061376057759957,
+     "rms_ratio_vs_meal_seed": 0.8719168811509096,
+     "max_abs_cohen_d": 0.6586899269117099,
+     "energy": 0.6861197240229764,
+     "energy_ratio_vs_meal_seed": 1.0962938082783285,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "carbs": 0.659
+      },
+      {
+       "n_meals": 0.64
+      },
+      {
+       "n_bolus": 0.309
+      }
+     ]
+    }
+   ]
+  },
+  "snack_prob": {
+   "first_useful": {
+    "level": "+0.05",
+    "rms_ratio_vs_meal_seed": 0.7810428885847533,
+    "novelty_rate": 0.8181818181818182,
+    "max_abs_cohen_d": 0.5411364756315771,
+    "largest_effects": [
+     {
+      "n_bolus": 0.541
+     },
+     {
+      "mean_g": 0.457
+     },
+     {
+      "basal": 0.417
+     }
+    ]
+   },
+   "levels": [
+    {
+     "level": "+0.05",
+     "rms_cohen_d": 0.2513672884149894,
+     "rms_ratio_vs_meal_seed": 0.7810428885847533,
+     "max_abs_cohen_d": 0.5411364756315771,
+     "energy": 0.695783512371503,
+     "energy_ratio_vs_meal_seed": 1.1117347742789607,
+     "novelty_rate": 0.8181818181818182,
+     "largest_effects": [
+      {
+       "n_bolus": 0.541
+      },
+      {
+       "mean_g": 0.457
+      },
+      {
+       "basal": 0.417
+      }
+     ]
+    },
+    {
+     "level": "+0.10",
+     "rms_cohen_d": 0.3129165702047137,
+     "rms_ratio_vs_meal_seed": 0.9722874580054122,
+     "max_abs_cohen_d": 0.5421400440412808,
+     "energy": 0.8265656088785436,
+     "energy_ratio_vs_meal_seed": 1.3207006407514512,
+     "novelty_rate": 1.0,
+     "largest_effects": [
+      {
+       "max_g": -0.542
+      },
+      {
+       "ac_1h": -0.54
+      },
+      {
+       "n_bolus": 0.464
+      }
+     ]
+    },
+    {
+     "level": "+0.20",
+     "rms_cohen_d": 0.24657807337571366,
+     "rms_ratio_vs_meal_seed": 0.7661619453565556,
+     "max_abs_cohen_d": 0.44484738011388797,
+     "energy": 0.6226493315392245,
+     "energy_ratio_vs_meal_seed": 0.9948797316198903,
+     "novelty_rate": 0.5454545454545454,
+     "largest_effects": [
+      {
+       "min_g": -0.445
+      },
+      {
+       "max_g": -0.435
+      },
+      {
+       "n_bolus": 0.387
+      }
+     ]
+    }
+   ]
+  },
+  "carb_count_sigma": {
+   "first_useful": null,
+   "levels": [
+    {
+     "level": "+0.05",
+     "rms_cohen_d": 0.12561694027955791,
+     "rms_ratio_vs_meal_seed": 0.3903141833202581,
+     "max_abs_cohen_d": 0.30330618563072714,
+     "energy": 0.6114581744289929,
+     "energy_ratio_vs_meal_seed": 0.9769983097370147,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.303
+      },
+      {
+       "std_g": -0.203
+      },
+      {
+       "bolus": 0.179
+      }
+     ]
+    },
+    {
+     "level": "+0.10",
+     "rms_cohen_d": 0.17738558659517914,
+     "rms_ratio_vs_meal_seed": 0.5511685781439886,
+     "max_abs_cohen_d": 0.459631620340103,
+     "energy": 0.6462538156068627,
+     "energy_ratio_vs_meal_seed": 1.032595379231982,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.46
+      },
+      {
+       "std_g": -0.254
+      },
+      {
+       "n_bolus": 0.232
+      }
+     ]
+    },
+    {
+     "level": "+0.20",
+     "rms_cohen_d": 0.16248314080707488,
+     "rms_ratio_vs_meal_seed": 0.5048640276246595,
+     "max_abs_cohen_d": 0.35452097730395105,
+     "energy": 0.6344082037455703,
+     "energy_ratio_vs_meal_seed": 1.0136682583752024,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.355
+      },
+      {
+       "std_g": -0.259
+      },
+      {
+       "n_bolus": 0.232
+      }
+     ]
+    }
+   ]
+  },
+  "bolus_delay": {
+   "first_useful": null,
+   "levels": [
+    {
+     "level": "+5min",
+     "rms_cohen_d": 0.13466238273409528,
+     "rms_ratio_vs_meal_seed": 0.4184199823992354,
+     "max_abs_cohen_d": 0.3092208432180436,
+     "energy": 0.606489949963045,
+     "energy_ratio_vs_meal_seed": 0.9690599958692543,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "max_g": -0.266
+      },
+      {
+       "bolus": 0.211
+      }
+     ]
+    },
+    {
+     "level": "+10min",
+     "rms_cohen_d": 0.12511891901375027,
+     "rms_ratio_vs_meal_seed": 0.38876674263903127,
+     "max_abs_cohen_d": 0.2869157177386774,
+     "energy": 0.5959257146019956,
+     "energy_ratio_vs_meal_seed": 0.9521802802598462,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.287
+      },
+      {
+       "n_bolus": 0.232
+      },
+      {
+       "bolus": 0.214
+      }
+     ]
+    },
+    {
+     "level": "+20min",
+     "rms_cohen_d": 0.19837272502743591,
+     "rms_ratio_vs_meal_seed": 0.6163793513023327,
+     "max_abs_cohen_d": 0.45931161979911367,
+     "energy": 0.6673761080595195,
+     "energy_ratio_vs_meal_seed": 1.0663449387064101,
+     "novelty_rate": 0.09090909090909091,
+     "largest_effects": [
+      {
+       "max_g": -0.459
+      },
+      {
+       "n_bolus": 0.387
+      },
+      {
+       "bolus": 0.234
+      }
+     ]
+    },
+    {
+     "level": "+40min",
+     "rms_cohen_d": 0.18535431784334563,
+     "rms_ratio_vs_meal_seed": 0.5759288439354081,
+     "max_abs_cohen_d": 0.3984472762129144,
+     "energy": 0.6506056968096612,
+     "energy_ratio_vs_meal_seed": 1.0395488893118512,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.398
+      },
+      {
+       "n_bolus": 0.387
+      },
+      {
+       "bolus": 0.239
+      }
+     ]
+    }
+   ]
+  },
+  "target": {
+   "first_useful": {
+    "level": "+20mg/dL",
+    "rms_ratio_vs_meal_seed": 2.480976118872647,
+    "novelty_rate": 0.5454545454545454,
+    "max_abs_cohen_d": 2.14983435135664,
+    "largest_effects": [
+     {
+      "mean_g": 2.15
+     },
+     {
+      "tar180": 1.21
+     },
+     {
+      "basal": -1.014
+     }
+    ]
+   },
+   "levels": [
+    {
+     "level": "+5mg/dL",
+     "rms_cohen_d": 0.20936954649602577,
+     "rms_ratio_vs_meal_seed": 0.6505484321689665,
+     "max_abs_cohen_d": 0.5583335465849162,
+     "energy": 0.6790301384242268,
+     "energy_ratio_vs_meal_seed": 1.084965947377323,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "mean_g": 0.558
+      },
+      {
+       "min_g": 0.326
+      },
+      {
+       "basal": -0.287
+      }
+     ]
+    },
+    {
+     "level": "+10mg/dL",
+     "rms_cohen_d": 0.35575272724528584,
+     "rms_ratio_vs_meal_seed": 1.1053870193755602,
+     "max_abs_cohen_d": 1.0465145390080723,
+     "energy": 0.8403061501919966,
+     "energy_ratio_vs_meal_seed": 1.3426555122365722,
+     "novelty_rate": 0.09090909090909091,
+     "largest_effects": [
+      {
+       "mean_g": 1.047
+      },
+      {
+       "basal": -0.508
+      },
+      {
+       "tar180": 0.469
+      }
+     ]
+    },
+    {
+     "level": "+20mg/dL",
+     "rms_cohen_d": 0.7984660621561872,
+     "rms_ratio_vs_meal_seed": 2.480976118872647,
+     "max_abs_cohen_d": 2.14983435135664,
+     "energy": 1.5461142868262767,
+     "energy_ratio_vs_meal_seed": 2.470407802300039,
+     "novelty_rate": 0.5454545454545454,
+     "largest_effects": [
+      {
+       "mean_g": 2.15
+      },
+      {
+       "tar180": 1.21
+      },
+      {
+       "basal": -1.014
+      }
+     ]
+    },
+    {
+     "level": "+40mg/dL",
+     "rms_cohen_d": 1.5698645612203066,
+     "rms_ratio_vs_meal_seed": 4.877848503334647,
+     "max_abs_cohen_d": 4.197538276511407,
+     "energy": 2.8606333601514278,
+     "energy_ratio_vs_meal_seed": 4.570768818742514,
+     "novelty_rate": 1.0,
+     "largest_effects": [
+      {
+       "mean_g": 4.198
+      },
+      {
+       "tar180": 2.311
+      },
+      {
+       "basal": -2.141
+      }
+     ]
+    }
+   ]
+  },
+  "correction_threshold": {
+   "first_useful": null,
+   "levels": [
+    {
+     "level": "+20mg/dL",
+     "rms_cohen_d": 0.13825196341992657,
+     "rms_ratio_vs_meal_seed": 0.42957344825132804,
+     "max_abs_cohen_d": 0.3092208432180436,
+     "energy": 0.6158215212076925,
+     "energy_ratio_vs_meal_seed": 0.9839701397097957,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "max_g": -0.248
+      },
+      {
+       "bolus": 0.209
+      }
+     ]
+    },
+    {
+     "level": "+40mg/dL",
+     "rms_cohen_d": 0.13825196341992657,
+     "rms_ratio_vs_meal_seed": 0.42957344825132804,
+     "max_abs_cohen_d": 0.3092208432180436,
+     "energy": 0.6158215212076925,
+     "energy_ratio_vs_meal_seed": 0.9839701397097957,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "max_g": -0.248
+      },
+      {
+       "bolus": 0.209
+      }
+     ]
+    },
+    {
+     "level": "+80mg/dL",
+     "rms_cohen_d": 0.13825196341992657,
+     "rms_ratio_vs_meal_seed": 0.42957344825132804,
+     "max_abs_cohen_d": 0.3092208432180436,
+     "energy": 0.6158215212076925,
+     "energy_ratio_vs_meal_seed": 0.9839701397097957,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "max_g": -0.248
+      },
+      {
+       "bolus": 0.209
+      }
+     ]
+    }
+   ]
+  },
+  "loop": {
+   "first_useful": {
+    "level": "off",
+    "rms_ratio_vs_meal_seed": 9.494740489779423,
+    "novelty_rate": 1.0,
+    "max_abs_cohen_d": 7.544191919191918,
+    "largest_effects": [
+     {
+      "tar250": 7.544
+     },
+     {
+      "mean_g": 4.202
+     },
+     {
+      "max_g": 3.947
+     }
+    ]
+   },
+   "levels": [
+    {
+     "level": "off",
+     "rms_cohen_d": 3.055744064765116,
+     "rms_ratio_vs_meal_seed": 9.494740489779423,
+     "max_abs_cohen_d": 7.544191919191918,
+     "energy": 5.339803486205212,
+     "energy_ratio_vs_meal_seed": 8.532029169815516,
+     "novelty_rate": 1.0,
+     "largest_effects": [
+      {
+       "tar250": 7.544
+      },
+      {
+       "mean_g": 4.202
+      },
+      {
+       "max_g": 3.947
+      }
+     ]
+    }
+   ]
+  },
+  "published": {
+   "first_useful": {
+    "level": "adult#002",
+    "rms_ratio_vs_meal_seed": 2.6548047760575106,
+    "novelty_rate": 0.6363636363636364,
+    "max_abs_cohen_d": 1.5284263501301234,
+    "largest_effects": [
+     {
+      "std_g": -1.528
+     },
+     {
+      "max_g": -1.458
+     },
+     {
+      "tar180": -1.414
+     }
+    ]
+   },
+   "levels": [
+    {
+     "level": "adult#002",
+     "rms_cohen_d": 0.8544102860189162,
+     "rms_ratio_vs_meal_seed": 2.6548047760575106,
+     "max_abs_cohen_d": 1.5284263501301234,
+     "energy": 2.1301712239750428,
+     "energy_ratio_vs_meal_seed": 3.4036239473248324,
+     "novelty_rate": 0.6363636363636364,
+     "largest_effects": [
+      {
+       "std_g": -1.528
+      },
+      {
+       "max_g": -1.458
+      },
+      {
+       "tar180": -1.414
+      }
+     ]
+    }
+   ]
+  },
+  "jitter_sigma": {
+   "first_useful": null,
+   "levels": [
+    {
+     "level": "sigma=0.02",
+     "rms_cohen_d": 0.162603748149388,
+     "rms_ratio_vs_meal_seed": 0.5052387760957862,
+     "max_abs_cohen_d": 0.33417991407932135,
+     "energy": 0.6549748615451803,
+     "energy_ratio_vs_meal_seed": 1.0465300153153607,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.327
+      },
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "std_g": -0.216
+      }
+     ],
+     "draws": 3
+    },
+    {
+     "level": "sigma=0.05",
+     "rms_cohen_d": 0.1497889792269424,
+     "rms_ratio_vs_meal_seed": 0.46542100903928246,
+     "max_abs_cohen_d": 0.3360099310185619,
+     "energy": 0.6426874345362972,
+     "energy_ratio_vs_meal_seed": 1.026896954673222,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "max_g": -0.418
+      },
+      {
+       "n_bolus": 0.309
+      },
+      {
+       "ac_1h": -0.305
+      }
+     ],
+     "draws": 3
+    },
+    {
+     "level": "sigma=0.10",
+     "rms_cohen_d": 0.1293350208451796,
+     "rms_ratio_vs_meal_seed": 0.40186692116166617,
+     "max_abs_cohen_d": 0.3137804342922296,
+     "energy": 0.5771623042856282,
+     "energy_ratio_vs_meal_seed": 0.9221997829329243,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "basal": -0.287
+      },
+      {
+       "min_g": -0.151
+      },
+      {
+       "bolus": 0.145
+      }
+     ],
+     "draws": 3
+    },
+    {
+     "level": "sigma=0.15",
+     "rms_cohen_d": 0.16625053099740153,
+     "rms_ratio_vs_meal_seed": 0.5165699792432359,
+     "max_abs_cohen_d": 0.3146113978217699,
+     "energy": 0.6604747638258388,
+     "energy_ratio_vs_meal_seed": 1.0553178530721132,
+     "novelty_rate": 0.0,
+     "largest_effects": [
+      {
+       "ac_1h": -1.247
+      },
+      {
+       "tar180": -0.458
+      },
+      {
+       "abs_step": 0.425
+      }
+     ],
+     "draws": 3
+    },
+    {
+     "level": "sigma=0.25",
+     "rms_cohen_d": 0.3109658456492199,
+     "rms_ratio_vs_meal_seed": 0.9662262097369393,
+     "max_abs_cohen_d": 0.6771013733041251,
+     "energy": 0.7591087515646651,
+     "energy_ratio_vs_meal_seed": 1.21291692253168,
+     "novelty_rate": 0.09090909090909091,
+     "largest_effects": [
+      {
+       "tar180": 0.457
+      },
+      {
+       "mean_g": 0.428
+      },
+      {
+       "n_bolus": 0.387
+      }
+     ],
+     "draws": 3
+    }
+   ]
+  }
+ },
+ "shape_same_meals": {
+  "days": 8,
+  "note": "median RMSE and correlation of clock-aligned days against the unperturbed stay, same meal seed, except other_meals",
+  "pairs": {
+   "Vmx:x1.20": {
+    "median_rmse_mgdl": 7.265366019793007,
+    "median_corr": 0.9924992724130804,
+    "days": 7
+   },
+   "Vmx:x1.10": {
+    "median_rmse_mgdl": 4.928780959982079,
+    "median_corr": 0.9944242270755765,
+    "days": 7
+   },
+   "kabs:x1.20": {
+    "median_rmse_mgdl": 1.8285967320130116,
+    "median_corr": 0.9990944191262136,
+    "days": 7
+   },
+   "Vmx:x1.40": {
+    "median_rmse_mgdl": 9.248447012197792,
+    "median_corr": 0.9723826304434828,
+    "days": 7
+   },
+   "kabs:x1.40": {
+    "median_rmse_mgdl": 3.034154624293598,
+    "median_corr": 0.9972065622590184,
+    "days": 7
+   },
+   "other_meals": {
+    "median_rmse_mgdl": 36.64252559818426,
+    "median_corr": 0.654203406491099,
+    "days": 7
+   },
+   "kmax:x1.40": {
+    "median_rmse_mgdl": 16.53038934823848,
+    "median_corr": 0.9081113391416247,
+    "days": 7
+   },
+   "ki:x1.50": {
+    "median_rmse_mgdl": 6.5894119124994885,
+    "median_corr": 0.989075167541326,
+    "days": 7
+   },
+   "p2u:x1.50": {
+    "median_rmse_mgdl": 3.297112019985163,
+    "median_corr": 0.9963635989679054,
+    "days": 7
+   },
+   "basal:+0.10": {
+    "median_rmse_mgdl": 7.128293605099312,
+    "median_corr": 0.9950982633491621,
+    "days": 7
+   },
+   "target:+10": {
+    "median_rmse_mgdl": 9.705042530576543,
+    "median_corr": 0.9956020044090567,
+    "days": 7
+   },
+   "kmax:x1.20": {
+    "median_rmse_mgdl": 10.34948840747352,
+    "median_corr": 0.9469107198079565,
+    "days": 7
+   },
+   "ksc:x1.50": {
+    "median_rmse_mgdl": 2.269854630760645,
+    "median_corr": 0.998057437895497,
+    "days": 7
+   },
+   "delay:+40": {
+    "median_rmse_mgdl": 5.601080747039705,
+    "median_corr": 0.9866337114032346,
+    "days": 7
+   }
+  }
+ }
+}

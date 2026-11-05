@@ -1,0 +1,52 @@
+{
+ "patient_mix": {
+  "adult": 0.65,
+  "adolescent": 0.2,
+  "child": 0.15
+ },
+ "jitter_sigma": 0.18001804783225828,
+ "loop_fraction": 0.6,
+ "basal_factor": [
+  0.85,
+  1.15
+ ],
+ "carb_count_sigma": [
+  0.1,
+  0.3
+ ],
+ "miss_bolus_prob": [
+  0.031031006565799442,
+  0.1551550328289972
+ ],
+ "bolus_delay_minutes": [
+  -10.0,
+  20.0
+ ],
+ "meal_scale": [
+  0.8272864934350621,
+  1.3443405518319758
+ ],
+ "meal_size_sigma": 0.25,
+ "snack_prob": [
+  0.2,
+  0.5
+ ],
+ "correction_threshold": [
+  198.81129432782427,
+  278.81129432782427
+ ],
+ "loop_target": [
+  106.78913563071895,
+  136.78913563071896
+ ],
+ "loop_max_basal_multiple": 3.435714388974095,
+ "rescue_carb_grams": 15.0,
+ "rescue_below": 65.0,
+ "sensor": "Dexcom",
+ "dropouts_per_day": 0.3,
+ "short_gap_share": 0.5,
+ "long_gap_minutes": [
+  30.0,
+  180.0
+ ]
+}

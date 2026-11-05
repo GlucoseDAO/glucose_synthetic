@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Synthetic glucose — recent work</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  :root {
+    --bg: #0f1c24;
+    --bg2: #162a35;
+    --card: #1c3543;
+    --text: #e8f1f4;
+    --muted: #8aa4b0;
+    --accent: #3db8a0;
+    --accent2: #e8a04a;
+    --warn: #d96b6b;
+    --line: #2a4655;
+    --real: #3db8a0;
+    --synth: #e8a04a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+  }
+  #deck { height: 100%; position: relative; }
+  .slide {
+    display: none;
+    height: 100%;
+    padding: 3.2vh 5vw 8vh;
+    flex-direction: column;
+    justify-content: center;
+    background:
+      radial-gradient(ellipse 80% 50% at 10% 0%, #1a3a45 0%, transparent 55%),
+      radial-gradient(ellipse 60% 40% at 90% 100%, #243018 0%, transparent 50%),
+      var(--bg);
+  }
+  .slide.active { display: flex; }
+  .slide.dark {
+    background: linear-gradient(145deg, #0a1419 0%, #132830 55%, #0f1c24 100%);
+  }
+  h1 {
+    font-size: clamp(2rem, 4.2vw, 3.4rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+  }
+  h2 {
+    font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    margin-bottom: 1.2rem;
+  }
+  .kicker {
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    max-width: 42rem;
+    line-height: 1.45;
+  }
+  .row {
+    display: grid;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+  .row.two { grid-template-columns: 1.15fr 1fr; }
+  .row.three { grid-template-columns: repeat(3, 1fr); }
+  .row.half { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 900px) {
+    .row.two, .row.three, .row.half { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
+  }
+  .card h3 {
+    font-size: 1.05rem;
+    font-weight: 650;
+    margin-bottom: 0.55rem;
+  }
+  .card p, .card li {
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+  .card ul { padding-left: 1.1rem; }
+  .card li { margin: 0.35rem 0; }
+  .chart-wrap { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+  .chart-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.4rem;
+  }
+  .chart-toolbar button {
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 0.28rem 0.7rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .chart-toolbar button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .chart {
+    width: 100%;
+    height: min(48vh, 420px);
+    min-height: 280px;
+  }
+  .chart.tall { height: min(52vh, 460px); }
+  .chart.short { height: min(36vh, 320px); }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .stat {
+    background: var(--bg2);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+  }
+  .stat .n {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+  .stat .l {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 0.5rem;
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 2.2rem 1fr;
+    gap: 0.85rem;
+    align-items: start;
+  }
+  .tl-num {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #0a1419;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+  }
+  .tl-item.muted .tl-num { background: var(--line); color: var(--muted); }
+  .tl-body strong { display: block; font-size: 1.05rem; margin-bottom: 0.15rem; }
+  .tl-body span { color: var(--muted); font-size: 0.92rem; }
+  .formula {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    color: var(--accent2);
+    margin: 0.8rem 0 1rem;
+  }
+  .nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.25rem;
+    background: rgba(10, 20, 25, 0.85);
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    z-index: 20;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .nav button {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 0.35rem 0.75rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .nav button:hover { border-color: var(--accent); color: var(--accent); }
+  .dots { display: flex; gap: 6px; align-items: center; }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--line); cursor: pointer;
+  }
+  .dot.on { background: var(--accent); }
+  .hint { font-size: 0.78rem; opacity: 0.75; }
+  .pass {
+    display: inline-block;
+    background: rgba(61, 184, 160, 0.18);
+    color: var(--accent);
+    border: 1px solid rgba(61, 184, 160, 0.45);
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.82rem;
+    font-weight: 650;
+    margin-bottom: 0.75rem;
+  }
+  .callout {
+    border-left: 3px solid var(--accent2);
+    padding-left: 0.9rem;
+    margin-top: 0.9rem;
+    color: var(--text);
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+  table.simple {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    margin-top: 0.5rem;
+  }
+  table.simple th, table.simple td {
+    text-align: left;
+    padding: 0.45rem 0.55rem;
+    border-bottom: 1px solid var(--line);
+  }
+  table.simple th { color: var(--muted); font-weight: 600; }
+  .fail { color: var(--warn); font-weight: 650; }
+  .ok { color: var(--accent); font-weight: 650; }
+</style>
+</head>
+<body>
+<div id="deck">
+
+  <!-- 0 -->
+  <section class="slide dark active" data-title="Title">
+    <div class="kicker">GlucoseDAO · synthetic data</div>
+    <h1>What we built recently</h1>
+    <p class="sub">
+      From a realism-passing cohort to a longer useful stay —
+      and what still limits how large a useful synthetic dataset can be.
+    </p>
+    <div class="stat-grid" style="max-width:720px;margin-top:2rem">
+      <div class="stat"><div class="n">5</div><div class="l">steps in order</div></div>
+      <div class="stat"><div class="n">v4 → v5</div><div class="l">generator configs</div></div>
+      <div class="stat"><div class="n">30 days</div><div class="l">useful stay now</div></div>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="slide" data-title="Roadmap">
+    <div class="kicker">Chronology</div>
+    <h2>Five steps, in the order we did them</h2>
+    <div class="timeline" style="max-width:720px">
+      <div class="tl-item"><div class="tl-num">1</div><div class="tl-body"><strong>v4 — meet realism</strong><span>Fit synthetic distributions to real users; nine-metric gate passes</span></div></div>
+      <div class="tl-item"><div class="tl-num">2</div><div class="tl-body"><strong>Rewrite with Polars</strong><span>Faster scoring and cohort tooling so probes stay cheap</span></div></div>
+      <div class="tl-item"><div class="tl-num">3</div><div class="tl-body"><strong>Variability criteria</strong><span>When is a new user real? How long is one user useful?</span></div></div>
+      <div class="tl-item"><div class="tl-num">4</div><div class="tl-body"><strong>30-day useful horizon</strong><span>Long-stay terms: day-to-day memory instead of redraws</span></div></div>
+      <div class="tl-item"><div class="tl-num">5</div><div class="tl-body"><strong>Seasonal climate</strong><span>Year-scale mix of illness, meals, exercise — next probe</span></div></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" data-title="Why realism" data-chart="whyRealism">
+    <div class="kicker">Step 1 · why it matters</div>
+    <h2>Why fit the distribution of real people?</h2>
+    <div class="row two">
+      <div class="chart-wrap">
+        <div class="chart-toolbar">
+          <button type="button" id="playWhy">Play</button>
+          <button type="button" id="mismatchWhy">Mismatch</button>
+          <button type="button" id="alignedWhy">Aligned</button>
+          <button type="button" id="resetWhy" title="Rebuild chart from scratch">Reset</button>
+        </div>
+        <div id="chartWhy" class="chart tall"></div>
+      </div>
+      <div class="card">
+        <h3>Pretraining only helps if the days look like people</h3>
+        <ul>
+          <li>A model trained on fake shapes learns the wrong dynamics.</li>
+          <li>The realism gate checks that synthetic <em>medians</em> sit inside the real 10th–90th band.</li>
+          <li>Without that, a later MARD null is unreadable: was the idea wrong, or was the data never near real?</li>
+        </ul>
+        <p class="callout">Fitting realism is not decoration — it is the condition under which synthetic pretraining is a fair experiment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" data-title="Gate animation" data-chart="gateAnim">
+    <div class="kicker">Step 1 · realism gate</div>
+    <h2>v1 → v4: medians walk into the real band</h2>
+    <p class="sub" style="margin-bottom:0.8rem">Animated: each version’s synthetic median vs the real p10–p90 band (shaded).</p>
+    <div class="chart-wrap">
+      <div class="chart-toolbar">
+        <button type="button" id="resetGate" title="Rebuild chart from scratch">Reset</button>
+      </div>
+      <div id="chartGate" class="chart tall"></div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" data-title="v4 passed">
+    <div class="kicker">Step 1 · result</div>
+    <div class="pass">Realism gate: passed (v4)</div>
+    <h2>v4 matches real people on the nine gate metrics</h2>
+    <div class="row two">
+      <div class="card">
+        <h3>What changed along the way</h3>
+        <table class="simple">
+          <tr><th>Version</th><th>Main fix</th></tr>
+          <tr><td>v1 → v2</td><td>Partial logging, under-dosing (carbs, highs)</td></tr>
+          <tr><td>v2 → v3</td><td>Slower gut + dawn sine (meal rise)</td></tr>
+          <tr><td>v3 → v4</td><td>Loop excess labeled as boluses (ledger)</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Still imperfect shapes</h3>
+        <ul>
+          <li>Meal rise centered but too wide</li>
+          <li>Bolus count has no real upper tail (62/day)</li>
+          <li>Mean glucose ~9 mg/dL low; CV a bit low</li>
+        </ul>
+        <p style="margin-top:0.8rem;color:var(--muted)">Gate = median inside band. Passing does not mean identical distributions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" data-title="Polars">
+    <div class="kicker">Step 2</div>
+    <h2>Optimization and rewrite with Polars</h2>
+    <div class="row three">
+      <div class="card">
+        <h3>Why</h3>
+        <p>Realism tables, variability probes, and long stays need many person-days. Slow tooling makes the next experiment expensive.</p>
+      </div>
+      <div class="card">
+        <h3>What</h3>
+        <p>Cohort outputs and metric pipelines use Polars (lazy scans / efficient joins) instead of heavy pandas materialization where it mattered.</p>
+      </div>
+      <div class="card">
+        <h3>Effect</h3>
+        <p>Cheaper iteration: tune knobs against a realism table, then re-score variability and long-stay curves without waiting on I/O.</p>
+      </div>
+    </div>
+    <p class="callout">This step does not change biology — it makes the biology checkable at cohort scale.</p>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide" data-title="Variability" data-chart="variability">
+    <div class="kicker">Step 3</div>
+    <h2>Variability: when is a day (or user) useful?</h2>
+    <div class="row two">
+      <div id="chartVar" class="chart tall"></div>
+      <div class="card">
+        <h3>Two questions</h3>
+        <ul>
+          <li><strong>Length:</strong> energy distance from the first n days to a held-out tail falls to the floor by ~14 days on v4 — after that, another day redraws the same cloud.</li>
+          <li><strong>New user:</strong> only moves that beat a new meal-seed of the same person (published patient, loop vs injections, target/basal steps…).</li>
+        </ul>
+        <p style="margin-top:0.9rem;color:var(--muted)">v4 jitter (σ≈0.1) alone does <em>not</em> make a new user. Grid size ≈ 120–180 distinct bodies.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" data-title="Dataset size" data-chart="datasetSize">
+    <div class="kicker">What the useful file size depends on</div>
+    <h2>Useful rows = users × useful days × 288</h2>
+    <div class="formula">useful rows ≈ (# distinct bodies) × (useful stay D) × 288 steps/day</div>
+    <div class="row two">
+      <div id="chartSize" class="chart short"></div>
+      <div class="card">
+        <h3>Not free knobs</h3>
+        <ul>
+          <li><strong>Distinct users</strong> — behaviour grid (patients × delivery × glucose level). Extra seeds of the same cell are not new users.</li>
+          <li><strong>Useful days D</strong> — how long the day-cloud keeps moving before redraw. Was ~14; with long-stay terms, ~30.</li>
+          <li><strong>Realism + variability bars</strong> — amplitudes that break the gate or the between-person SD are turned down.</li>
+        </ul>
+        <p class="callout">Filling <code>train.parquet</code> (~133M rows) by repeating stays does not add information.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide" data-title="30 days" data-chart="horizon">
+    <div class="kicker">Step 4</div>
+    <h2>Longer horizon: useful stay to ~30 days</h2>
+    <div class="row two">
+      <div id="chartHorizon" class="chart tall"></div>
+      <div class="card">
+        <h3>What we added (v5)</h3>
+        <ul>
+          <li>Insulin-need AR(1) on target &amp; basal</li>
+          <li>Weekend meals, infusion-site steps</li>
+          <li>Illness &amp; exercise episodes</li>
+          <li>28-day cycle</li>
+        </ul>
+        <div class="stat-grid">
+          <div class="stat"><div class="n">8 → 16</div><div class="l">within-person SD (mg/dL)</div></div>
+          <div class="stat"><div class="n">0.34</div><div class="l">lag-1 (target 0.15–0.35)</div></div>
+          <div class="stat"><div class="n">30 d</div><div class="l">useful stay on probe</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide" data-title="Season">
+    <div class="kicker">Step 5 · in progress</div>
+    <h2>Seasonal climate — next lever past a month</h2>
+    <div class="row half">
+      <div class="card">
+        <h3>Idea</h3>
+        <p>Not a year-long glucose offset (that would invent a new person). Season is a shared climate on rates: illness, evening meals, outdoor exercise, dawn clock, site absorption.</p>
+        <p style="margin-top:0.7rem;color:var(--muted)">Winter and summer are different mixes of the same long-stay terms. Off for stays under two months.</p>
+      </div>
+      <div class="card">
+        <h3>Status</h3>
+        <ul>
+          <li>Specified in <code>LONG_STAY.md</code></li>
+          <li>Amplitudes in config; climate off in v5 probes</li>
+          <li>Next: 180-day probe, within-season useful length</li>
+        </ul>
+        <p class="callout">If climate works, D can grow toward months — and useful rows grow with D, not with copy-paste.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide dark" data-title="Summary">
+    <div class="kicker">Takeaway</div>
+    <h2>In one line each</h2>
+    <div class="timeline" style="max-width:760px;margin-top:0.5rem">
+      <div class="tl-item"><div class="tl-num">1</div><div class="tl-body"><strong>Realism first</strong><span>v4 gate passed — distributions fit so pretraining is a fair test</span></div></div>
+      <div class="tl-item"><div class="tl-num">2</div><div class="tl-body"><strong>Polars</strong><span>Fast enough to score cohorts while tuning</span></div></div>
+      <div class="tl-item"><div class="tl-num">3</div><div class="tl-body"><strong>Variability</strong><span>Grid of distinct users; don’t count jitter copies</span></div></div>
+      <div class="tl-item"><div class="tl-num">4</div><div class="tl-body"><strong>30-day stay</strong><span>Memory terms stop early redraw; ~1.6M rows from ~180 users</span></div></div>
+      <div class="tl-item"><div class="tl-num">5</div><div class="tl-body"><strong>Season next</strong><span>Climate on rates to push useful length past a month</span></div></div>
+    </div>
+  </section>
+
+</div>
+
+<nav class="nav">
+  <button type="button" id="prevBtn">← Prev</button>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+    <div class="dots" id="dots"></div>
+    <div class="hint">← → or click · F for fullscreen</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <span id="pageLabel">1 / 11</span>
+    <button type="button" id="nextBtn">Next →</button>
+  </div>
+</nav>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const dots = document.getElementById("dots");
+  const pageLabel = document.getElementById("pageLabel");
+  let i = 0;
+  const chartReady = {};
+
+  slides.forEach((_, idx) => {
+    const d = document.createElement("div");
+    d.className = "dot" + (idx === 0 ? " on" : "");
+    d.addEventListener("click", () => go(idx));
+    dots.appendChild(d);
+  });
+
+  function go(n) {
+    slides[i].classList.remove("active");
+    dots.children[i].classList.remove("on");
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add("active");
+    dots.children[i].classList.add("on");
+    pageLabel.textContent = (i + 1) + " / " + slides.length;
+    const key = slides[i].dataset.chart;
+    if (key) ensureChart(key);
+  }
+
+  document.getElementById("prevBtn").onclick = () => go(i - 1);
+  document.getElementById("nextBtn").onclick = () => go(i + 1);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+      e.preventDefault(); go(i + 1);
+    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+      e.preventDefault(); go(i - 1);
+    } else if (e.key === "f" || e.key === "F") {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    } else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(slides.length - 1);
+  });
+
+  const layoutBase = {
+    paper_bgcolor: "rgba(0,0,0,0)",
+    plot_bgcolor: "rgba(0,0,0,0)",
+    font: { color: "#c5d5dc", family: "Segoe UI, sans-serif", size: 12 },
+    // Extra top room so title sits high; legend lives below the plot so it never covers the title.
+    margin: { t: 56, r: 24, b: 72, l: 52 },
+    title: { y: 0.98, yanchor: "top", pad: { t: 0, b: 8 } },
+    legend: {
+      orientation: "h",
+      y: -0.22,
+      yanchor: "top",
+      x: 0,
+      xanchor: "left",
+      bgcolor: "rgba(0,0,0,0)",
+    },
+  };
+
+  function ensureChart(key) {
+    if (chartReady[key]) {
+      if (key === "gateAnim") playGate();
+      return;
+    }
+    chartReady[key] = true;
+    if (key === "whyRealism") buildWhy();
+    else if (key === "gateAnim") buildGate();
+    else if (key === "variability") buildVar();
+    else if (key === "datasetSize") buildSize();
+    else if (key === "horizon") buildHorizon();
+  }
+
+  let gateTimer = null;
+  let whyAutoTimer = null;
+
+  function hardReset(key, divId) {
+    if (key === "gateAnim" && gateTimer) {
+      clearInterval(gateTimer);
+      gateTimer = null;
+    }
+    if (key === "whyRealism" && whyAutoTimer) {
+      clearTimeout(whyAutoTimer);
+      whyAutoTimer = null;
+    }
+    if (document.getElementById(divId)) Plotly.purge(divId);
+    chartReady[key] = false;
+    ensureChart(key);
+  }
+
+  document.getElementById("resetWhy").onclick = () => hardReset("whyRealism", "chartWhy");
+  document.getElementById("resetGate").onclick = () => hardReset("gateAnim", "chartGate");
+
+  // --- Why realism: overlapping distributions ---
+  function gauss(x, mu, sigma) {
+    const z = (x - mu) / sigma;
+    return Math.exp(-0.5 * z * z) / (sigma * Math.sqrt(2 * Math.PI));
+  }
+
+  function whyLayout(titleText) {
+    return {
+      ...layoutBase,
+      title: {
+        text: titleText,
+        font: { size: 14, color: "#e8f1f4" },
+        y: 0.98,
+        yanchor: "top",
+        pad: { t: 2, b: 10 },
+      },
+      xaxis: { title: "mg/dL", gridcolor: "#2a4655", zeroline: false },
+      yaxis: { title: "density", showticklabels: false, gridcolor: "#2a4655", zeroline: false },
+      margin: { t: 64, r: 24, b: 78, l: 52 },
+    };
+  }
+
+  function buildWhy() {
+    if (whyAutoTimer) {
+      clearTimeout(whyAutoTimer);
+      whyAutoTimer = null;
+    }
+    const xs = [];
+    for (let x = 90; x <= 210; x += 1) xs.push(x);
+    const real = xs.map((x) => gauss(x, 153, 18));
+    const bad = xs.map((x) => gauss(x, 124, 14));
+    const good = xs.map((x) => gauss(x, 144, 20));
+
+    const frames = [
+      {
+        name: "mismatch",
+        data: [
+          { x: xs, y: real, name: "Real people", type: "scatter", mode: "lines",
+            line: { color: "#3db8a0", width: 3 }, fill: "tozeroy",
+            fillcolor: "rgba(61,184,160,0.18)" },
+          { x: xs, y: bad, name: "Synthetic (early)", type: "scatter", mode: "lines",
+            line: { color: "#d96b6b", width: 3 }, fill: "tozeroy",
+            fillcolor: "rgba(217,107,107,0.15)" },
+        ],
+      },
+      {
+        name: "aligned",
+        data: [
+          { x: xs, y: real, name: "Real people", type: "scatter", mode: "lines",
+            line: { color: "#3db8a0", width: 3 }, fill: "tozeroy",
+            fillcolor: "rgba(61,184,160,0.18)" },
+          { x: xs, y: good, name: "Synthetic (v4)", type: "scatter", mode: "lines",
+            line: { color: "#e8a04a", width: 3 }, fill: "tozeroy",
+            fillcolor: "rgba(232,160,74,0.18)" },
+        ],
+      },
+    ];
+
+    Plotly.newPlot("chartWhy", frames[0].data, whyLayout("Mean glucose distribution (illustrative)"), {
+      displayModeBar: false,
+      responsive: true,
+    }).then(() => {
+      Plotly.addFrames("chartWhy", frames);
+      whyAutoTimer = setTimeout(() => {
+        Plotly.animate("chartWhy", null, {
+          frame: { duration: 1100, redraw: true },
+          transition: { duration: 800 },
+          fromcurrent: false,
+        });
+      }, 400);
+    });
+  }
+
+  function animateWhy(frameNames) {
+    const args = frameNames
+      ? [frameNames, { frame: { duration: 500, redraw: true }, transition: { duration: 400 }, mode: "immediate" }]
+      : [null, {
+          frame: { duration: 900, redraw: true },
+          transition: { duration: 700 },
+          fromcurrent: true,
+          mode: "immediate",
+        }];
+    Plotly.animate("chartWhy", ...args);
+  }
+
+  document.getElementById("playWhy").onclick = () => animateWhy(null);
+  document.getElementById("mismatchWhy").onclick = () => animateWhy(["mismatch"]);
+  document.getElementById("alignedWhy").onclick = () => animateWhy(["aligned"]);
+
+  // --- Gate animation across versions ---
+  const metrics = [
+    { name: "Carbs/day", realLo: 37, realHi: 185, vals: [245, 149, 154, 154] },
+    { name: "Meal rise", realLo: 28, realHi: 63, vals: [55, 65, 41, 41] },
+    { name: "Mean glu", realLo: 123, realHi: 177, vals: [124, 138, 144, 144] },
+    { name: "TAR 250%", realLo: 1.1, realHi: 15.6, vals: [0.5, 1.7, 2.2, 2.2] },
+    { name: "TIR %", realLo: 57, realHi: 85, vals: [84, 76, 71, 71] },
+    { name: "Basal %", realLo: 32, realHi: 76, vals: [55, 57, 60, 53] },
+  ];
+  const versions = ["v1", "v2", "v3", "v4"];
+
+  function gateTraces(vi) {
+    const names = metrics.map((m) => m.name);
+    // normalize each metric to position in [0,1] relative to real band for display
+    const bandMid = metrics.map((m) => {
+      const mid = (m.realLo + m.realHi) / 2;
+      const half = (m.realHi - m.realLo) / 2 || 1;
+      return (m.vals[vi] - mid) / half; // 0 = center of band, ±1 = edges
+    });
+    const lo = metrics.map(() => -1);
+    const hi = metrics.map(() => 1);
+    const colors = metrics.map((m) => {
+      const v = m.vals[vi];
+      return (v >= m.realLo && v <= m.realHi) ? "#3db8a0" : "#d96b6b";
+    });
+    return [
+      {
+        type: "scatter", mode: "lines",
+        x: [-1, -1], y: [names[0], names[names.length - 1]],
+        line: { width: 0 }, showlegend: false, hoverinfo: "skip",
+      },
+      {
+        type: "bar", orientation: "h",
+        y: names, x: hi.map(() => 2), base: -1,
+        marker: { color: "rgba(61,184,160,0.18)" },
+        name: "Real p10–p90 (scaled)",
+        hoverinfo: "skip",
+      },
+      {
+        type: "scatter", mode: "markers",
+        y: names, x: bandMid,
+        marker: { size: 16, color: colors, line: { width: 2, color: "#0f1c24" } },
+        name: "Synthetic median",
+        text: metrics.map((m) => versions[vi] + ": " + m.vals[vi]),
+        hovertemplate: "%{y}<br>%{text}<extra></extra>",
+      },
+    ];
+  }
+
+  function gateLayout(vi) {
+    return {
+      ...layoutBase,
+      title: {
+        text: "Version: " + versions[vi] + (vi === 3 ? "  ·  gate passed" : ""),
+        font: { size: 15, color: "#e8f1f4" },
+        y: 0.98,
+        yanchor: "top",
+        pad: { t: 2, b: 10 },
+      },
+      barmode: "overlay",
+      xaxis: {
+        title: "position in real band (−1 = p10, +1 = p90)",
+        range: [-2.2, 2.2],
+        gridcolor: "#2a4655", zeroline: true, zerolinecolor: "#3db8a0",
+      },
+      yaxis: { automargin: true },
+      showlegend: true,
+      margin: { t: 64, r: 24, b: 78, l: 90 },
+    };
+  }
+
+  function buildGate() {
+    if (gateTimer) {
+      clearInterval(gateTimer);
+      gateTimer = null;
+    }
+    Plotly.newPlot("chartGate", gateTraces(0), gateLayout(0), {
+      displayModeBar: false,
+      responsive: true,
+    }).then(playGate);
+  }
+
+  function playGate() {
+    if (gateTimer) clearInterval(gateTimer);
+    let vi = 0;
+    const step = () => {
+      Plotly.react("chartGate", gateTraces(vi), gateLayout(vi), {
+        displayModeBar: false,
+        responsive: true,
+      });
+      vi = (vi + 1) % versions.length;
+    };
+    step();
+    gateTimer = setInterval(step, 1600);
+  }
+
+  function buildVar() {
+    const days = [2, 5, 7, 10, 14, 21, 28, 35];
+    const ratio = [3.0, 2.1, 1.5, 1.2, 0.93, 0.88, 0.95, 0.90];
+    Plotly.newPlot("chartVar", [
+      {
+        x: days, y: ratio, type: "scatter", mode: "lines+markers",
+        name: "Prefix → tail distance / floor",
+        line: { color: "#e8a04a", width: 3 },
+        marker: { size: 9, color: "#e8a04a" },
+      },
+      {
+        x: [2, 35], y: [1, 1], type: "scatter", mode: "lines",
+        name: "Floor (useful ≈ done)",
+        line: { color: "#3db8a0", width: 2, dash: "dash" },
+      },
+    ], {
+      ...layoutBase,
+      title: {
+        text: "v4: how fast one user's day-cloud fills",
+        font: { size: 14, color: "#e8f1f4" },
+        y: 0.98,
+        yanchor: "top",
+        pad: { t: 2, b: 10 },
+      },
+      xaxis: { title: "Days kept", gridcolor: "#2a4655" },
+      yaxis: { title: "Energy-distance ratio", gridcolor: "#2a4655", rangemode: "tozero" },
+      margin: { t: 64, r: 24, b: 78, l: 52 },
+      shapes: [{
+        type: "rect", x0: 12, x1: 16, y0: 0, y1: 3.2,
+        fillcolor: "rgba(61,184,160,0.12)", line: { width: 0 },
+      }],
+      annotations: [{
+        x: 14, y: 2.6, text: "v4 useful ≈ 14 d",
+        showarrow: false, font: { color: "#3db8a0", size: 12 },
+      }],
+    }, { displayModeBar: false, responsive: true });
+  }
+
+  function buildSize() {
+    const horizons = ["14 d (v4)", "30 d (v5)", "90 d*", "180 d*"];
+    const rowsM = [0.73, 1.56, 4.67, 9.33];
+    const share = [0.55, 1.2, 3.5, 7.0];
+    Plotly.newPlot("chartSize", [
+      {
+        x: horizons, y: rowsM, type: "bar", name: "Rows from 180 users (M)",
+        marker: { color: ["#e8a04a", "#3db8a0", "#2a6f7a", "#2a6f7a"] },
+        text: share.map((s) => s + "% of train"),
+        textposition: "outside",
+        textfont: { color: "#c5d5dc", size: 11 },
+      },
+    ], {
+      ...layoutBase,
+      title: {
+        text: "* longer D needs climate / calendars that still pass",
+        font: { size: 12, color: "#8aa4b0" },
+        y: 0.98,
+        yanchor: "top",
+        pad: { t: 2, b: 10 },
+      },
+      yaxis: { title: "Million rows", gridcolor: "#2a4655", range: [0, 11] },
+      xaxis: { gridcolor: "#2a4655" },
+      margin: { t: 64, r: 16, b: 78, l: 48 },
+      showlegend: false,
+    }, { displayModeBar: false, responsive: true });
+  }
+
+  function buildHorizon() {
+    const days = [14, 30, 45, 60, 90];
+    const v4ish = [0.93, 0.90, 0.92, 0.95, 0.94]; // already at floor
+    const v5 = [1.35, 1.12, 1.05, 0.97, 0.87];
+    Plotly.newPlot("chartHorizon", [
+      {
+        x: days, y: v5, type: "scatter", mode: "lines+markers",
+        name: "v5 long-stay probe",
+        line: { color: "#3db8a0", width: 3 }, marker: { size: 10 },
+      },
+      {
+        x: days, y: v4ish, type: "scatter", mode: "lines+markers",
+        name: "v4 (already flat by 14)",
+        line: { color: "#8aa4b0", width: 2, dash: "dot" }, marker: { size: 7 },
+      },
+      {
+        x: [14, 90], y: [1.0, 1.0], type: "scatter", mode: "lines",
+        name: "Floor",
+        line: { color: "#e8a04a", width: 2, dash: "dash" },
+      },
+    ], {
+      ...layoutBase,
+      title: {
+        text: "Saturation ratio (prefix vs held-out tail)",
+        font: { size: 14, color: "#e8f1f4" },
+        y: 0.98,
+        yanchor: "top",
+        pad: { t: 2, b: 10 },
+      },
+      xaxis: { title: "Days in prefix", gridcolor: "#2a4655" },
+      yaxis: { title: "Ratio to floor", gridcolor: "#2a4655", range: [0.7, 1.5] },
+      margin: { t: 64, r: 24, b: 78, l: 52 },
+      annotations: [{
+        x: 30, y: 1.22, text: "Useful ≈ 30 days",
+        ax: 40, ay: -30, font: { color: "#3db8a0" },
+        arrowcolor: "#3db8a0",
+      }],
+    }, { displayModeBar: false, responsive: true });
+  }
+})();
+</script>
+</body>
+</html>

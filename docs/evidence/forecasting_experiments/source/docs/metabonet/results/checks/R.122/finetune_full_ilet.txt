@@ -1,0 +1,7 @@
+stage finetune
+run data/output/runs/metabonet/R.122/finetune/metabonet_kronlstm_h24_20261102_012129
+epoch 2
+weights_sha256 d13f3550f1d6afd2d95fcb2547f4987eb60e2a1398ac63569691a02e88e6341e
+tuning-selected best on validation MARD at 60 minutes
+strict equal-mean MARD 19.3225  30=10.8900 60=18.4000 90=22.8400 120=25.1600
+announced carbs equal-mean MARD 19.1725  30=10.8700 60=18.2800 90=22.6200 120=24.9200

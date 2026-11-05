@@ -1,0 +1,12 @@
+{
+  "model": "E-DES 2015 gastric emptying and intestinal uptake component",
+  "scope": "50g single meal using healthy-person nominal parameters; not a T1D physiology or cohort screen",
+  "dose_g": 50.0,
+  "absorbed_at_480_minutes_g": 49.99991757223769,
+  "peak_intestinal_uptake_g_per_min": 0.5289863087475063,
+  "peak_minute": 29,
+  "time_10_percent_absorbed_min": 16.311338310284825,
+  "time_50_percent_absorbed_min": 56.156945884511536,
+  "time_90_percent_absorbed_min": 132.28312451363462,
+  "limitations": "Original parameters validated on healthy OGTT; T1D insulin PK/population and long free-living data require separate implementation and validation."
+}

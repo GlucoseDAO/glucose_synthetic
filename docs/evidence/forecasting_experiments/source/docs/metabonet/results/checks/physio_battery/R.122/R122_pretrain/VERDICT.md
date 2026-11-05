@@ -1,0 +1,20 @@
+# Physiological verdict on the intervention probe
+
+Each cell is pass or fail for one route of one model, read by scripts/physio_verdict.py from the intervention probe's readings (R.79). Sign: a meal raises the forecast at 60 and 120 minutes and a bolus lowers it at 120 minutes, on at least 80 per cent of origins. Dose: the change grows with the size. Size: the change at 120 minutes for 60 g, or its 6 U bolus, as a share of the open-loop teacher's for the population settings; a meal learned from real data is expected well below 1.
+
+| Model | Pair | Route | Sign | Dose | Nothing before it | Change at 120 min, mg/dL | Teacher, mg/dL | Size share |
+|---|---|---|---|---|---|---|---|---|
+| R122_pretrain | additional_masked | carbs announced first step | pass | pass | — | 26.24 | 250.1 | 0.105 |
+| R122_pretrain | additional_masked | carbs logged at origin | pass | pass | — | 28.036 | 252.33 | 0.111 |
+| R122_pretrain | additional_masked | carbs logged 30min before | pass | pass | — | 24.884 | 260.58 | 0.095 |
+| R122_pretrain | additional_masked | bolus at origin | fail | fail | — | 1.004 | -149.83 | -0.007 |
+| R122_pretrain | additional_masked | bolus 30min before | pass | fail | — | -24.258 | -192.99 | 0.126 |
+| R122_pretrain | additional_masked | carbs announced in 1h | pass | pass | fail | 28.513 | 171.24 | 0.167 |
+| R122_pretrain | additional_masked | a meal with its bolus moves less than the meal alone | pass | — | — | — | — | — |
+| R122_pretrain | test_pair | carbs announced first step | fail | pass | — | 17.986 | 250.1 | 0.072 |
+| R122_pretrain | test_pair | carbs logged at origin | fail | pass | — | 25.319 | 252.33 | 0.1 |
+| R122_pretrain | test_pair | carbs logged 30min before | pass | pass | — | 33.195 | 260.58 | 0.127 |
+| R122_pretrain | test_pair | bolus at origin | fail | pass | — | -6.813 | -149.83 | 0.045 |
+| R122_pretrain | test_pair | bolus 30min before | pass | fail | — | -30.81 | -192.99 | 0.16 |
+| R122_pretrain | test_pair | carbs announced in 1h | pass | pass | fail | 25.759 | 171.24 | 0.15 |
+| R122_pretrain | test_pair | a meal with its bolus moves less than the meal alone | pass | — | — | — | — | — |

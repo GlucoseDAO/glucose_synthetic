@@ -1,0 +1,320 @@
+{
+  "arms": {
+    "timing": {
+      "shape": {
+        "checkpoint": "fixtures\\jepa_zoo\\encoders\\jepa-288\\encoder_best.pt",
+        "trials": [
+          {
+            "seed": 41,
+            "windows_each": 64,
+            "real_groups_disjoint": true,
+            "real_real_median_distance": 0.10017138719558716,
+            "synthetic_to_real_median_distance": 0.13547122478485107,
+            "real_to_synthetic_median_distance": 0.14229431748390198,
+            "synthetic_to_real_ratio": 1.3523944169839646,
+            "real_to_synthetic_ratio": 1.420508604977874,
+            "precision_proxy_at_real_p90_radius": 0.75,
+            "coverage_proxy_at_real_p90_radius": 0.65625
+          },
+          {
+            "seed": 42,
+            "windows_each": 64,
+            "real_groups_disjoint": true,
+            "real_real_median_distance": 0.09809887409210205,
+            "synthetic_to_real_median_distance": 0.1254059374332428,
+            "real_to_synthetic_median_distance": 0.14715981483459473,
+            "synthetic_to_real_ratio": 1.2783626580209573,
+            "real_to_synthetic_ratio": 1.500117266345288,
+            "precision_proxy_at_real_p90_radius": 0.71875,
+            "coverage_proxy_at_real_p90_radius": 0.609375
+          },
+          {
+            "seed": 43,
+            "windows_each": 64,
+            "real_groups_disjoint": true,
+            "real_real_median_distance": 0.09890887141227722,
+            "synthetic_to_real_median_distance": 0.11999684572219849,
+            "real_to_synthetic_median_distance": 0.14500835537910461,
+            "synthetic_to_real_ratio": 1.2132060957608266,
+            "real_to_synthetic_ratio": 1.4660803758913907,
+            "precision_proxy_at_real_p90_radius": 0.765625,
+            "coverage_proxy_at_real_p90_radius": 0.578125
+          }
+        ],
+        "median_precision_proxy": 0.75,
+        "median_coverage_proxy": 0.609375,
+        "warning": "Global-radius exploratory shape proxies, not formal generative precision/recall, body counts or forecast utility; encoder saw overlapping source families"
+      },
+      "sampling": {
+        "sources": [
+          "data\\output\\hovorka_hybrid_v5_ablation\\timing\\real_audit.parquet",
+          "data\\output\\hovorka_hybrid_v5_ablation\\timing\\joint_calendar_1.parquet"
+        ],
+        "people_each": 32,
+        "windows_per_person": 4,
+        "windows_each_source": 128,
+        "eligible_people": [
+          57,
+          80
+        ],
+        "seed": 42,
+        "scope": "Complete CGM days only, no filling; clean-window selection bias; encoder removes absolute glucose level",
+        "encoder_provenance": "Existing JEPA encoder trained on Loop/AI-ready; exploratory, not an independent final realism certificate",
+        "real_ids": [
+          "ReplaceBG:152",
+          "ReplaceBG:101",
+          "ReplaceBG:129",
+          "ReplaceBG:198",
+          "ReplaceBG:30",
+          "ReplaceBG:272",
+          "ReplaceBG:27",
+          "Loop:1137",
+          "Loop:1126",
+          "ReplaceBG:130",
+          "ReplaceBG:128",
+          "ReplaceBG:134",
+          "ReplaceBG:91",
+          "PEDAP:88",
+          "ReplaceBG:188",
+          "ReplaceBG:183",
+          "PEDAP:20",
+          "Loop:312",
+          "ReplaceBG:258",
+          "ReplaceBG:62",
+          "ReplaceBG:38",
+          "ReplaceBG:61",
+          "ReplaceBG:123",
+          "Loop:814",
+          "ReplaceBG:163",
+          "PEDAP:95",
+          "Loop:355",
+          "ReplaceBG:205",
+          "PEDAP:58",
+          "ReplaceBG:54",
+          "Loop:238",
+          "PEDAP:29"
+        ],
+        "synthetic_ids": [
+          "joint_036",
+          "joint_071",
+          "joint_057",
+          "joint_010",
+          "joint_072",
+          "joint_034",
+          "joint_032",
+          "joint_029",
+          "joint_012",
+          "joint_000",
+          "joint_024",
+          "joint_045",
+          "joint_031",
+          "joint_019",
+          "joint_062",
+          "joint_084",
+          "joint_026",
+          "joint_066",
+          "joint_095",
+          "joint_037",
+          "joint_023",
+          "joint_001",
+          "joint_070",
+          "joint_035",
+          "joint_090",
+          "joint_063",
+          "joint_028",
+          "joint_011",
+          "joint_042",
+          "joint_048",
+          "joint_060",
+          "joint_087"
+        ]
+      },
+      "family_classifier": {
+        "representation": [
+          "mean_g",
+          "tbr70",
+          "tar250"
+        ],
+        "fold_auc": [
+          0.6848946684773776,
+          0.7115405417935127,
+          0.6635900683934436
+        ],
+        "mean_auc": 0.6866750928881112,
+        "real_parent_groups": 64,
+        "synthetic_parent_groups": 16,
+        "grouping": "Real person and synthetic originating clinical profile; all derived template variants stay together",
+        "warning": "Daily-summary classifier only; not full-window realism or forecasting utility"
+      }
+    },
+    "structure": {
+      "shape": {
+        "checkpoint": "fixtures\\jepa_zoo\\encoders\\jepa-288\\encoder_best.pt",
+        "trials": [
+          {
+            "seed": 41,
+            "windows_each": 64,
+            "real_groups_disjoint": true,
+            "real_real_median_distance": 0.10017138719558716,
+            "synthetic_to_real_median_distance": 0.14138153195381165,
+            "real_to_synthetic_median_distance": 0.15137115120887756,
+            "synthetic_to_real_ratio": 1.411396366886291,
+            "real_to_synthetic_ratio": 1.5111216430827854,
+            "precision_proxy_at_real_p90_radius": 0.609375,
+            "coverage_proxy_at_real_p90_radius": 0.59375
+          },
+          {
+            "seed": 42,
+            "windows_each": 64,
+            "real_groups_disjoint": true,
+            "real_real_median_distance": 0.09809887409210205,
+            "synthetic_to_real_median_distance": 0.13661789894104004,
+            "real_to_synthetic_median_distance": 0.15314331650733948,
+            "synthetic_to_real_ratio": 1.3926551166405197,
+            "real_to_synthetic_ratio": 1.5611118672326236,
+            "precision_proxy_at_real_p90_radius": 0.640625,
+            "coverage_proxy_at_real_p90_radius": 0.5625
+          },
+          {
+            "seed": 43,
+            "windows_each": 64,
+            "real_groups_disjoint": true,
+            "real_real_median_distance": 0.09890887141227722,
+            "synthetic_to_real_median_distance": 0.12514808773994446,
+            "real_to_synthetic_median_distance": 0.149058997631073,
+            "synthetic_to_real_ratio": 1.2652867832077017,
+            "real_to_synthetic_ratio": 1.5070336513067402,
+            "precision_proxy_at_real_p90_radius": 0.71875,
+            "coverage_proxy_at_real_p90_radius": 0.609375
+          }
+        ],
+        "median_precision_proxy": 0.640625,
+        "median_coverage_proxy": 0.59375,
+        "warning": "Global-radius exploratory shape proxies, not formal generative precision/recall, body counts or forecast utility; encoder saw overlapping source families"
+      },
+      "sampling": {
+        "sources": [
+          "data\\output\\hovorka_hybrid_v5_ablation\\structure\\real_audit.parquet",
+          "data\\output\\hovorka_hybrid_v5_ablation\\structure\\joint_calendar_1.parquet"
+        ],
+        "people_each": 32,
+        "windows_per_person": 4,
+        "windows_each_source": 128,
+        "eligible_people": [
+          57,
+          80
+        ],
+        "seed": 42,
+        "scope": "Complete CGM days only, no filling; clean-window selection bias; encoder removes absolute glucose level",
+        "encoder_provenance": "Existing JEPA encoder trained on Loop/AI-ready; exploratory, not an independent final realism certificate",
+        "real_ids": [
+          "ReplaceBG:152",
+          "ReplaceBG:101",
+          "ReplaceBG:129",
+          "ReplaceBG:198",
+          "ReplaceBG:30",
+          "ReplaceBG:272",
+          "ReplaceBG:27",
+          "Loop:1137",
+          "Loop:1126",
+          "ReplaceBG:130",
+          "ReplaceBG:128",
+          "ReplaceBG:134",
+          "ReplaceBG:91",
+          "PEDAP:88",
+          "ReplaceBG:188",
+          "ReplaceBG:183",
+          "PEDAP:20",
+          "Loop:312",
+          "ReplaceBG:258",
+          "ReplaceBG:62",
+          "ReplaceBG:38",
+          "ReplaceBG:61",
+          "ReplaceBG:123",
+          "Loop:814",
+          "ReplaceBG:163",
+          "PEDAP:95",
+          "Loop:355",
+          "ReplaceBG:205",
+          "PEDAP:58",
+          "ReplaceBG:54",
+          "Loop:238",
+          "PEDAP:29"
+        ],
+        "synthetic_ids": [
+          "joint_036",
+          "joint_071",
+          "joint_057",
+          "joint_010",
+          "joint_072",
+          "joint_034",
+          "joint_032",
+          "joint_029",
+          "joint_012",
+          "joint_000",
+          "joint_024",
+          "joint_045",
+          "joint_031",
+          "joint_019",
+          "joint_062",
+          "joint_084",
+          "joint_026",
+          "joint_066",
+          "joint_095",
+          "joint_037",
+          "joint_023",
+          "joint_001",
+          "joint_070",
+          "joint_035",
+          "joint_090",
+          "joint_063",
+          "joint_028",
+          "joint_011",
+          "joint_042",
+          "joint_048",
+          "joint_060",
+          "joint_087"
+        ]
+      },
+      "family_classifier": {
+        "representation": [
+          "mean_g",
+          "tbr70",
+          "tar250"
+        ],
+        "fold_auc": [
+          0.7142256994676671,
+          0.7184919616963629,
+          0.698241384418145
+        ],
+        "mean_auc": 0.710319681860725,
+        "real_parent_groups": 64,
+        "synthetic_parent_groups": 16,
+        "grouping": "Real person and synthetic originating clinical profile; all derived template variants stay together",
+        "warning": "Daily-summary classifier only; not full-window realism or forecasting utility"
+      }
+    }
+  },
+  "paired_bootstrap": {
+    "clusters": 16,
+    "replicates": 2000,
+    "unit": "Originating clinical profile; all five configurations and both calendars kept together",
+    "scope": "Paired fixed-pool descriptive bootstrap, synthetic configuration uncertainty only; not a real-population confidence interval or promotion test",
+    "results": {
+      "timing": {
+        "cluster_bootstrap_median_within_sd_difference_mgdl": 0.5944258738223009,
+        "percentile_95_interval": [
+          -0.643606044786462,
+          1.4614316882626943
+        ]
+      },
+      "structure": {
+        "cluster_bootstrap_median_within_sd_difference_mgdl": 1.098807132103918,
+        "percentile_95_interval": [
+          -1.4296812642147014,
+          2.7138385727397734
+        ]
+      }
+    }
+  }
+}

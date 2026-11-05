@@ -1,0 +1,8 @@
+# Every parquet that data/input/.gitignore lets through is stored in LFS; which
+# folders are shared is decided in that file, not here.
+data/input/**/*.parquet filter=lfs diff=lfs merge=lfs -text
+# The annual submission files the requests seat commits so they reach a laptop (R.5, 2026-09-30):
+# a parquet is never a plain git blob, so these go through LFS like the input parquets.
+docs/metabonet/results/annual_submit/*.parquet filter=lfs diff=lfs merge=lfs -text
+# The two final annual blend files of request R.17 (2026-10-04), committed so a laptop can pull them.
+docs/metabonet/results/annual_submit_final_2/*.parquet filter=lfs diff=lfs merge=lfs -text

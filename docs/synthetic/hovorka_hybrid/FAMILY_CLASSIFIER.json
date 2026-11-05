@@ -1,0 +1,17 @@
+{
+  "representation": [
+    "mean_g",
+    "tbr70",
+    "tar250"
+  ],
+  "fold_auc": [
+    0.7176802214762668,
+    0.6898118815451263,
+    0.6944542343946773
+  ],
+  "mean_auc": 0.7006487791386902,
+  "real_parent_groups": 64,
+  "synthetic_parent_groups": 16,
+  "grouping": "Real person and synthetic originating clinical profile; all derived template variants stay together",
+  "warning": "Daily-summary classifier only; not full-window realism or forecasting utility"
+}

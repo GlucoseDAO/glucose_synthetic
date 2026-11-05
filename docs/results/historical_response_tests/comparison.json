@@ -1,0 +1,2310 @@
+{
+  "schema_version": 1,
+  "evaluation_kind": "archived aggregate evidence replay",
+  "source_commit": "32326279defbf68ad5832d8295c1c6773fe8cf26",
+  "verified_source_files": 169,
+  "protocol": {
+    "right_sign_share_min": 0.8,
+    "carbs_g": [
+      30,
+      60,
+      90
+    ],
+    "insulin_u": [
+      3,
+      6,
+      9
+    ],
+    "response_horizons_min": [
+      30,
+      60,
+      90,
+      120
+    ],
+    "uncertainty": "Not estimable from the available aggregates; no confidence intervals claimed",
+    "fresh_inference": false,
+    "warning": "History-route probes still used announced future carbs. Strict MARD is a separate reading."
+  },
+  "results": [
+    {
+      "label": "R119_scratch",
+      "description": "Real only",
+      "comparison_group": "one_day",
+      "pair": "ilet",
+      "origins": 3173,
+      "horizon_steps": 24,
+      "input_steps": 288,
+      "streaming": false,
+      "physio_weight": 0,
+      "strict_mard": 19.265,
+      "strict_rmse_mean_of_four_horizons": 42.3175,
+      "probe_withheld_mard": 19.265,
+      "accuracy_source": "full_ilet_best_metrics.csv",
+      "weights_sha256": "99a95b63a630bdb595b68a8d1e129f0268f1eb14e5e3a2fd2da70782b7dba1e9",
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.779,
+          "change_120min_mgdl": 20.093,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            6.64,
+            20.732,
+            19.156,
+            20.093
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.777,
+          "change_120min_mgdl": 14.001,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            5.109,
+            10.643,
+            13.34,
+            14.001
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.761,
+          "change_120min_mgdl": -20.289,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            6.979,
+            -8.639,
+            -18.255,
+            -20.289
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.887,
+          "change_120min_mgdl": -23.861,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -12.565,
+            -24.126,
+            -26.052,
+            -23.861
+          ]
+        }
+      },
+      "meal_bolus_offset": true,
+      "past_route_sign_passes": 1,
+      "past_route_dose_passes": 4,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.123/R119_scratch/R119_scratch_ilet.json"
+    },
+    {
+      "label": "R119_scratch",
+      "description": "Real only",
+      "comparison_group": "one_day",
+      "pair": "livia",
+      "origins": 219,
+      "horizon_steps": 24,
+      "input_steps": 288,
+      "streaming": false,
+      "physio_weight": 0,
+      "strict_mard": 21.31,
+      "strict_rmse_mean_of_four_horizons": null,
+      "probe_withheld_mard": 21.31,
+      "accuracy_source": "probe JSON",
+      "weights_sha256": null,
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.763,
+          "change_120min_mgdl": 16.439,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            4.907,
+            18.266,
+            15.265,
+            16.439
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.758,
+          "change_120min_mgdl": 15.188,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            5.181,
+            11.587,
+            14.503,
+            15.188
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.763,
+          "change_120min_mgdl": -20.763,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            5.444,
+            -8.276,
+            -17.71,
+            -20.763
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.868,
+          "change_120min_mgdl": -25.913,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -13.215,
+            -25.609,
+            -27.855,
+            -25.913
+          ]
+        }
+      },
+      "meal_bolus_offset": true,
+      "past_route_sign_passes": 1,
+      "past_route_dose_passes": 2,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.123/R119_scratch/R119_scratch_livia.json"
+    },
+    {
+      "label": "R119_pretrain",
+      "description": "Synthetic pretrain",
+      "comparison_group": "one_day",
+      "pair": "ilet",
+      "origins": 3173,
+      "horizon_steps": 24,
+      "input_steps": 288,
+      "streaming": false,
+      "physio_weight": 0,
+      "strict_mard": 25.4675,
+      "strict_rmse_mean_of_four_horizons": 49.80749999999999,
+      "probe_withheld_mard": 25.475,
+      "accuracy_source": "full_ilet_best_metrics.csv",
+      "weights_sha256": "baacae54b66934b39d64f101ff85ac439a50f22e070bdab6f381ce224d5f515a",
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.771,
+          "change_120min_mgdl": 23.67,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            9.396,
+            40.577,
+            43.784,
+            23.67
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.963,
+          "change_120min_mgdl": 58.028,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            34.796,
+            58.718,
+            64.828,
+            58.028
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.729,
+          "change_120min_mgdl": -27.025,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            18.787,
+            20.542,
+            -2.379,
+            -27.025
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.933,
+          "change_120min_mgdl": -50.867,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            1.207,
+            -19.706,
+            -39.428,
+            -50.867
+          ]
+        }
+      },
+      "meal_bolus_offset": true,
+      "past_route_sign_passes": 2,
+      "past_route_dose_passes": 4,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.121/R119_pretrain/R119_pretrain_ilet.json"
+    },
+    {
+      "label": "R119_pretrain",
+      "description": "Synthetic pretrain",
+      "comparison_group": "one_day",
+      "pair": "livia",
+      "origins": 219,
+      "horizon_steps": 24,
+      "input_steps": 288,
+      "streaming": false,
+      "physio_weight": 0,
+      "strict_mard": 27.847,
+      "strict_rmse_mean_of_four_horizons": null,
+      "probe_withheld_mard": 27.847,
+      "accuracy_source": "probe JSON",
+      "weights_sha256": null,
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.744,
+          "change_120min_mgdl": 22.966,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            4.897,
+            30.816,
+            39.953,
+            22.966
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.922,
+          "change_120min_mgdl": 60.533,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            32.171,
+            58.237,
+            67.078,
+            60.533
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.648,
+          "change_120min_mgdl": -19.291,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            15.942,
+            21.52,
+            4.334,
+            -19.291
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.872,
+          "change_120min_mgdl": -46.926,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            0.617,
+            -15.625,
+            -34.255,
+            -46.926
+          ]
+        }
+      },
+      "meal_bolus_offset": true,
+      "past_route_sign_passes": 2,
+      "past_route_dose_passes": 3,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.121/R119_pretrain/R119_pretrain_livia.json"
+    },
+    {
+      "label": "R119_finetune",
+      "description": "Synthetic -> real",
+      "comparison_group": "one_day",
+      "pair": "ilet",
+      "origins": 3173,
+      "horizon_steps": 24,
+      "input_steps": 288,
+      "streaming": false,
+      "physio_weight": 0,
+      "strict_mard": 19.3,
+      "strict_rmse_mean_of_four_horizons": 43.379999999999995,
+      "probe_withheld_mard": 19.3,
+      "accuracy_source": "full_ilet_best_metrics.csv",
+      "weights_sha256": "af0d838090b324da8486746303ec630359a53b7ed88f20c51370f498914efbad",
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.613,
+          "change_120min_mgdl": 8.486,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -0.512,
+            7.472,
+            8.842,
+            8.486
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.777,
+          "change_120min_mgdl": 12.639,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            6.675,
+            9.563,
+            10.748,
+            12.639
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.831,
+          "change_120min_mgdl": -24.392,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            0.175,
+            -17.248,
+            -24.332,
+            -24.392
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.893,
+          "change_120min_mgdl": -24.566,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -9.863,
+            -21.83,
+            -25.757,
+            -24.566
+          ]
+        }
+      },
+      "meal_bolus_offset": false,
+      "past_route_sign_passes": 2,
+      "past_route_dose_passes": 3,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.121/R119_finetune/R119_finetune_ilet.json"
+    },
+    {
+      "label": "R119_finetune",
+      "description": "Synthetic -> real",
+      "comparison_group": "one_day",
+      "pair": "livia",
+      "origins": 219,
+      "horizon_steps": 24,
+      "input_steps": 288,
+      "streaming": false,
+      "physio_weight": 0,
+      "strict_mard": 21.515,
+      "strict_rmse_mean_of_four_horizons": null,
+      "probe_withheld_mard": 21.515,
+      "accuracy_source": "probe JSON",
+      "weights_sha256": null,
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.68,
+          "change_120min_mgdl": 10.352,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            1.222,
+            10.945,
+            11.585,
+            10.352
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.9,
+          "change_120min_mgdl": 17.411,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            8.066,
+            13.374,
+            15.681,
+            17.411
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.863,
+          "change_120min_mgdl": -29.57,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -0.635,
+            -20.571,
+            -29.955,
+            -29.57
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.886,
+          "change_120min_mgdl": -24.951,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -11.447,
+            -23.19,
+            -26.178,
+            -24.951
+          ]
+        }
+      },
+      "meal_bolus_offset": false,
+      "past_route_sign_passes": 3,
+      "past_route_dose_passes": 3,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.121/R119_finetune/R119_finetune_livia.json"
+    },
+    {
+      "label": "R120_pretrain",
+      "description": "Synthetic, real-val selection",
+      "comparison_group": "one_day",
+      "pair": "ilet",
+      "origins": 3173,
+      "horizon_steps": 24,
+      "input_steps": 288,
+      "streaming": false,
+      "physio_weight": 0,
+      "strict_mard": 22.942500000000003,
+      "strict_rmse_mean_of_four_horizons": 46.7975,
+      "probe_withheld_mard": 22.943,
+      "accuracy_source": "full_ilet_best_metrics.csv",
+      "weights_sha256": "29912d05ac5571ec826e2d52bb94eae94fb859468ef77c722b734454f502013d",
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": true,
+          "dose": false,
+          "share_right_sign_120min": 0.837,
+          "change_120min_mgdl": 17.887,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            4.793,
+            26.466,
+            27.557,
+            17.887
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.952,
+          "change_120min_mgdl": 35.023,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            25.184,
+            42.285,
+            43.712,
+            35.023
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.875,
+          "change_120min_mgdl": -30.025,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            5.843,
+            2.024,
+            -12.531,
+            -30.025
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.97,
+          "change_120min_mgdl": -50.08,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -10.398,
+            -27.284,
+            -41.535,
+            -50.08
+          ]
+        }
+      },
+      "meal_bolus_offset": true,
+      "past_route_sign_passes": 4,
+      "past_route_dose_passes": 3,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.121/R120_pretrain/R120_pretrain_ilet.json"
+    },
+    {
+      "label": "R120_pretrain",
+      "description": "Synthetic, real-val selection",
+      "comparison_group": "one_day",
+      "pair": "livia",
+      "origins": 219,
+      "horizon_steps": 24,
+      "input_steps": 288,
+      "streaming": false,
+      "physio_weight": 0,
+      "strict_mard": 28.065,
+      "strict_rmse_mean_of_four_horizons": null,
+      "probe_withheld_mard": 28.065,
+      "accuracy_source": "probe JSON",
+      "weights_sha256": null,
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.721,
+          "change_120min_mgdl": 18.987,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            5.864,
+            29.457,
+            30.585,
+            18.987
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.936,
+          "change_120min_mgdl": 37.899,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            27.879,
+            46.628,
+            47.716,
+            37.899
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.836,
+          "change_120min_mgdl": -31.03,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            7.103,
+            2.914,
+            -11.485,
+            -31.03
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.932,
+          "change_120min_mgdl": -55.72,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -9.89,
+            -28.212,
+            -44.6,
+            -55.72
+          ]
+        }
+      },
+      "meal_bolus_offset": true,
+      "past_route_sign_passes": 3,
+      "past_route_dose_passes": 3,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.121/R120_pretrain/R120_pretrain_livia.json"
+    },
+    {
+      "label": "R120_finetune",
+      "description": "Real-val pretrain -> real",
+      "comparison_group": "one_day",
+      "pair": "ilet",
+      "origins": 3173,
+      "horizon_steps": 24,
+      "input_steps": 288,
+      "streaming": false,
+      "physio_weight": 0,
+      "strict_mard": 19.634999999999998,
+      "strict_rmse_mean_of_four_horizons": 43.64,
+      "probe_withheld_mard": 19.635,
+      "accuracy_source": "full_ilet_best_metrics.csv",
+      "weights_sha256": "eca9bb9ead3ed34a46ea20cdb345e53833f2cd6ba11313682a59c210b11e2fb3",
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.756,
+          "change_120min_mgdl": 16.034,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            6.569,
+            17.166,
+            16.761,
+            16.034
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.772,
+          "change_120min_mgdl": 11.799,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            8.773,
+            14.092,
+            14.2,
+            11.799
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.742,
+          "change_120min_mgdl": -15.458,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            5.102,
+            -4.539,
+            -12.399,
+            -15.458
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.813,
+          "change_120min_mgdl": -18.278,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -11.074,
+            -19.717,
+            -20.759,
+            -18.278
+          ]
+        }
+      },
+      "meal_bolus_offset": true,
+      "past_route_sign_passes": 1,
+      "past_route_dose_passes": 4,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.121/R120_finetune/R120_finetune_ilet.json"
+    },
+    {
+      "label": "R120_finetune",
+      "description": "Real-val pretrain -> real",
+      "comparison_group": "one_day",
+      "pair": "livia",
+      "origins": 219,
+      "horizon_steps": 24,
+      "input_steps": 288,
+      "streaming": false,
+      "physio_weight": 0,
+      "strict_mard": 21.355,
+      "strict_rmse_mean_of_four_horizons": null,
+      "probe_withheld_mard": 21.355,
+      "accuracy_source": "probe JSON",
+      "weights_sha256": null,
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.731,
+          "change_120min_mgdl": 12.578,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            8.429,
+            16.978,
+            14.188,
+            12.578
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.708,
+          "change_120min_mgdl": 9.422,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            7.429,
+            11.888,
+            11.565,
+            9.422
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.763,
+          "change_120min_mgdl": -19.015,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            7.955,
+            -2.298,
+            -15.085,
+            -19.015
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.785,
+          "change_120min_mgdl": -19.512,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -10.294,
+            -18.676,
+            -21.739,
+            -19.512
+          ]
+        }
+      },
+      "meal_bolus_offset": true,
+      "past_route_sign_passes": 0,
+      "past_route_dose_passes": 4,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.121/R120_finetune/R120_finetune_livia.json"
+    },
+    {
+      "label": "R122_pretrain",
+      "description": "Masked synthetic pretrain",
+      "comparison_group": "one_day",
+      "pair": "ilet",
+      "origins": 3173,
+      "horizon_steps": 24,
+      "input_steps": 288,
+      "streaming": false,
+      "physio_weight": 0,
+      "strict_mard": 24.07,
+      "strict_rmse_mean_of_four_horizons": 50.370000000000005,
+      "probe_withheld_mard": 24.07,
+      "accuracy_source": "full_ilet_best_metrics.csv",
+      "weights_sha256": "daaf7b182e1798c6ffaf88f4798eb1bdc49d335ed47e3a8fe3e3ac077d15f666",
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.831,
+          "change_120min_mgdl": 28.036,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            9.613,
+            39.749,
+            41.572,
+            28.036
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.801,
+          "change_120min_mgdl": 24.884,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            27.786,
+            39.928,
+            35.706,
+            24.884
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.483,
+          "change_120min_mgdl": 1.004,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            18.313,
+            29.065,
+            15.723,
+            1.004
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": false,
+          "share_right_sign_120min": 0.801,
+          "change_120min_mgdl": -24.258,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            2.517,
+            -7.06,
+            -17.176,
+            -24.258
+          ]
+        }
+      },
+      "meal_bolus_offset": true,
+      "past_route_sign_passes": 3,
+      "past_route_dose_passes": 2,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.122/R122_pretrain/R122_pretrain_ilet.json"
+    },
+    {
+      "label": "R122_pretrain",
+      "description": "Masked synthetic pretrain",
+      "comparison_group": "one_day",
+      "pair": "livia",
+      "origins": 219,
+      "horizon_steps": 24,
+      "input_steps": 288,
+      "streaming": false,
+      "physio_weight": 0,
+      "strict_mard": 26.877,
+      "strict_rmse_mean_of_four_horizons": null,
+      "probe_withheld_mard": 26.877,
+      "accuracy_source": "probe JSON",
+      "weights_sha256": null,
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.735,
+          "change_120min_mgdl": 25.319,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            8.359,
+            35.559,
+            39.251,
+            25.319
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.858,
+          "change_120min_mgdl": 33.195,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            28.453,
+            44.258,
+            43.882,
+            33.195
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.594,
+          "change_120min_mgdl": -6.813,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            14.834,
+            21.298,
+            8.512,
+            -6.813
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": false,
+          "share_right_sign_120min": 0.804,
+          "change_120min_mgdl": -30.81,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -0.682,
+            -12.09,
+            -23.304,
+            -30.81
+          ]
+        }
+      },
+      "meal_bolus_offset": true,
+      "past_route_sign_passes": 2,
+      "past_route_dose_passes": 3,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.122/R122_pretrain/R122_pretrain_livia.json"
+    },
+    {
+      "label": "R122_finetune",
+      "description": "Masked synthetic -> real",
+      "comparison_group": "one_day",
+      "pair": "ilet",
+      "origins": 3173,
+      "horizon_steps": 24,
+      "input_steps": 288,
+      "streaming": false,
+      "physio_weight": 0,
+      "strict_mard": 19.322499999999998,
+      "strict_rmse_mean_of_four_horizons": 42.5425,
+      "probe_withheld_mard": 19.322,
+      "accuracy_source": "full_ilet_best_metrics.csv",
+      "weights_sha256": "d13f3550f1d6afd2d95fcb2547f4987eb60e2a1398ac63569691a02e88e6341e",
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.513,
+          "change_120min_mgdl": 0.658,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            5.746,
+            5.747,
+            2.384,
+            0.658
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.662,
+          "change_120min_mgdl": 6.864,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            4.916,
+            6.042,
+            7.534,
+            6.864
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.847,
+          "change_120min_mgdl": -23.962,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -2.011,
+            -14.375,
+            -19.74,
+            -23.962
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.852,
+          "change_120min_mgdl": -17.75,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -12.985,
+            -21.603,
+            -20.63,
+            -17.75
+          ]
+        }
+      },
+      "meal_bolus_offset": false,
+      "past_route_sign_passes": 2,
+      "past_route_dose_passes": 2,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.122/R122_finetune/R122_finetune_ilet.json"
+    },
+    {
+      "label": "R122_finetune",
+      "description": "Masked synthetic -> real",
+      "comparison_group": "one_day",
+      "pair": "livia",
+      "origins": 219,
+      "horizon_steps": 24,
+      "input_steps": 288,
+      "streaming": false,
+      "physio_weight": 0,
+      "strict_mard": 20.832,
+      "strict_rmse_mean_of_four_horizons": null,
+      "probe_withheld_mard": 20.832,
+      "accuracy_source": "probe JSON",
+      "weights_sha256": null,
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.452,
+          "change_120min_mgdl": -5.084,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            4.234,
+            2.513,
+            -2.942,
+            -5.084
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.635,
+          "change_120min_mgdl": 5.509,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            3.527,
+            5.054,
+            6.177,
+            5.509
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.868,
+          "change_120min_mgdl": -27.985,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -4.217,
+            -18.339,
+            -24.333,
+            -27.985
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.858,
+          "change_120min_mgdl": -18.726,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -12.889,
+            -22.152,
+            -22.126,
+            -18.726
+          ]
+        }
+      },
+      "meal_bolus_offset": false,
+      "past_route_sign_passes": 2,
+      "past_route_dose_passes": 2,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.122/R122_finetune/R122_finetune_livia.json"
+    },
+    {
+      "label": "R80_real_physio",
+      "description": "Real + physiological loss",
+      "comparison_group": "streaming",
+      "pair": "ilet",
+      "origins": 3173,
+      "horizon_steps": 120,
+      "input_steps": null,
+      "streaming": true,
+      "physio_weight": null,
+      "strict_mard": 18.427500000000002,
+      "strict_rmse_mean_of_four_horizons": 40.575,
+      "probe_withheld_mard": 18.453,
+      "accuracy_source": "full_ilet_best_metrics.csv",
+      "weights_sha256": "2fec9231958f1c8dc8def4a4c1a0b86d2190d72abd56768133e8276eb39063a8",
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.627,
+          "change_120min_mgdl": 9.017,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            6.166,
+            8.248,
+            7.936,
+            9.017
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.525,
+          "change_120min_mgdl": 2.262,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -3.297,
+            -5.349,
+            -2.17,
+            2.262
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.848,
+          "change_120min_mgdl": -24.063,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            1.472,
+            -15.265,
+            -23.789,
+            -24.063
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.894,
+          "change_120min_mgdl": -27.928,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -17.862,
+            -32.797,
+            -33.474,
+            -27.928
+          ]
+        }
+      },
+      "meal_bolus_offset": true,
+      "past_route_sign_passes": 2,
+      "past_route_dose_passes": 2,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.80f/R.80f_ilet.json"
+    },
+    {
+      "label": "R80_real_physio",
+      "description": "Real + physiological loss",
+      "comparison_group": "streaming",
+      "pair": "livia",
+      "origins": 219,
+      "horizon_steps": 120,
+      "input_steps": null,
+      "streaming": true,
+      "physio_weight": null,
+      "strict_mard": 19.293,
+      "strict_rmse_mean_of_four_horizons": null,
+      "probe_withheld_mard": 19.293,
+      "accuracy_source": "probe JSON",
+      "weights_sha256": null,
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.694,
+          "change_120min_mgdl": 10.018,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            4.8,
+            7.568,
+            7.049,
+            10.018
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.694,
+          "change_120min_mgdl": 10.807,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -0.144,
+            2.411,
+            6.332,
+            10.807
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.826,
+          "change_120min_mgdl": -25.682,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            1.337,
+            -18.908,
+            -28.632,
+            -25.682
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.776,
+          "change_120min_mgdl": -16.865,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -14.122,
+            -25.866,
+            -24.621,
+            -16.865
+          ]
+        }
+      },
+      "meal_bolus_offset": false,
+      "past_route_sign_passes": 1,
+      "past_route_dose_passes": 3,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.80f/R.80f_livia.json"
+    },
+    {
+      "label": "R124_pretrain",
+      "description": "Synthetic, ordinary loss",
+      "comparison_group": "streaming",
+      "pair": "ilet",
+      "origins": 3173,
+      "horizon_steps": 120,
+      "input_steps": 4032,
+      "streaming": true,
+      "physio_weight": 0,
+      "strict_mard": 24.127499999999998,
+      "strict_rmse_mean_of_four_horizons": 49.41,
+      "probe_withheld_mard": 23.995,
+      "accuracy_source": "full_ilet_best_metrics.csv",
+      "weights_sha256": "fe64f53b42a0a3b4a3cf359dfe378bcee2b38b8e599a7832173233b49941c02a",
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.93,
+          "change_120min_mgdl": 28.84,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            4.188,
+            28.591,
+            40.645,
+            28.84
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.987,
+          "change_120min_mgdl": 63.337,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            29.618,
+            59.037,
+            71.026,
+            63.337
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.68,
+          "change_120min_mgdl": -18.937,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            9.071,
+            10.585,
+            -3.609,
+            -18.937
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.911,
+          "change_120min_mgdl": -39.719,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -0.744,
+            -17.644,
+            -32.376,
+            -39.719
+          ]
+        }
+      },
+      "meal_bolus_offset": true,
+      "past_route_sign_passes": 3,
+      "past_route_dose_passes": 4,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.124/R124_pretrain/R.124_pretrain_ilet.json"
+    },
+    {
+      "label": "R124_pretrain",
+      "description": "Synthetic, ordinary loss",
+      "comparison_group": "streaming",
+      "pair": "livia",
+      "origins": 219,
+      "horizon_steps": 120,
+      "input_steps": 4032,
+      "streaming": true,
+      "physio_weight": 0,
+      "strict_mard": 28.47,
+      "strict_rmse_mean_of_four_horizons": null,
+      "probe_withheld_mard": 28.47,
+      "accuracy_source": "probe JSON",
+      "weights_sha256": null,
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.968,
+          "change_120min_mgdl": 38.386,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            5.716,
+            40.044,
+            52.484,
+            38.386
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 1.0,
+          "change_120min_mgdl": 91.534,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            44.732,
+            86.455,
+            101.149,
+            91.534
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.429,
+          "change_120min_mgdl": 0.892,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            10.659,
+            29.366,
+            19.312,
+            0.892
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.717,
+          "change_120min_mgdl": -23.111,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            13.64,
+            5.989,
+            -9.481,
+            -23.111
+          ]
+        }
+      },
+      "meal_bolus_offset": true,
+      "past_route_sign_passes": 2,
+      "past_route_dose_passes": 3,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.124/R124_pretrain/R.124_pretrain_livia.json"
+    },
+    {
+      "label": "R124_finetune",
+      "description": "Ordinary pretrain -> real physio",
+      "comparison_group": "streaming",
+      "pair": "ilet",
+      "origins": 3173,
+      "horizon_steps": 120,
+      "input_steps": 4032,
+      "streaming": true,
+      "physio_weight": 0.5,
+      "strict_mard": 18.48,
+      "strict_rmse_mean_of_four_horizons": 40.805,
+      "probe_withheld_mard": 18.503,
+      "accuracy_source": "full_ilet_best_metrics.csv",
+      "weights_sha256": "0780c16e6e273a86cadfeaf137a4e982a489341c26ab279327a0bab02c364945",
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.753,
+          "change_120min_mgdl": 16.412,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            9.194,
+            14.535,
+            15.813,
+            16.412
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.737,
+          "change_120min_mgdl": 11.335,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            3.521,
+            5.781,
+            9.081,
+            11.335
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.827,
+          "change_120min_mgdl": -22.015,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -0.896,
+            -19.536,
+            -24.272,
+            -22.015
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.885,
+          "change_120min_mgdl": -22.589,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -15.844,
+            -29.835,
+            -28.719,
+            -22.589
+          ]
+        }
+      },
+      "meal_bolus_offset": true,
+      "past_route_sign_passes": 2,
+      "past_route_dose_passes": 2,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.124/R124_finetune/R.124_finetune_ilet.json"
+    },
+    {
+      "label": "R124_finetune",
+      "description": "Ordinary pretrain -> real physio",
+      "comparison_group": "streaming",
+      "pair": "livia",
+      "origins": 219,
+      "horizon_steps": 120,
+      "input_steps": 4032,
+      "streaming": true,
+      "physio_weight": 0.5,
+      "strict_mard": 19.942,
+      "strict_rmse_mean_of_four_horizons": null,
+      "probe_withheld_mard": 19.942,
+      "accuracy_source": "probe JSON",
+      "weights_sha256": null,
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.753,
+          "change_120min_mgdl": 9.794,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            5.596,
+            10.455,
+            9.525,
+            9.794
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": true,
+          "dose": false,
+          "share_right_sign_120min": 0.826,
+          "change_120min_mgdl": 13.214,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            0.719,
+            4.185,
+            8.923,
+            13.214
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.9,
+          "change_120min_mgdl": -30.774,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            1.632,
+            -25.288,
+            -33.811,
+            -30.774
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.89,
+          "change_120min_mgdl": -23.39,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -16.785,
+            -31.562,
+            -30.793,
+            -23.39
+          ]
+        }
+      },
+      "meal_bolus_offset": false,
+      "past_route_sign_passes": 3,
+      "past_route_dose_passes": 2,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.124/R124_finetune/R.124_finetune_livia.json"
+    },
+    {
+      "label": "R125_pretrain",
+      "description": "Synthetic + physiological loss",
+      "comparison_group": "streaming",
+      "pair": "ilet",
+      "origins": 3173,
+      "horizon_steps": 120,
+      "input_steps": 4032,
+      "streaming": true,
+      "physio_weight": 0.5,
+      "strict_mard": 22.02,
+      "strict_rmse_mean_of_four_horizons": 46.5325,
+      "probe_withheld_mard": 22.148,
+      "accuracy_source": "full_ilet_best_metrics.csv",
+      "weights_sha256": "94f18e054fe1ebc4ee099b685d216d93a809be4b17838117f2848efb24384328",
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.623,
+          "change_120min_mgdl": 5.103,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            7.681,
+            21.754,
+            16.326,
+            5.103
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.921,
+          "change_120min_mgdl": 12.962,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            18.86,
+            25.755,
+            20.756,
+            12.962
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.976,
+          "change_120min_mgdl": -22.427,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            2.718,
+            -1.157,
+            -14.393,
+            -22.427
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 1.0,
+          "change_120min_mgdl": -38.92,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -6.842,
+            -25.363,
+            -36.399,
+            -38.92
+          ]
+        }
+      },
+      "meal_bolus_offset": false,
+      "past_route_sign_passes": 3,
+      "past_route_dose_passes": 4,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.125/R125_pretrain/R.125_pretrain_ilet.json"
+    },
+    {
+      "label": "R125_pretrain",
+      "description": "Synthetic + physiological loss",
+      "comparison_group": "streaming",
+      "pair": "livia",
+      "origins": 219,
+      "horizon_steps": 120,
+      "input_steps": 4032,
+      "streaming": true,
+      "physio_weight": 0.5,
+      "strict_mard": 26.938,
+      "strict_rmse_mean_of_four_horizons": null,
+      "probe_withheld_mard": 26.938,
+      "accuracy_source": "probe JSON",
+      "weights_sha256": null,
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.621,
+          "change_120min_mgdl": 4.862,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            10.569,
+            24.412,
+            17.736,
+            4.862
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.836,
+          "change_120min_mgdl": 11.826,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            20.676,
+            24.78,
+            19.471,
+            11.826
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.982,
+          "change_120min_mgdl": -22.589,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            5.639,
+            0.078,
+            -13.718,
+            -22.589
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 1.0,
+          "change_120min_mgdl": -39.65,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -5.639,
+            -25.257,
+            -36.633,
+            -39.65
+          ]
+        }
+      },
+      "meal_bolus_offset": false,
+      "past_route_sign_passes": 3,
+      "past_route_dose_passes": 4,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.125/R125_pretrain/R.125_pretrain_livia.json"
+    },
+    {
+      "label": "R125_finetune",
+      "description": "Physio pretrain -> real physio",
+      "comparison_group": "streaming",
+      "pair": "ilet",
+      "origins": 3173,
+      "horizon_steps": 120,
+      "input_steps": 4032,
+      "streaming": true,
+      "physio_weight": 0.5,
+      "strict_mard": 18.5875,
+      "strict_rmse_mean_of_four_horizons": 40.99,
+      "probe_withheld_mard": 18.575,
+      "accuracy_source": "full_ilet_best_metrics.csv",
+      "weights_sha256": "2560e0a2de5e3705164f9bf3e35580a1583dd6ee68f0c9353ee61ec0bd6e4772",
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": true,
+          "share_right_sign_120min": 0.699,
+          "change_120min_mgdl": 10.669,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            7.951,
+            9.447,
+            10.015,
+            10.669
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.737,
+          "change_120min_mgdl": 10.283,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            3.107,
+            6.093,
+            8.235,
+            10.283
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.841,
+          "change_120min_mgdl": -21.229,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            1.051,
+            -17.2,
+            -22.944,
+            -21.229
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.895,
+          "change_120min_mgdl": -22.986,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -15.784,
+            -29.241,
+            -29.153,
+            -22.986
+          ]
+        }
+      },
+      "meal_bolus_offset": false,
+      "past_route_sign_passes": 2,
+      "past_route_dose_passes": 3,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.125/R125_finetune/R.125_finetune_ilet.json"
+    },
+    {
+      "label": "R125_finetune",
+      "description": "Physio pretrain -> real physio",
+      "comparison_group": "streaming",
+      "pair": "livia",
+      "origins": 219,
+      "horizon_steps": 120,
+      "input_steps": 4032,
+      "streaming": true,
+      "physio_weight": 0.5,
+      "strict_mard": 20.035,
+      "strict_rmse_mean_of_four_horizons": null,
+      "probe_withheld_mard": 20.035,
+      "accuracy_source": "probe JSON",
+      "weights_sha256": null,
+      "response_context": "Historical conditional forecasts with announced carbohydrates retained",
+      "routes": {
+        "carbs_logged_at_origin": {
+          "sign": false,
+          "dose": false,
+          "share_right_sign_120min": 0.744,
+          "change_120min_mgdl": 11.211,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            7.254,
+            7.835,
+            9.523,
+            11.211
+          ]
+        },
+        "carbs_logged_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.945,
+          "change_120min_mgdl": 21.257,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            6.391,
+            14.615,
+            19.01,
+            21.257
+          ]
+        },
+        "bolus_at_origin": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.836,
+          "change_120min_mgdl": -24.327,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            1.153,
+            -22.408,
+            -28.102,
+            -24.327
+          ]
+        },
+        "bolus_30min_before": {
+          "sign": true,
+          "dose": true,
+          "share_right_sign_120min": 0.831,
+          "change_120min_mgdl": -17.5,
+          "curve_minutes": [
+            30,
+            60,
+            90,
+            120
+          ],
+          "curve_mgdl": [
+            -15.947,
+            -26.964,
+            -25.237,
+            -17.5
+          ]
+        }
+      },
+      "meal_bolus_offset": false,
+      "past_route_sign_passes": 3,
+      "past_route_dose_passes": 3,
+      "source_probe": "source/docs/metabonet/results/checks/physio_battery/R.125/R125_finetune/R.125_finetune_livia.json"
+    }
+  ]
+}

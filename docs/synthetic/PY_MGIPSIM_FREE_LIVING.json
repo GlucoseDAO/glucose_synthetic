@@ -1,0 +1,187 @@
+{
+  "model": "py-mgipsim T1DM.ExtHovorka",
+  "upstream_commit": "b985f8c2ea385d1b2b8480957b730866e07772f1",
+  "upstream_license": "GPL-3.0",
+  "experiment": {
+    "patients": 20,
+    "days_per_calendar": 45,
+    "calendars": 2,
+    "calendar_seeds": [
+      7,
+      29
+    ],
+    "generated_five_minute_rows": 518400,
+    "policy": "open-loop basal plus three jittered meals/day, optional snack, 10% missed meal boluses, carb-count error, bolus timing error, and moderate exercise on 3/7 days",
+    "sensor": "AR(1) 7 mg/dL SD plus 2 mg/dL white error, clipped 40-400",
+    "seconds": 100.1
+  },
+  "realism_gate": {
+    "passed": false,
+    "n_people": 20,
+    "metrics": [
+      {
+        "metric": "mean_glucose",
+        "synthetic_p10": 120.41196987741598,
+        "synthetic_median": 152.0138852675911,
+        "synthetic_p90": 197.530280749132,
+        "real_p10": 123.23253438066835,
+        "real_p90": 176.61459990406436,
+        "inside": true
+      },
+      {
+        "metric": "cv",
+        "synthetic_p10": 21.6683155664412,
+        "synthetic_median": 32.350904489039046,
+        "synthetic_p90": 49.32762485040558,
+        "real_p10": 30.21124306885011,
+        "real_p90": 42.951796386604634,
+        "inside": true
+      },
+      {
+        "metric": "tir_70_180",
+        "synthetic_p10": 42.489969135802475,
+        "synthetic_median": 70.10030864197532,
+        "synthetic_p90": 91.67438271604938,
+        "real_p10": 56.94937616217403,
+        "real_p90": 84.81260533581404,
+        "inside": true
+      },
+      {
+        "metric": "tbr_70",
+        "synthetic_p10": 0.006944444444444445,
+        "synthetic_median": 0.2777777777777778,
+        "synthetic_p90": 14.594135802469161,
+        "real_p10": 0.7263232068458452,
+        "real_p90": 6.3591555526316546,
+        "inside": false
+      },
+      {
+        "metric": "tar_250",
+        "synthetic_p10": 0.07175925925925926,
+        "synthetic_median": 4.10108024691358,
+        "synthetic_p90": 16.486111111111118,
+        "real_p10": 1.0672344677803194,
+        "real_p90": 15.567007960254603,
+        "inside": true
+      },
+      {
+        "metric": "mean_abs_step",
+        "synthetic_p10": 4.503798150816922,
+        "synthetic_median": 5.015123479475465,
+        "synthetic_p90": 5.235878337576304,
+        "real_p10": 2.9289383946272074,
+        "real_p90": 5.4415554164415285,
+        "inside": true
+      },
+      {
+        "metric": "carbs_per_day",
+        "synthetic_p10": 189.30108445870255,
+        "synthetic_median": 192.13266338537068,
+        "synthetic_p90": 194.83848436688177,
+        "real_p10": 36.59391514720547,
+        "real_p90": 184.9145445016437,
+        "inside": false
+      },
+      {
+        "metric": "tdd",
+        "synthetic_p10": 23.538684517913588,
+        "synthetic_median": 36.00068347009447,
+        "synthetic_p90": 45.84370979347842,
+        "real_p10": 15.88029804903255,
+        "real_p90": 77.28841810680112,
+        "inside": true
+      },
+      {
+        "metric": "meal_rise",
+        "synthetic_p10": 25.789841025193905,
+        "synthetic_median": 44.08012517221183,
+        "synthetic_p90": 67.78037897836997,
+        "real_p10": 28.0,
+        "real_p90": 63.0,
+        "inside": true
+      }
+    ],
+    "failed_metrics": [
+      "tbr_70",
+      "carbs_per_day"
+    ]
+  },
+  "variability": {
+    "n_people": 20,
+    "between_sd": 33.35937635508716,
+    "between_vs_21": 1.5875557153163367,
+    "within_sd": 34.85986782669337,
+    "within_vs_real": 1.6670936373957725,
+    "within_tar_sd": 9.619637246283236,
+    "within_tar_vs_real": 1.3088688464080886,
+    "lag1": 0.3935870282058501,
+    "lag7": -0.06404755919951269,
+    "lag28": -0.07348711815583323,
+    "block14": 0.3690679555437423,
+    "tbr_median": 0.2777777777777778,
+    "tar_median": 4.101080246913581,
+    "within_sd_loop": NaN,
+    "within_sd_injections": 34.85986782669337,
+    "lag1_loop": NaN,
+    "lag1_injections": 0.3935870282058501
+  },
+  "saturation": {
+    "useful_days": 30,
+    "curve": [
+      {
+        "days": 7,
+        "ratio_to_floor": 2.4975643530525646,
+        "n_people": 20
+      },
+      {
+        "days": 14,
+        "ratio_to_floor": 1.371540875478933,
+        "n_people": 20
+      },
+      {
+        "days": 21,
+        "ratio_to_floor": 0.9400004784874287,
+        "n_people": 20
+      },
+      {
+        "days": 30,
+        "ratio_to_floor": 0.7287843519588054,
+        "n_people": 20
+      }
+    ]
+  },
+  "second_calendar": {
+    "n_people": 20,
+    "median_ratio_to_within_calendar_floor": 0.2827696020978064,
+    "p10_ratio": 0.14108077417963966,
+    "p90_ratio": 0.5954591778793636,
+    "calendars_clear_1_25": 1,
+    "rule": "second calendar counts only at ratio >= 1.25"
+  },
+  "duplicates": {
+    "closest_daily_rmse_mgdl": 0.7829561225965469,
+    "median_person_closest_daily_rmse_mgdl": 22.1435825567512,
+    "pairs_under_5_mgdl_rmse": 200,
+    "pairs": 19800
+  },
+  "capacity_prediction": {
+    "target_rows": 132772529,
+    "credited_days_per_cell": 30,
+    "credit_is": "first saturation checkpoint",
+    "users_required_at_credited_days": 15368,
+    "bundled_patients": 20,
+    "one_calendar_supported_rows": 172800,
+    "one_calendar_percent_of_target": 0.1301474042119059,
+    "optimistic_two_calendar_supported_rows": 181440,
+    "optimistic_two_calendar_percent_of_target": 0.1366547744225012,
+    "raw_size_mechanically_possible": true,
+    "quality_adjusted_train_size_supported": false,
+    "prediction": "The model can mechanically write the target row count by repeating patients and calendars, but this experiment cannot support treating those rows as realistic, non-repetitive training information."
+  },
+  "limitations": [
+    "The behavior and sensor layers are exploratory repository policies, not validated py-mgipsim population components.",
+    "The broad nine-metric gate is only a smoke test and does not establish distribution fit.",
+    "Only 20 fixed upstream patients and two calendars were evaluated.",
+    "No joint posterior population, illness, therapy changes, missingness, or forecasting utility was tested."
+  ]
+}

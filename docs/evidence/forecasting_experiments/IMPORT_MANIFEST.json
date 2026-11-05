@@ -1,0 +1,1119 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-11-05",
+  "source_repository": "glucose_forecasting_metabonet",
+  "source_commit": "32326279defbf68ad5832d8295c1c6773fe8cf26",
+  "source_worktree_status": [
+    " M docs/metabonet/models/PHYSIOLOGICAL_RESPONSE.md",
+    "?? docs/metabonet/models/SYNTHETIC_PHYSIOLOGICAL_PRETRAIN.md"
+  ],
+  "provenance_note": "A worktree snapshot; dirty/untracked source documents are not claimed to exist in the commit.",
+  "records": [
+    {
+      "source": "docs/metabonet/data/MASKED_SIMULATION.md",
+      "file": "evidence/milestone9/source/docs/metabonet/data/MASKED_SIMULATION.md",
+      "sha256": "9f5c551028669da4d1902309cfddd2490f4a5d2d60279c6742220dd8c081a3b8",
+      "bytes": 11587
+    },
+    {
+      "source": "docs/metabonet/models/PHYSIOLOGICAL_RESPONSE.md",
+      "file": "evidence/milestone9/source/docs/metabonet/models/PHYSIOLOGICAL_RESPONSE.md",
+      "sha256": "81cbddf1918404ccc144789b08e79e8340569fd2c76cb67c016a33e814516ecf",
+      "bytes": 46757
+    },
+    {
+      "source": "docs/metabonet/models/SYNTHETIC_PHYSIOLOGICAL_PRETRAIN.md",
+      "file": "evidence/milestone9/source/docs/metabonet/models/SYNTHETIC_PHYSIOLOGICAL_PRETRAIN.md",
+      "sha256": "c48c50571ac744bff76c88d8900129a77d86e78b80cbaf4b6b5cffaf117da3dc",
+      "bytes": 22696
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/comparison.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/comparison.txt",
+      "sha256": "fdb5495250b224cc202fcec62533e550cc3a45a5882d4c872a8314b627aa3b43",
+      "bytes": 3375
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R119_finetune/R119_finetune_ilet.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R119_finetune/R119_finetune_ilet.json",
+      "sha256": "724dc179a32bd3128cafe120cfbe72e22f2e87d2540cbf78a96b671139b42f6e",
+      "bytes": 45384
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R119_finetune/R119_finetune_livia.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R119_finetune/R119_finetune_livia.json",
+      "sha256": "a11932bc1ee385a4c1da4894d68edb687c7e18a3296d3db6aff746d79534992c",
+      "bytes": 27322
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R119_finetune/R119_finetune_spans.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R119_finetune/R119_finetune_spans.json",
+      "sha256": "ece28a81a450d3fb256f91b26418e853743fea074e71d1c4e68b3920e6ae5f98",
+      "bytes": 11778
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R119_finetune/VERDICT.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R119_finetune/VERDICT.json",
+      "sha256": "8c1b6a48b28122ae0003736f0bd29266e4203122754093bba16632cfbdc6e5d6",
+      "bytes": 4037
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R119_finetune/VERDICT.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R119_finetune/VERDICT.md",
+      "sha256": "9e59abbb48ac0f281af983c7ae4acea4bbbce724cf6f5ba1d46a4da44d70a75e",
+      "bytes": 2215
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R119_pretrain/R119_pretrain_ilet.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R119_pretrain/R119_pretrain_ilet.json",
+      "sha256": "2d454b8647c993f69ce0ea2ba7cbdc14c7175192fce93e9d82991bcc5147a079",
+      "bytes": 45414
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R119_pretrain/R119_pretrain_livia.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R119_pretrain/R119_pretrain_livia.json",
+      "sha256": "12fd441502745634a4d6bbd741276a37406322e745ea624ab082fa6f68b09bd2",
+      "bytes": 27255
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R119_pretrain/R119_pretrain_spans.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R119_pretrain/R119_pretrain_spans.json",
+      "sha256": "76dc54b902dcb38f579224792395922ab1c6dda103dea9d66fb3f784c6dadb79",
+      "bytes": 11747
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R119_pretrain/VERDICT.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R119_pretrain/VERDICT.json",
+      "sha256": "9e2f697b83025309f73deec868a2507df6e1e3a997db8597f0c266a308a48091",
+      "bytes": 4041
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R119_pretrain/VERDICT.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R119_pretrain/VERDICT.md",
+      "sha256": "cf2759423f9ae61460d78810918552fa532f3881f20720337fff0ff32b26588e",
+      "bytes": 2218
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R120_finetune/R120_finetune_ilet.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R120_finetune/R120_finetune_ilet.json",
+      "sha256": "7d2940874dac0cedcb30a8847f53a8b942e296300253f3fdd1cfa7847e88ace1",
+      "bytes": 45283
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R120_finetune/R120_finetune_livia.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R120_finetune/R120_finetune_livia.json",
+      "sha256": "1fbcb3908c24b4f707eba1bb3fdb4ad26b3df800aed97a04003589b83212c6d1",
+      "bytes": 27215
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R120_finetune/R120_finetune_spans.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R120_finetune/R120_finetune_spans.json",
+      "sha256": "ad1cb05f2488ce667020c7d51bd2d6526cbbbc03fea9366b9f3a68281b9d3f25",
+      "bytes": 11750
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R120_finetune/VERDICT.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R120_finetune/VERDICT.json",
+      "sha256": "8edb8feb87e9ecac6a18c239114c624396953efbe40b6b0401d1397dedd8c184",
+      "bytes": 4042
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R120_finetune/VERDICT.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R120_finetune/VERDICT.md",
+      "sha256": "6a78d158a1a50da45b12b1fed264c9a32ed6d4ad34b227ee6e7735c25e8bf10d",
+      "bytes": 2217
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R120_pretrain/R120_pretrain_ilet.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R120_pretrain/R120_pretrain_ilet.json",
+      "sha256": "c5952b1defd308c4d36ec1ab2d81e928621ee5ab42c76044a2e987280aec20eb",
+      "bytes": 45314
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R120_pretrain/R120_pretrain_livia.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R120_pretrain/R120_pretrain_livia.json",
+      "sha256": "e680680438257e2768eefb77c87ba12677cfd773c8479fdb29ffd348b6f45d80",
+      "bytes": 27261
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R120_pretrain/R120_pretrain_spans.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R120_pretrain/R120_pretrain_spans.json",
+      "sha256": "377670cbbf1ed0b8cc3f182cff29a9e65f66d67b050bcb4a6e614a68082358df",
+      "bytes": 11739
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R120_pretrain/VERDICT.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R120_pretrain/VERDICT.json",
+      "sha256": "d29c083bcb6b8fbc3683fcad1d0c90ef0a71effe81ca4a23fd3519002c4643ec",
+      "bytes": 4041
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.121/R120_pretrain/VERDICT.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.121/R120_pretrain/VERDICT.md",
+      "sha256": "9622ab7621b60d7c2f6bf1d3b1fafc999c1be48b0fd62caa4757ba9c857e1ae0",
+      "bytes": 2218
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.122/comparison.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.122/comparison.txt",
+      "sha256": "93d7e30d74549ec97e8e136b9a368ee4990196731ee655cf6d5028d6b1ea4c18",
+      "bytes": 1938
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.122/R122_finetune/R122_finetune_ilet.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.122/R122_finetune/R122_finetune_ilet.json",
+      "sha256": "892db2b9edd723636da592614b3fe78bd27ba295b333b8afe9d9cc9328c746ac",
+      "bytes": 45326
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.122/R122_finetune/R122_finetune_livia.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.122/R122_finetune/R122_finetune_livia.json",
+      "sha256": "7625822c6cdcc9ca34772a5abe3ff937c07fae907171f27e77c05895f223316a",
+      "bytes": 27322
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.122/R122_finetune/R122_finetune_spans.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.122/R122_finetune/R122_finetune_spans.json",
+      "sha256": "8b94997fbed1cb7caf86d1f00c4b8c8f6a500054a51b50f7ad48def65adb16e2",
+      "bytes": 11763
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.122/R122_finetune/VERDICT.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.122/R122_finetune/VERDICT.json",
+      "sha256": "32ccea09ee62a765d4e61126d35ef9e4a4e2b7895dcfddab2162135fc0ac1bfa",
+      "bytes": 4047
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.122/R122_finetune/VERDICT.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.122/R122_finetune/VERDICT.md",
+      "sha256": "35b24980c1fa23706857e101613417196901c7c8d21f96d6670a973dc0a0d43c",
+      "bytes": 2217
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.122/R122_pretrain/R122_pretrain_ilet.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.122/R122_pretrain/R122_pretrain_ilet.json",
+      "sha256": "4456021df91d68fee11331812e3ad5bfb7e562034e9a69e56d778ae1732ac3bc",
+      "bytes": 45318
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.122/R122_pretrain/R122_pretrain_livia.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.122/R122_pretrain/R122_pretrain_livia.json",
+      "sha256": "4d67aace608739150f54e1067904117a8b6ddec7d6c6ecb17b66f1eaee9c070d",
+      "bytes": 27244
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.122/R122_pretrain/R122_pretrain_spans.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.122/R122_pretrain/R122_pretrain_spans.json",
+      "sha256": "66a22138bcf4b9859e80c34da0db134c0cedb119a49ddfa5eebd86e4b5a997f0",
+      "bytes": 11753
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.122/R122_pretrain/VERDICT.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.122/R122_pretrain/VERDICT.json",
+      "sha256": "9d5351eb4f958b310ec94ed614ccdce193641a9994ef36eedd37743443885b13",
+      "bytes": 4034
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.122/R122_pretrain/VERDICT.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.122/R122_pretrain/VERDICT.md",
+      "sha256": "451926e6aecffba0e4e1fb8420aa88a3ab2f1ae8d4a796d4ee9b0b842e31d283",
+      "bytes": 2213
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.123/comparison.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.123/comparison.txt",
+      "sha256": "96b59d41441c2d207a1a2b6607182658f1379c4a032cbd97494b78efa0a7f30b",
+      "bytes": 7661
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.123/R119_scratch/R119_scratch_ilet.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.123/R119_scratch/R119_scratch_ilet.json",
+      "sha256": "28a563a595324f55485aec4fbf305e4a5d58ca3ec6a4c49121e508b7dfe6d539",
+      "bytes": 45293
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.123/R119_scratch/R119_scratch_livia.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.123/R119_scratch/R119_scratch_livia.json",
+      "sha256": "7391b1132d8c5ae4eec77ab1c23c217f6b05c484228a8b0a1004202bff7df918",
+      "bytes": 27283
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.123/R119_scratch/R119_scratch_spans.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.123/R119_scratch/R119_scratch_spans.json",
+      "sha256": "629bf5159d7c770ee4d13fb084f89826e20f45158b495c0c26d250f1f6fca7c8",
+      "bytes": 11776
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.123/R119_scratch/VERDICT.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.123/R119_scratch/VERDICT.json",
+      "sha256": "19621c27e4d87d12861f8112ca343b339385cb79298a6cffa200d9e610d01d75",
+      "bytes": 4038
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.123/R119_scratch/VERDICT.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.123/R119_scratch/VERDICT.md",
+      "sha256": "48735de91d666d3407dffab7a60b863f92da863e411d0aae2c6750cccd47ab53",
+      "bytes": 2205
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.124/R124_finetune/R.124_finetune_ilet.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.124/R124_finetune/R.124_finetune_ilet.json",
+      "sha256": "8ba01fee4a2fd36ecf505d196c0412266f10a4e78ef1df04e4534b50ef56f5d0",
+      "bytes": 15938
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.124/R124_finetune/R.124_finetune_livia.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.124/R124_finetune/R.124_finetune_livia.json",
+      "sha256": "a62e6d9ae0df5be766109265cd9a8ac5a7960df6d7efc7da49740aa95884baa2",
+      "bytes": 15919
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.124/R124_finetune/VERDICT.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.124/R124_finetune/VERDICT.json",
+      "sha256": "8f8ecf75aebb95acd51bd795f9670294301963c4b0fe8b5124fc15b73a95ba16",
+      "bytes": 4629
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.124/R124_finetune/VERDICT.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.124/R124_finetune/VERDICT.md",
+      "sha256": "fdb234eba038cb82db1adda89f512d121c2e70f2315095b3f3ae1c749a809052",
+      "bytes": 2455
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.124/R124_pretrain/R.124_pretrain_ilet.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.124/R124_pretrain/R.124_pretrain_ilet.json",
+      "sha256": "8aef4e40ac072110caa2725daef1310689d7e31f71d4cbe63655e7acfcd2492a",
+      "bytes": 14019
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.124/R124_pretrain/R.124_pretrain_livia.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.124/R124_pretrain/R.124_pretrain_livia.json",
+      "sha256": "84efbdf61fb4d6ba4873fb4c333a9c2f76f1c0288eaa9e98861504dda37dfb39",
+      "bytes": 14025
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.124/R124_pretrain/VERDICT.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.124/R124_pretrain/VERDICT.json",
+      "sha256": "6965b42822d1be3bc33f3fcfd6ff598b6e0f0ea863106d8526d7a291df89cb13",
+      "bytes": 4079
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.124/R124_pretrain/VERDICT.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.124/R124_pretrain/VERDICT.md",
+      "sha256": "f4728747cb4a4ba1ca897f1cc37068cc8e798f7ad211649366681c7e0fcf6cdc",
+      "bytes": 2232
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.125/R125_finetune/R.125_finetune_ilet.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.125/R125_finetune/R.125_finetune_ilet.json",
+      "sha256": "a83fcebda7807b438e7d3aceb07102f7307af4ad6dd29467654eca7926935952",
+      "bytes": 16017
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.125/R125_finetune/R.125_finetune_livia.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.125/R125_finetune/R.125_finetune_livia.json",
+      "sha256": "808244f0537e5c7e63843c26e5f9f27085bb176f4c379820489a29ec25beb003",
+      "bytes": 15971
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.125/R125_finetune/VERDICT.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.125/R125_finetune/VERDICT.json",
+      "sha256": "e053126af106c7424fc4cc4869fb6c629a3d94e5cf772a324fff640068eff5be",
+      "bytes": 4631
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.125/R125_finetune/VERDICT.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.125/R125_finetune/VERDICT.md",
+      "sha256": "bbf7360ec9b78e05e1b9e4e081eab058c75889c2b4a3b13cdcf762656ba428ea",
+      "bytes": 2455
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.125/R125_pretrain/R.125_pretrain_ilet.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.125/R125_pretrain/R.125_pretrain_ilet.json",
+      "sha256": "bf6827faeaf0e2adca5efb1a07b07260b055db867edf5ece49d215f8eae162b3",
+      "bytes": 16002
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.125/R125_pretrain/R.125_pretrain_livia.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.125/R125_pretrain/R.125_pretrain_livia.json",
+      "sha256": "813ba5310e5426968255803daa64ac31d4e4e95eb0ddfbf22020faa84e3cd7d3",
+      "bytes": 15989
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.125/R125_pretrain/VERDICT.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.125/R125_pretrain/VERDICT.json",
+      "sha256": "7e0e68c4a887f1bd90b9fcc56e86f460a8ea998a3d3379ad835eee707adfbd60",
+      "bytes": 4616
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.125/R125_pretrain/VERDICT.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.125/R125_pretrain/VERDICT.md",
+      "sha256": "071ae1fd90447f535637c63705bf1d741fa58d7a10ce7c6bc844b6acef15428c",
+      "bytes": 2447
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.80f/R.80f_ilet.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.80f/R.80f_ilet.json",
+      "sha256": "6f4aa6090b0b0c8cc549b4898096418788a3a96aaef81c46354125741840835b",
+      "bytes": 163408
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.80f/R.80f_livia.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.80f/R.80f_livia.json",
+      "sha256": "7b32ec23d86ab629acc821d45ddd4f84b709f1c6c7ff3ac166212b5609d27cca",
+      "bytes": 89623
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.80f/R.80f_spans.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.80f/R.80f_spans.json",
+      "sha256": "4019fa467117c9810532634c49dbd0e27c3118a42ef01f4120743e10672b6597",
+      "bytes": 17361
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.80f/VERDICT.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.80f/VERDICT.json",
+      "sha256": "fbac5b3d87aa254718c7e13dc8a8744d141c7a76b0118f083ca116fe42d45854",
+      "bytes": 4538
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.80f/VERDICT.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.80f/VERDICT.md",
+      "sha256": "edcebf5fd16fe339aed2faefec58665751871e81b1cd559e39ce733795ea752a",
+      "bytes": 2309
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.81f/R.81f_ilet.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.81f/R.81f_ilet.json",
+      "sha256": "9dd94df0ce0be523bec55544ae2899f5be05966f5094d3a620244fee5335d541",
+      "bytes": 45346
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.81f/R.81f_livia.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.81f/R.81f_livia.json",
+      "sha256": "547dd30e5a362f08339a62f74c37b27e8395b5aa03e4b838f8bf192e9313eeb6",
+      "bytes": 27379
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.81f/R.81f_spans.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.81f/R.81f_spans.json",
+      "sha256": "3bd8f246fadde74a646d0117196504a562726559e31155200e7c4f269f034a3d",
+      "bytes": 11765
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.81f/VERDICT.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.81f/VERDICT.json",
+      "sha256": "256169eaf4763d59ae8cf4eef36784f762266cb035a88fef667eb5afe4c6acca",
+      "bytes": 3983
+    },
+    {
+      "source": "docs/metabonet/results/checks/physio_battery/R.81f/VERDICT.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/physio_battery/R.81f/VERDICT.md",
+      "sha256": "abea6dd658584cd3e6beffa13c239e1108a694e6012973c55c79895cc5c696fb",
+      "bytes": 2103
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/comparison.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/comparison.txt",
+      "sha256": "1ebb249e31b4a94cadf14c28a3eaaab83db3def3342f1e7fd3a5bb8ca1b11aa1",
+      "bytes": 493
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/finetune/best_info.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/finetune/best_info.json",
+      "sha256": "1231a26f11193c28f2fa0eb5c7eea27c15a5542d6e41f4f2ebed6c3b82b6a343",
+      "bytes": 89
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/finetune/epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/finetune/epoch_metrics.csv",
+      "sha256": "58d6d5afa1e6a31673e729649483ca079fe852bd23ff4e051432a39641b7fb82",
+      "bytes": 1096
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/finetune/full_ilet_best_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/finetune/full_ilet_best_metrics.csv",
+      "sha256": "130cfec6837b46ca83a1e5679cf739cc060fb5d345216c4fad8ec530a5486bbb",
+      "bytes": 1928
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/finetune/full_ilet_epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/finetune/full_ilet_epoch_metrics.csv",
+      "sha256": "d975b7deb703fdfc7564f88bc96d10a2c74380b8f905979adfad97557eae9340",
+      "bytes": 3354
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/finetune/tuning_meta.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/finetune/tuning_meta.json",
+      "sha256": "4c0253e79e01b0aaa5056cb25236140f4794517876f144463a22f246cf1330fd",
+      "bytes": 6968
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/pretrain/best_info.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/pretrain/best_info.json",
+      "sha256": "410d1f29ed51c7d637b7810defa79ffadff865d69d590b73149f5156e1957e7b",
+      "bytes": 89
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/pretrain/epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/pretrain/epoch_metrics.csv",
+      "sha256": "1f179aa08e97bbcdea54fd33fe607855a0d1ecb5d1f84e2852f9a04e6a55b95d",
+      "bytes": 1625
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/pretrain/full_ilet_best_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/pretrain/full_ilet_best_metrics.csv",
+      "sha256": "0d9b9e32cd28ec936a831387bca83997cb72277c70e0a518d97550de50bb1c92",
+      "bytes": 1940
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/pretrain/full_ilet_epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/pretrain/full_ilet_epoch_metrics.csv",
+      "sha256": "0c521e4d939a3c09fb1689fe8f2b8341a347460319ff2797267fc2eb03361bdc",
+      "bytes": 4496
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/pretrain/tuning_meta.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/pretrain/tuning_meta.json",
+      "sha256": "f86d365a69663cf74e799b959273eb17c5fe3da04e88e1ee4d92ec39a653ff42",
+      "bytes": 4522
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/scratch/best_info.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/scratch/best_info.json",
+      "sha256": "ca9016b8d5ade6ad70c2ee392d48fc3049a96a6d006b9e5e2950306a3eea2b89",
+      "bytes": 90
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/scratch/epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/scratch/epoch_metrics.csv",
+      "sha256": "4b91d9596cb67cea5a7d2e513814571d451afee7e40637702c43430eab673543",
+      "bytes": 1647
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/scratch/full_ilet_best_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/scratch/full_ilet_best_metrics.csv",
+      "sha256": "ae52997a96fc2e9142a2f696e18b80bd9c3badf6c9926a26ff07f22a3e8f0c1e",
+      "bytes": 1933
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/scratch/full_ilet_epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/scratch/full_ilet_epoch_metrics.csv",
+      "sha256": "89ed1a2cfe29797767dcd049cd2b5c4e39d1246ac84a5cd2eb8b2a24e34e0865",
+      "bytes": 4412
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.119/scratch/tuning_meta.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.119/scratch/tuning_meta.json",
+      "sha256": "26d142bbc09a5237baee67cd191b45afaf3de4767a60cd2d994def235762eec1",
+      "bytes": 6349
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.120/comparison.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.120/comparison.txt",
+      "sha256": "a4d6c50eccede8327cb83a1ceb356bd8094dbac7d7b8de49c45dfd68bbd0a4e9",
+      "bytes": 529
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.120/finetune/best_info.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.120/finetune/best_info.json",
+      "sha256": "3260a534e57d51f37e581804775112fb990d04fbe76aa9eb4c6508f77a0da55e",
+      "bytes": 89
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.120/finetune/epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.120/finetune/epoch_metrics.csv",
+      "sha256": "1fdfa6add6630fc52551d3543ebbf8500a6160997ae3c9db709e7eed25c8ffb8",
+      "bytes": 1089
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.120/finetune/full_ilet_best_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.120/finetune/full_ilet_best_metrics.csv",
+      "sha256": "7b3c2542b3207d16e355382deb49bc9ae6eba079c275afd4387772a106dd3f29",
+      "bytes": 1930
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.120/finetune/full_ilet_epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.120/finetune/full_ilet_epoch_metrics.csv",
+      "sha256": "f8d5beae7a895f85465d307ba382198ba4259d48738427d74fa13a3923bc6e02",
+      "bytes": 3323
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.120/finetune/tuning_meta.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.120/finetune/tuning_meta.json",
+      "sha256": "d815c0475300ddd69d8dc69707e2cc759397f60e2f0925aa10976198ff4eace9",
+      "bytes": 6968
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.120/finetune_full_ilet.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.120/finetune_full_ilet.txt",
+      "sha256": "44a85ebae5544463db9efb5197500991572c292f3d62647f81b6ef9f97f790cf",
+      "bytes": 412
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.120/pretrain/best_info.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.120/pretrain/best_info.json",
+      "sha256": "1743ce0750ef1e5af78e797b4f52dfc66a8b28e4cda8bf64c9b1b8b249957b59",
+      "bytes": 88
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.120/pretrain/epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.120/pretrain/epoch_metrics.csv",
+      "sha256": "425d824e6610e5e5be2b34596dc39a05ce15ca7b23aa68e3e0806a57022523d6",
+      "bytes": 905
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.120/pretrain/full_ilet_best_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.120/pretrain/full_ilet_best_metrics.csv",
+      "sha256": "7f9f2c49083a0491eefc744f50e16df09c3257fa46b118ccbcfa150ebb91d34f",
+      "bytes": 1932
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.120/pretrain/full_ilet_epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.120/pretrain/full_ilet_epoch_metrics.csv",
+      "sha256": "5fd22cf787350a691adc0ad751de8287860a719f223d04286262ad079549ce01",
+      "bytes": 2982
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.120/pretrain/tuning_meta.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.120/pretrain/tuning_meta.json",
+      "sha256": "305680eb599380a724de2a8cecb406ddbef89aa74e1f7338d9626c3b97461bb4",
+      "bytes": 4777
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.120/pretrain_full_ilet.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.120/pretrain_full_ilet.txt",
+      "sha256": "f48af0b909cb3c5b1a02ce1612b72780773e8ed3c9e72ab5354f26a88f935453",
+      "bytes": 412
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.122/comparison.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.122/comparison.txt",
+      "sha256": "891a87e2df71c632e820c9de8adc1a8d28763ede2ce93b757241abd3ce54b97d",
+      "bytes": 854
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.122/finetune/best_info.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.122/finetune/best_info.json",
+      "sha256": "6532471ef2913367fdaeb468753592512bc6bcc16278d98a68d1f841b4c3e073",
+      "bytes": 89
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.122/finetune/epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.122/finetune/epoch_metrics.csv",
+      "sha256": "e14497d35356ee4d0f78bf21ca899a83ce389c3d324ff1e5636c8a694b49b807",
+      "bytes": 1093
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.122/finetune/full_ilet_best_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.122/finetune/full_ilet_best_metrics.csv",
+      "sha256": "e9df7cc7028731ba6473b0dba74a4f3ffc2b308a8aab26b1ed6177f70b2e6051",
+      "bytes": 1931
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.122/finetune/full_ilet_epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.122/finetune/full_ilet_epoch_metrics.csv",
+      "sha256": "6c66a28e48d928807830e3b100dab947738f2e61a60177a667f4ed988db72473",
+      "bytes": 3351
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.122/finetune/tuning_meta.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.122/finetune/tuning_meta.json",
+      "sha256": "f744a8c5540dd31cf01fe57102d5b34e99e88c8931d1d02fd8357359f975816f",
+      "bytes": 6968
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.122/finetune_full_ilet.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.122/finetune_full_ilet.txt",
+      "sha256": "17383fe2e8e35540505d4df1aa34ce9b251ffb8ff69346eb3e1958b2c532fa9f",
+      "bytes": 412
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.122/mask_profile.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.122/mask_profile.json",
+      "sha256": "ac3eb7af1b86e19943de24cd02d49ec4e7b8ac10a9144a8bf41bf502816a8637",
+      "bytes": 14514
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.122/pretrain/best_info.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.122/pretrain/best_info.json",
+      "sha256": "f2e0c23f3f2b5a655c0f1114fb87eed043c6e773fbd81f46af8033978fa0ef0a",
+      "bytes": 90
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.122/pretrain/epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.122/pretrain/epoch_metrics.csv",
+      "sha256": "a2f28ec500b895eb8ef97352a8cec4cc1e1c80d9a8d7839b3ab58f00df32410e",
+      "bytes": 1631
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.122/pretrain/full_ilet_best_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.122/pretrain/full_ilet_best_metrics.csv",
+      "sha256": "68e04b74238b7ca50860b82a1837edf9319d18f05cda5a952d64aa84ee18d6dc",
+      "bytes": 1928
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.122/pretrain/full_ilet_epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.122/pretrain/full_ilet_epoch_metrics.csv",
+      "sha256": "3d109c1f21039b1a0aaa780e4fbfb470bda52db67d4f917525230188632eaceb",
+      "bytes": 4494
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.122/pretrain/tuning_meta.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.122/pretrain/tuning_meta.json",
+      "sha256": "a416e4a6bcd76231cf74cecf39907f9fb3889ce06bfb4db675048fdc0b221423",
+      "bytes": 4585
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.122/pretrain_full_ilet.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.122/pretrain_full_ilet.txt",
+      "sha256": "f344e95e56cfe2095fb516bcae6ba712aa6516a6f934412e0fa9848483cffb9b",
+      "bytes": 412
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.124/comparison.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.124/comparison.txt",
+      "sha256": "b25b1fe127647e1dfeb049ac68fc56ca8a0101957569558adc57d4844661be85",
+      "bytes": 576
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.124/finetune/best_info.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.124/finetune/best_info.json",
+      "sha256": "2b9d8a85164781d0babf0225e540302a17d409856f3b1c0693b0636d9f93c3e0",
+      "bytes": 97
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.124/finetune/epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.124/finetune/epoch_metrics.csv",
+      "sha256": "1e78b2912342de9c55cde8d9e2d0ae86685280ce2d18b3945f00e85347d7971e",
+      "bytes": 15025
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.124/finetune/full_ilet_best_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.124/finetune/full_ilet_best_metrics.csv",
+      "sha256": "b4affd36f1507cda3cf2eec1e3f56616612844de16c3205c4744dd1675a7af5c",
+      "bytes": 1925
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.124/finetune/full_ilet_epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.124/finetune/full_ilet_epoch_metrics.csv",
+      "sha256": "bec19219c5e40510fea0e19f8ee0382f69fe3b69c3d819bcf47bcbbdb000c0f0",
+      "bytes": 8148
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.124/finetune/tuning_meta.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.124/finetune/tuning_meta.json",
+      "sha256": "199b8e940bb47c2f61975d6588c89f05cbd865133481a67e7e9371dd41008a81",
+      "bytes": 9097
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.124/finetune_full_ilet.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.124/finetune_full_ilet.txt",
+      "sha256": "f5ece5f2d85bae849421544f7bd7560461c0fc1f00503adbabe2980f65bc0193",
+      "bytes": 381
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.124/pretrain/best_info.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.124/pretrain/best_info.json",
+      "sha256": "38d6848929621ccbf4f215270489865fb5241344093b8175eb7be8238465d3dd",
+      "bytes": 90
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.124/pretrain/epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.124/pretrain/epoch_metrics.csv",
+      "sha256": "9938836fc07f3ae186e97d1fc215b07db71503a074f2c43a0697735404786fe7",
+      "bytes": 13052
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.124/pretrain/full_ilet_best_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.124/pretrain/full_ilet_best_metrics.csv",
+      "sha256": "6e360a9850078fad17124b788d629403b13ef03af720be850a533ca4a3846900",
+      "bytes": 1951
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.124/pretrain/full_ilet_epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.124/pretrain/full_ilet_epoch_metrics.csv",
+      "sha256": "c88b975308da438f74a79ca5cbe19d6c1dd99e8a1184e3d2f9c1faaf90c2b064",
+      "bytes": 12774
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.124/pretrain/tuning_meta.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.124/pretrain/tuning_meta.json",
+      "sha256": "5f54e1abc36ce58f6bfb49d58878477819b32ea931b26bbb659d125932e1c2ea",
+      "bytes": 6286
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.124/pretrain_full_ilet.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.124/pretrain_full_ilet.txt",
+      "sha256": "a9714a1cda0c866e5b23cf253738d45206f5007bf28758028d86b22c4f7387b8",
+      "bytes": 381
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.125/comparison.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.125/comparison.txt",
+      "sha256": "61020b48a963403ab27cc5e224588ed94bcec00aa3d0ab09995e9e501ec9e05c",
+      "bytes": 452
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.125/finetune/best_info.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.125/finetune/best_info.json",
+      "sha256": "5192bceda682797cf8f3c8e82b262df7653bd451da6fdbf664e5c6e593354361",
+      "bytes": 99
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.125/finetune/epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.125/finetune/epoch_metrics.csv",
+      "sha256": "438ae6452eed629ea670e8fefb80b0f49d43ef224d3aaf7a6ee0556d7b232b6f",
+      "bytes": 16666
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.125/finetune/full_ilet_best_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.125/finetune/full_ilet_best_metrics.csv",
+      "sha256": "4f73b4a016c37a7bc655823c10b8c8dda7727bb014631cb73ce73fda7992c15d",
+      "bytes": 1933
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.125/finetune/full_ilet_epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.125/finetune/full_ilet_epoch_metrics.csv",
+      "sha256": "caccfbb4684593c7ec8c151fcbfa0a4cfd60ff525bc505e2ff8180fffbb7f1ec",
+      "bytes": 9091
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.125/finetune/tuning_meta.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.125/finetune/tuning_meta.json",
+      "sha256": "393b6f24b8d28a4a7a789b2a688437a0731d5c23f96320a59065bcf3b93a4365",
+      "bytes": 9097
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.125/finetune_full_ilet.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.125/finetune_full_ilet.txt",
+      "sha256": "b837b660e0043aea7c3f06dddc8128200618ad6b3ad8e3c1a0312bb8fac73c5e",
+      "bytes": 381
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.125/pretrain/best_info.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.125/pretrain/best_info.json",
+      "sha256": "96dad59d1899ba519c2d595da6cf77e60c0ee2b19e8cf16f3e2d940b5c22429e",
+      "bytes": 98
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.125/pretrain/epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.125/pretrain/epoch_metrics.csv",
+      "sha256": "d3968ba954a320ad98049a9e72a3538e195eb372a0a77127f0362b914f7489bb",
+      "bytes": 9069
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.125/pretrain/full_ilet_best_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.125/pretrain/full_ilet_best_metrics.csv",
+      "sha256": "70d3e9bb0844786d8102d3d6cce46c2384d9e3f9ff841c68d6ab646880ccf852",
+      "bytes": 1930
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.125/pretrain/full_ilet_epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.125/pretrain/full_ilet_epoch_metrics.csv",
+      "sha256": "3ef558ed956567832112fa62465f337b587112cde7de18d702d2a55ade2ea88f",
+      "bytes": 5292
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.125/pretrain/tuning_meta.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.125/pretrain/tuning_meta.json",
+      "sha256": "1c0753430a89418564c86cefc7f02ba338646551ae6cf120edafc189767e9bbd",
+      "bytes": 6416
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.125/pretrain_full_ilet.txt",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.125/pretrain_full_ilet.txt",
+      "sha256": "5eac32f81441da4b5cc13bf031e0b3353f965fc974006695dcdb2dc95802b6ab",
+      "bytes": 380
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.80/best_info.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.80/best_info.json",
+      "sha256": "1e96ef24a28362f2e3b31ad39d807e598f042d9e6829e8eeec37b49fac59c6c6",
+      "bytes": 96
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.80/epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.80/epoch_metrics.csv",
+      "sha256": "1687a5705ddce9c4b779d35491fa4354639bea9e809687600699b240cea0b5fa",
+      "bytes": 11350
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.80/full_ilet_best_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.80/full_ilet_best_metrics.csv",
+      "sha256": "34944b86295ce0a26428cb649f0ce3fb2250abf16e6b9e40bf3523e11cf9fa15",
+      "bytes": 1926
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.80/full_ilet_epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.80/full_ilet_epoch_metrics.csv",
+      "sha256": "a786012987911f26a624864032143c3709efe64de7b0eabee9972731bef16161",
+      "bytes": 6309
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.80/start_readings.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.80/start_readings.json",
+      "sha256": "cb39a33aee79dae161224ec25f7ffa44cd73a648f9252e00b6215f9fcd2542b6",
+      "bytes": 2505
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.81/best_info.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.81/best_info.json",
+      "sha256": "2554e33998ce5376bbf606e9b1368f1c86c14b8d1a346dbd2cd384a0ef4c9936",
+      "bytes": 103
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.81/epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.81/epoch_metrics.csv",
+      "sha256": "8e6fcfe81890d5e4f1ca271eb20ffb0345a813e36bb1fc88abb8857fba73e54c",
+      "bytes": 626
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.81/full_ilet_best_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.81/full_ilet_best_metrics.csv",
+      "sha256": "8a54266eb4c94c1d473975768ef785f9c424531491151569f164c6a2e7baf143",
+      "bytes": 2577
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.81/full_ilet_epoch_metrics.csv",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.81/full_ilet_epoch_metrics.csv",
+      "sha256": "d4ddd916c67ac400a6cd4ea2c6cc5ee7a6bcf5077edea4cc4c6f59c0554a5b2e",
+      "bytes": 3020
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.81/intervention_probe/R.81_ilet.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.81/intervention_probe/R.81_ilet.json",
+      "sha256": "ed171c9c4cd430f24f7fcb60e96c4666023bccd383017bb96fdde2895f135946",
+      "bytes": 9179
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.81/intervention_probe/R.81_livia.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.81/intervention_probe/R.81_livia.json",
+      "sha256": "ab29cdaa8f74fe36b87a8be6f77bace774a151ab67d236f88aed9822b950c522",
+      "bytes": 9199
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.81/intervention_probe/VERDICT.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.81/intervention_probe/VERDICT.json",
+      "sha256": "778915109e583cd583c4123c28e90f7c2f46ce0f05e5aff3ba76c79f5d198872",
+      "bytes": 4005
+    },
+    {
+      "source": "docs/metabonet/results/checks/R.81/intervention_probe/VERDICT.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/checks/R.81/intervention_probe/VERDICT.md",
+      "sha256": "16049c4ca690f0a29a216f0e94542f0f12b271b0c07442f18653fad5d2831a0d",
+      "bytes": 2089
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/CITRAS_WIDTH_PROBE.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/CITRAS_WIDTH_PROBE.md",
+      "sha256": "cdebe49988d1611a7470f9acfae2b37ad94da8a1599111edd631caf2ecfe06bf",
+      "bytes": 1543
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/FEATURES_v1.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/FEATURES_v1.json",
+      "sha256": "11efd983008e887a82eb2f8f09fd857a461e1b6755fa368553ee9839f9bb0cf6",
+      "bytes": 1019
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/FEATURES_v1.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/FEATURES_v1.md",
+      "sha256": "c5940b3470a530f60cbedf69a43c63d8dbfa35e3c80fc30045ad7ae5dcb30d4a",
+      "bytes": 1020
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/generator_config_v1.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/generator_config_v1.json",
+      "sha256": "163527433df1863e1f6879c0eaaadbafb71040f1d05d8158d7f96d93349a63dc",
+      "bytes": 861
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/generator_config_v2.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/generator_config_v2.json",
+      "sha256": "81e314e84ec42ea5d3a78456d4e57296733b1381584eae2ff526da8c972d89d4",
+      "bytes": 1247
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/manifest_fit2pct_s1.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/manifest_fit2pct_s1.json",
+      "sha256": "6a1d24fca250b76b54ac98ae7a2d092cd434d5e2cb735aafe37cc5f76311cbeb",
+      "bytes": 84271
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/manifest_fit2pct_s2.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/manifest_fit2pct_s2.json",
+      "sha256": "ebfe6b940c8d7ea1d06dea950770a92765b23c75448ac243e8a4ea0af4ca525d",
+      "bytes": 84265
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/manifest_fit2pct_s3.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/manifest_fit2pct_s3.json",
+      "sha256": "194a4ba3c50b5fc330183e666f1cb34dc8774472a041c8b8cee2a3efa374d8fe",
+      "bytes": 84245
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/README.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/README.md",
+      "sha256": "e0d7371d8f23fd12a0353f10c33135e451bb90ab7ab1c7ccdcecc4ec8d5bcfa8",
+      "bytes": 9352
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/REALISM_v1.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/REALISM_v1.json",
+      "sha256": "35e6bdfd1fb9419d0e8d344378f3dc2417e5c471cf3a16273920df1369d3e213",
+      "bytes": 5471
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/REALISM_v1.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/REALISM_v1.md",
+      "sha256": "666b1678e7f61ac56325a67901b182b4f0b2bf52211bcc854cf15d84d54d3f2b",
+      "bytes": 1602
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/REALISM_v2.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/REALISM_v2.json",
+      "sha256": "e1840a6eb80baf3fbf9c256cb2dc7c713a4ecbb464c22a3e4343f92b88aebf78",
+      "bytes": 5503
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/REALISM_v2.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/REALISM_v2.md",
+      "sha256": "e2d9daa449495755a6c40e91f5d46508b0dbea4c2f0e6f8b8f1c87184fecb8e1",
+      "bytes": 1599
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/RUN_LOG.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/RUN_LOG.md",
+      "sha256": "bd07c79e8268f7d5edd4b71c6b0373d9972acfe01f14c2ace7e46b62f8bd8db5",
+      "bytes": 2374
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/SMOKE_low.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/SMOKE_low.json",
+      "sha256": "b66296d657b7b0917b5a581baab1374bea2cd4f8083374360035c11018c8617f",
+      "bytes": 1855
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/SMOKE_low.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/SMOKE_low.md",
+      "sha256": "07265048cb1f7971b6da74be318ac2a91c00aa2f1e493cfc148f8474eb2ba7d3",
+      "bytes": 1284
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/SMOKE_v1.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/SMOKE_v1.json",
+      "sha256": "2882f3fef011f88f6fac3acd9ee3d0d8a4d57d25b3561a5edefc5e0d15188f0a",
+      "bytes": 602
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/SMOKE_v1.md",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/SMOKE_v1.md",
+      "sha256": "667adea8eb027117b67e117f92b98a58628773c2dcb78bdb37d0a7786a801b7b",
+      "bytes": 869
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/TUNING_v1.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/TUNING_v1.json",
+      "sha256": "ec6fe5f88b2a152b1138965c5353db59e62354636952e048174164ccb247a97c",
+      "bytes": 7856
+    },
+    {
+      "source": "docs/metabonet/results/synthetic/TUNING_v2.json",
+      "file": "evidence/milestone9/source/docs/metabonet/results/synthetic/TUNING_v2.json",
+      "sha256": "989e5b2924edd2c58e5c9880a31a38e0e895caea0040cf0112d9735954259826",
+      "bytes": 11958
+    }
+  ],
+  "recipe_references": [
+    {
+      "source": "scripts/synthetic_smoke.py",
+      "sha256": "281368c3ca1a0cc59101d9ee2ba0e218e044ce6ae065fa556685c2105d6c5cb7",
+      "reason": "reference only; run metadata and results imported"
+    },
+    {
+      "source": "scripts/kronlstm_oneday_pretrain.sh",
+      "sha256": "5b0ab1f1e9bb6cb2996f29da827367b8ca896d5379502e8a9ec7959dc2c18c37",
+      "reason": "reference only; run metadata and results imported"
+    },
+    {
+      "source": "scripts/kronlstm_metabonet_val_pretrain.sh",
+      "sha256": "63deb17f2b17bb4079519c87be22b7bd61715f6703db63c4659ed06818fe7348",
+      "reason": "reference only; run metadata and results imported"
+    },
+    {
+      "source": "scripts/kronlstm_masked_sim_pretrain.sh",
+      "sha256": "29d6d57b433571524b0beb5c710ebc359a6d67ce4db68a1aa5e1b9bab8e93f55",
+      "reason": "reference only; run metadata and results imported"
+    },
+    {
+      "source": "scripts/kronlstm_physio_sim_pretrain.sh",
+      "sha256": "8276f93a0370ec6b9311b79e6d502b439a922197e35278dfa71ae09be9c16ad7",
+      "reason": "reference only; run metadata and results imported"
+    },
+    {
+      "source": "scripts/physio_synthetic_kronlstm.sh",
+      "sha256": "a8138fc46711f7efee1e8bdd03e15f4aa0f807468cf1567ab42f6f3b8a7f4500",
+      "reason": "reference only; run metadata and results imported"
+    },
+    {
+      "source": "scripts/physio_oneday_scratch.sh",
+      "sha256": "993ebf29f5e9a4fdba83a200655a908b01f9cea3b52ef322411dde2c6be369d8",
+      "reason": "reference only; run metadata and results imported"
+    },
+    {
+      "source": "scripts/physio_battery.sh",
+      "sha256": "70a69f241bbacc928bda5607f93ff4c0d38ce43ab2b6638925d83df8ce983dd5",
+      "reason": "reference only; run metadata and results imported"
+    },
+    {
+      "source": "scripts/intervention_probe.py",
+      "sha256": "2f7892f13875cd34b935fe0f47d4b77a04d3e52594984e383a7f30c874f1cbc9",
+      "reason": "reference only; run metadata and results imported"
+    },
+    {
+      "source": "scripts/physio_verdict.py",
+      "sha256": "fca49bc8b40b1086e240d9e13ab9fcd1d70ff30c0f5de5a387dd1b8ac424154a",
+      "reason": "reference only; run metadata and results imported"
+    },
+    {
+      "source": "scripts/mask_synthetic_like_real.py",
+      "sha256": "4178bc60650a8d28ddd48d14e0920de32e8772b453ae104a11b550cfbba792dd",
+      "reason": "reference only; run metadata and results imported"
+    },
+    {
+      "source": "src/kronlstm/model.py",
+      "sha256": "76755c96fae424b1824307301dd3c001c8ca7e1c3008c5432f80c1c02a37cde0",
+      "reason": "original model/loss implementation reference; no future-input or gap-filling code imported"
+    },
+    {
+      "source": "src/kronlstm/spec.py",
+      "sha256": "92f888bbaa687114e201789969a551a366ca823dd0509a5ed3ee63309e615f35",
+      "reason": "original model/loss implementation reference; no future-input or gap-filling code imported"
+    },
+    {
+      "source": "src/kronlstm/stream_train.py",
+      "sha256": "72b35a2a3d8cbc1c2595238e4206f576d21386d192ca17eb0912719ccc558a10",
+      "reason": "original model/loss implementation reference; no future-input or gap-filling code imported"
+    },
+    {
+      "source": "src/metabonet/physio_consistency.py",
+      "sha256": "f2b772432e7d65cfefaaf53b748513f533662ac05e3ada2c901bc833bfd808e8",
+      "reason": "original model/loss implementation reference; no future-input or gap-filling code imported"
+    },
+    {
+      "source": "src/metabonet/physio_teacher.py",
+      "sha256": "6060c3d6c7d326444c096ae3d42bc6a0f999e8a138d61c205d4a7d5148b66e03",
+      "reason": "original model/loss implementation reference; no future-input or gap-filling code imported"
+    },
+    {
+      "source": "src/metabonet/synthetic_missingness.py",
+      "sha256": "c70f80a1ef72f90c7fefde2c87dac75db983bcb752145af6f4cf8c9e92fa03e9",
+      "reason": "original model/loss implementation reference; no future-input or gap-filling code imported"
+    },
+    {
+      "source": "tests/test_physio_consistency.py",
+      "sha256": "d70543ba26267b7c70c79d4eeac65c228bd425fc5db41e0243a328d9eac62603",
+      "reason": "original model/loss implementation reference; no future-input or gap-filling code imported"
+    }
+  ]
+}

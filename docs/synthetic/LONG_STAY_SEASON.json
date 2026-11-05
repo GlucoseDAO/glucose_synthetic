@@ -1,0 +1,237 @@
+{
+ "config": "docs\\synthetic\\generator_config_v6.json",
+ "people": 4,
+ "days": 365,
+ "seed": 21,
+ "rows": 416901,
+ "seconds": 1836.4,
+ "spread": {
+  "n_people": 4,
+  "between_sd": 12.929504437951078,
+  "between_vs_21": 0.6153085252011014,
+  "within_sd": 20.624266230714642,
+  "within_vs_real": 0.9863084731162686,
+  "within_tar_sd": 8.645617374890643,
+  "within_tar_vs_real": 1.1763415761161915,
+  "lag1": 0.25011790175530185,
+  "lag7": 0.015735997232844696,
+  "lag28": 0.0452924014294986,
+  "block14": 0.3862330977469758,
+  "tbr_median": 2.7739527505027404,
+  "tar_median": 13.75782040120009,
+  "within_sd_loop": 19.202681266598752,
+  "within_sd_injections": 21.81680654020559,
+  "lag1_loop": 0.37502364454326875,
+  "lag1_injections": 0.24504133416329088
+ },
+ "gate_vs_v4_real_band": {
+  "passed": false,
+  "n_people": 4,
+  "metrics": [
+   {
+    "metric": "mean_glucose",
+    "synthetic_p10": 155.68659751258727,
+    "synthetic_median": 173.24270947118123,
+    "synthetic_p90": 175.17933675726454,
+    "real_p10": 123.23253438066835,
+    "real_p90": 176.61459990406436,
+    "inside": true
+   },
+   {
+    "metric": "cv",
+    "synthetic_p10": 31.539662789312526,
+    "synthetic_median": 36.235678907321976,
+    "synthetic_p90": 38.0453814082101,
+    "real_p10": 30.21124306885011,
+    "real_p90": 42.951796386604634,
+    "inside": true
+   },
+   {
+    "metric": "tir_70_180",
+    "synthetic_p10": 48.320766229049454,
+    "synthetic_median": 53.82776661840705,
+    "synthetic_p90": 69.01663401558382,
+    "real_p10": 56.94937616217403,
+    "real_p90": 84.81260533581404,
+    "inside": false
+   },
+   {
+    "metric": "tbr_70",
+    "synthetic_p10": 1.5783558941254576,
+    "synthetic_median": 2.777987165825361,
+    "synthetic_p90": 3.733507951164473,
+    "real_p10": 0.7263232068458452,
+    "real_p90": 6.3591555526316546,
+    "inside": true
+   },
+   {
+    "metric": "tar_250",
+    "synthetic_p10": 5.030475682166369,
+    "synthetic_median": 13.727866054248421,
+    "synthetic_p90": 15.861921719676767,
+    "real_p10": 1.0672344677803194,
+    "real_p90": 15.567007960254603,
+    "inside": true
+   },
+   {
+    "metric": "mean_abs_step",
+    "synthetic_p10": 3.0077929177291103,
+    "synthetic_median": 3.2808121629005376,
+    "synthetic_p90": 3.7618197327348595,
+    "real_p10": 2.9289383946272074,
+    "real_p90": 5.4415554164415285,
+    "inside": true
+   },
+   {
+    "metric": "carbs_per_day",
+    "synthetic_p10": 125.21974318590303,
+    "synthetic_median": 149.07359063642198,
+    "synthetic_p90": 175.17050759375772,
+    "real_p10": 36.59391514720547,
+    "real_p90": 184.9145445016437,
+    "inside": true
+   },
+   {
+    "metric": "tdd",
+    "synthetic_p10": 33.75175390820032,
+    "synthetic_median": 41.32788652468868,
+    "synthetic_p90": 58.28153966147504,
+    "real_p10": 15.88029804903255,
+    "real_p90": 77.28841810680112,
+    "inside": true
+   },
+   {
+    "metric": "meal_rise",
+    "synthetic_p10": 18.508847631478943,
+    "synthetic_median": 25.227081736642766,
+    "synthetic_p90": 37.55841450731351,
+    "real_p10": 28.0,
+    "real_p90": 63.0,
+    "inside": false
+   }
+  ]
+ },
+ "loop_people": 1,
+ "saturation": {
+  "useful_days": 30,
+  "curve": [
+   {
+    "days": 14,
+    "ratio_to_floor": 1.6208644824369909,
+    "n_people": 4
+   },
+   {
+    "days": 30,
+    "ratio_to_floor": 1.0164032769867906,
+    "n_people": 4
+   },
+   {
+    "days": 45,
+    "ratio_to_floor": 0.9764927296148012,
+    "n_people": 4
+   },
+   {
+    "days": 60,
+    "ratio_to_floor": 0.8944359991109503,
+    "n_people": 4
+   },
+   {
+    "days": 90,
+    "ratio_to_floor": 0.7101632806083461,
+    "n_people": 4
+   },
+   {
+    "days": 120,
+    "ratio_to_floor": 0.7240634790494973,
+    "n_people": 4
+   },
+   {
+    "days": 150,
+    "ratio_to_floor": 0.6782341618994898,
+    "n_people": 4
+   },
+   {
+    "days": 180,
+    "ratio_to_floor": 0.7715759552007349,
+    "n_people": 4
+   },
+   {
+    "days": 240,
+    "ratio_to_floor": 0.9765168781295441,
+    "n_people": 4
+   },
+   {
+    "days": 300,
+    "ratio_to_floor": 1.109518070388837,
+    "n_people": 4
+   },
+   {
+    "days": 330,
+    "ratio_to_floor": 1.0364583606066926,
+    "n_people": 4
+   }
+  ]
+ },
+ "season": {
+  "n_people": 4,
+  "january_vs_july_ratio": 1.3969535840785614,
+  "winter_half_vs_summer_half_ratio": 0.5814909915543833,
+  "first_30_winter_days_vs_last_30_ratio": 0.36165788424660456,
+  "within_winter_useful_days": 30,
+  "within_winter_still_above_floor": false,
+  "within_winter_curve": [
+   {
+    "winter_days": 14,
+    "ratio_to_floor": 0.982328013749654,
+    "n_people": 4
+   },
+   {
+    "winter_days": 30,
+    "ratio_to_floor": 0.68333758426663,
+    "n_people": 4
+   },
+   {
+    "winter_days": 45,
+    "ratio_to_floor": 0.6762977181719847,
+    "n_people": 4
+   },
+   {
+    "winter_days": 60,
+    "ratio_to_floor": 0.6566882475683045,
+    "n_people": 4
+   },
+   {
+    "winter_days": 90,
+    "ratio_to_floor": 0.6151257271966394,
+    "n_people": 4
+   },
+   {
+    "winter_days": 120,
+    "ratio_to_floor": 0.6531880584609546,
+    "n_people": 4
+   },
+   {
+    "winter_days": 150,
+    "ratio_to_floor": 0.6177773809140905,
+    "n_people": 4
+   }
+  ],
+  "contrast": {
+   "outdoor_people": 1,
+   "illness_per_30d_winter": 1.8032786885245904,
+   "illness_per_30d_summer": 0.6593406593406594,
+   "bouts_per_week_winter": 2.773224043715847,
+   "bouts_per_week_summer": 2.9230769230769234,
+   "bouts_per_week_winter_outdoor": 1.6065573770491803,
+   "bouts_per_week_summer_outdoor": 2.5,
+   "carbs_january": 139.2741935483871,
+   "carbs_july": 144.9375,
+   "breakfast_hour_january": 8.75,
+   "breakfast_hour_july": 6.833333333333334,
+   "rise_hour_january": 6.75,
+   "rise_hour_july": 6.354166666666666,
+   "mean_glucose_january": 184.67546825266982,
+   "mean_glucose_july": 172.97874747869838
+  }
+ }
+}

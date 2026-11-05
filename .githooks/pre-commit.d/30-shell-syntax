@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# A SHELL FILE THAT DOES NOT PARSE IS REFUSED AT COMMIT, NOT ON THE CARD.
+#
+# Twice on 2026-09-24 a CPU job died in its first second on "unexpected EOF while looking for
+# matching quote": slurm/blend_record.sbatch (W16.18) and slurm/audit_run_data.sbatch
+# (W21.48A). Both had an apostrophe inside a double-quoted "${VAR:?...}" message, which bash
+# reads as an opening quote. tests/test_secretary_scripts.sh runs `bash -n` on every script,
+# but the second file came from a laptop, where no tests run. `bash -n` only parses, so it is
+# instant and safe on any machine, and a commit is the one step every machine takes.
+#
+# Checks the STAGED content of every added or modified *.sh, *.sbatch and slurm/arms/*.env
+# (recipes are sourced, so a broken quote there breaks the launcher). Prints what it read.
+set -uo pipefail
+top=$(git rev-parse --show-toplevel 2>/dev/null) || exit 1
+cd "$top" || exit 1
+tmp=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmp"' EXIT
+n=0; bad=0
+while IFS= read -r -d '' f; do
+  case "$f" in *.sh|*.sbatch|slurm/arms/*.env) ;; *) continue ;; esac
+  n=$((n + 1))
+  git show ":$f" > "$tmp/staged" 2>/dev/null || continue
+  if ! err=$(bash -n "$tmp/staged" 2>&1); then
+    bad=$((bad + 1))
+    echo "pre-commit: $f does not parse as bash:" >&2
+    printf '%s\n' "$err" | sed "s|$tmp/staged|  $f|" >&2
+  fi
+done < <(git diff --cached --name-only --diff-filter=AM -z)
+if [ "$bad" -gt 0 ]; then
+  echo "pre-commit: refused -- $bad of $n staged shell files do not parse. An apostrophe inside a double-quoted \${VAR:?...} message is the usual cause: reword it." >&2
+  exit 1
+fi
+[ "$n" -gt 0 ] && echo "pre-commit: bash -n passed on $n staged shell files"
+exit 0

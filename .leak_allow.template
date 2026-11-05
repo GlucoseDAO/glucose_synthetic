@@ -1,0 +1,18 @@
+# Copy to .leak_allow (git-ignored) for STANDING exceptions to the leak gate: lines that match
+# a pattern in .leak_words but are not a leak -- the same word used as prose rather than as an
+# identity. One case-insensitive extended regex per line, `#` starts a comment. Each regex is
+# matched against the offending "file:line: text", so an exception can be as narrow as one
+# line of one file, and should be.
+#
+# This exists because a pattern list is blunt. A word that names a machine in one sentence
+# names a model family in another, and on 2026-09-19 one such word blocked every commit in a
+# three-session checkout while another blocked the view-refresh chain for an hour. The lever
+# for that is a narrow, logged exception -- never `--no-verify`, which waives every pattern
+# including the one that matters.
+#
+# Anything waived is printed by the hook and appended to .git/leak-waivers.log with the time,
+# the staged files and LEAK_ALLOW_REASON if one was given. A hit no exception covers still
+# refuses, so an exception narrows the gate rather than opening it.
+#
+# For a single commit, without writing anything down, use the environment instead:
+#   LEAK_ALLOW='docs/x\.md:12:.*theword' LEAK_ALLOW_REASON='prose, not an identity' git commit ...

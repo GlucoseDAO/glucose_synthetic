@@ -1,0 +1,3 @@
+kind,name,source_run,weights,sha256_16,window,embed_dim,patch,layers,heads,epochs_run,best_epoch,freeze_jepa,lr,jepa_lr,eff_rank,latent_std,test_mae,test_rmse,test_mard
+encoder,jepa-288,runs/jepa_encoder-288/jepa_encoder_w288_p8_d96_l3_h6_20260813_000957,encoder_best.pt,95913a25b6006660,288,96,8,3,6,50,50,,,,27.4313,0.5567,,,
+forecaster,sugar_jepa-288,data/output/runs/sugar_jepa/sugar_jepa_global_h12_20260813_144024,last_model.pt,5e41bc0d8fb03fcf,288,96,8,3,6,30,,,0.0004,4e-05,,,11.3685,17.6306,9.0752

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "command": "uv run --group kronlstm-windows python scripts/review_physiology.py",
+  "selection": "R.120 pretrain selected post hoc for the strongest four-route sign result among evaluated one-day synthetic checkpoints; not a physiological-loss checkpoint.",
+  "windows": {
+    "path": "data/processed/physiology_review/windows.npz",
+    "sha256": "085b1e9b5d8cb57c0829672689b569bc3e7301864461ff9f4737b34b8c87f106",
+    "origins": 3013,
+    "people": 88,
+    "input_steps": 288,
+    "horizon_steps": 24
+  },
+  "architecture_sha256": "76755c96fae424b1824307301dd3c001c8ca7e1c3008c5432f80c1c02a37cde0",
+  "models": [
+    {
+      "label": "default",
+      "name": "Default KronLSTM",
+      "relative_bundle": "R.119/scratch/metabonet_kronlstm_h24_20261101_015413",
+      "bundle_sha256": {
+        "best_model.pt": "99a95b63a630bdb595b68a8d1e129f0268f1eb14e5e3a2fd2da70782b7dba1e9",
+        "scalers.json": "0ead6987e6706aeeece548cfea134cae7f28db675ea54634cc17ee4484e2aeb2",
+        "tuning_meta.json": "ba0e25c8efe3d3e0f871ddc43c2b7fe0b49462ff1030e0f145037082d044f337",
+        "best_info.json": "ca9016b8d5ade6ad70c2ee392d48fc3049a96a6d006b9e5e2950306a3eea2b89"
+      }
+    },
+    {
+      "label": "synthetic",
+      "name": "Synthetic pretrained KronLSTM",
+      "relative_bundle": "R.120/pretrain/metabonet_kronlstm_h24_20261101_023720",
+      "bundle_sha256": {
+        "best_model.pt": "29912d05ac5571ec826e2d52bb94eae94fb859468ef77c722b734454f502013d",
+        "scalers.json": "812f0bce9efd92961d4017f2dcd454123a3223d27b1abf5af02a9d13e8a30d8a",
+        "tuning_meta.json": "edc0a900b2c670c35f9fb8880d83246628b4d308c0c0cf3aec91fb633e57c249",
+        "best_info.json": "1743ce0750ef1e5af78e797b4f52dfc66a8b28e4cda8bf64c9b1b8b249957b59"
+      }
+    }
+  ]
+}

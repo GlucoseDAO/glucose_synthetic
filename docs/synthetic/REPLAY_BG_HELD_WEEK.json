@@ -1,0 +1,283 @@
+{
+  "scope": "Retrospective 14-day open-loop replay of observed treatment histories; fit on week 1, no glucose assimilation in week 2",
+  "warning": "Recorded future treatment inputs are used only to assess replay; this is not a past-only forecast metric.",
+  "people": 13,
+  "per_person": [
+    {
+      "person": "ReplaceBG:65",
+      "training_week": {
+        "n": 1970,
+        "mard": 31.77135132740029,
+        "mae": 38.24585222556465,
+        "bias": 4.1033922592577055
+      },
+      "held_week": {
+        "n": 1953,
+        "mard": 27.136751955440726,
+        "mae": 49.44891135930242,
+        "bias": -37.57410845324039
+      },
+      "held_week_constant_last_training_glucose": {
+        "n": 1953,
+        "mard": 56.79846675034064,
+        "mae": 106.3573988735279,
+        "bias": -105.83512544802868
+      }
+    },
+    {
+      "person": "ReplaceBG:288",
+      "training_week": {
+        "n": 1838,
+        "mard": 27.811417882298063,
+        "mae": 45.36038613000572,
+        "bias": -7.15466006339711
+      },
+      "held_week": {
+        "n": 1972,
+        "mard": 46.34130090758261,
+        "mae": 66.30664614906924,
+        "bias": 0.9526858068341206
+      },
+      "held_week_constant_last_training_glucose": {
+        "n": 1972,
+        "mard": 36.84433843342362,
+        "mae": 67.9974645030426,
+        "bias": -41.0998985801217
+      }
+    },
+    {
+      "person": "ReplaceBG:69",
+      "training_week": {
+        "n": 1930,
+        "mard": 29.871980398563753,
+        "mae": 43.479674652815916,
+        "bias": -1.933999907250046
+      },
+      "held_week": {
+        "n": 1938,
+        "mard": 30.195804250614216,
+        "mae": 42.928980408273866,
+        "bias": 4.098283065532185
+      },
+      "held_week_constant_last_training_glucose": {
+        "n": 1938,
+        "mard": 27.650435770323657,
+        "mae": 39.09339525283798,
+        "bias": 1.628998968008256
+      }
+    },
+    {
+      "person": "PEDAP:9",
+      "training_week": {
+        "n": 1955,
+        "mard": 35.12457967745154,
+        "mae": 50.820786976075745,
+        "bias": 0.3001107992638926
+      },
+      "held_week": {
+        "n": 1957,
+        "mard": 32.79114501647498,
+        "mae": 51.770530565213306,
+        "bias": -15.756645134836354
+      },
+      "held_week_constant_last_training_glucose": {
+        "n": 1957,
+        "mard": 32.55856677364622,
+        "mae": 62.57843638221768,
+        "bias": -50.5334695963209
+      }
+    },
+    {
+      "person": "ReplaceBG:241",
+      "training_week": {
+        "n": 1959,
+        "mard": 27.496007213591255,
+        "mae": 36.57704221023732,
+        "bias": 0.600747904602418
+      },
+      "held_week": {
+        "n": 1977,
+        "mard": 32.8654033712624,
+        "mae": 51.1643773364859,
+        "bias": -18.56058060927519
+      },
+      "held_week_constant_last_training_glucose": {
+        "n": 1977,
+        "mard": 28.96817341266109,
+        "mae": 48.75771370763783,
+        "bias": -28.34344967121902
+      }
+    },
+    {
+      "person": "Loop:255",
+      "training_week": {
+        "n": 2004,
+        "mard": 28.521558108059903,
+        "mae": 55.87523213242487,
+        "bias": -12.96781966949343
+      },
+      "held_week": {
+        "n": 1929,
+        "mard": 36.075991261114716,
+        "mae": 72.94687141493515,
+        "bias": -34.30799395102495
+      },
+      "held_week_constant_last_training_glucose": {
+        "n": 1929,
+        "mard": 71.52099275636891,
+        "mae": 116.15007776049767,
+        "bias": 112.18429237947123
+      }
+    },
+    {
+      "person": "ReplaceBG:156",
+      "training_week": {
+        "n": 1975,
+        "mard": 14.36081106255126,
+        "mae": 19.26826087312951,
+        "bias": 0.7954559832604184
+      },
+      "held_week": {
+        "n": 1885,
+        "mard": 22.311226731457637,
+        "mae": 31.105475548334358,
+        "bias": -20.73258984559028
+      },
+      "held_week_constant_last_training_glucose": {
+        "n": 1885,
+        "mard": 32.26876805883565,
+        "mae": 36.36233421750663,
+        "bias": 24.160742705570293
+      }
+    },
+    {
+      "person": "ReplaceBG:60",
+      "training_week": {
+        "n": 1899,
+        "mard": 29.155063638808514,
+        "mae": 39.17014628485082,
+        "bias": 0.04837981261891741
+      },
+      "held_week": {
+        "n": 1897,
+        "mard": 41.997005046050184,
+        "mae": 46.962426780678875,
+        "bias": 16.9495983941428
+      },
+      "held_week_constant_last_training_glucose": {
+        "n": 1897,
+        "mard": 30.54101382632081,
+        "mae": 48.42751713231418,
+        "bias": -36.92830785450712
+      }
+    },
+    {
+      "person": "ReplaceBG:274",
+      "training_week": {
+        "n": 1985,
+        "mard": 33.737038439316386,
+        "mae": 53.02460479602328,
+        "bias": 0.08971707271700671
+      },
+      "held_week": {
+        "n": 1987,
+        "mard": 37.988648135795714,
+        "mae": 51.35863017207932,
+        "bias": 8.74833721087024
+      },
+      "held_week_constant_last_training_glucose": {
+        "n": 1987,
+        "mard": 31.016394269203285,
+        "mae": 51.078510317060896,
+        "bias": -23.56064418721691
+      }
+    },
+    {
+      "person": "PEDAP:103",
+      "training_week": {
+        "n": 1971,
+        "mard": 29.822536462193355,
+        "mae": 43.19834583438005,
+        "bias": -2.9329879377706023
+      },
+      "held_week": {
+        "n": 1919,
+        "mard": 41.145084030739106,
+        "mae": 53.83713679121261,
+        "bias": -1.001430880693543
+      },
+      "held_week_constant_last_training_glucose": {
+        "n": 1919,
+        "mard": 94.13035436576168,
+        "mae": 100.9421573736321,
+        "bias": 90.14486711829078
+      }
+    },
+    {
+      "person": "ReplaceBG:3",
+      "training_week": {
+        "n": 1962,
+        "mard": 46.15095740013812,
+        "mae": 45.958452860886574,
+        "bias": 0.33407809738594085
+      },
+      "held_week": {
+        "n": 1987,
+        "mard": 49.05835076344001,
+        "mae": 72.71415821412393,
+        "bias": -43.06455458215545
+      },
+      "held_week_constant_last_training_glucose": {
+        "n": 1987,
+        "mard": 148.21528706137482,
+        "mae": 144.71011575239055,
+        "bias": 139.9119275289381
+      }
+    },
+    {
+      "person": "ReplaceBG:273",
+      "training_week": {
+        "n": 1973,
+        "mard": 29.55797186947654,
+        "mae": 42.75987996597567,
+        "bias": -5.323286283474379
+      },
+      "held_week": {
+        "n": 1944,
+        "mard": 37.118319675230644,
+        "mae": 69.94587456171818,
+        "bias": -43.14647189828964
+      },
+      "held_week_constant_last_training_glucose": {
+        "n": 1944,
+        "mard": 40.2636725386158,
+        "mae": 60.59670781893004,
+        "bias": -0.16563786008230452
+      }
+    },
+    {
+      "person": "Loop:388",
+      "training_week": {
+        "n": 1963,
+        "mard": 22.921455876066965,
+        "mae": 28.608205523646422,
+        "bias": -0.1638795124795147
+      },
+      "held_week": {
+        "n": 2015,
+        "mard": 23.00106851574725,
+        "mae": 28.289638615189734,
+        "bias": 3.205643079752144
+      },
+      "held_week_constant_last_training_glucose": {
+        "n": 2015,
+        "mard": 32.821789747202814,
+        "mae": 50.09528535980149,
+        "bias": -49.6317617866005
+      }
+    }
+  ],
+  "median_training_mard": 29.55797186947654,
+  "median_held_week_mard": 36.075991261114716,
+  "median_held_week_constant_mard": 32.821789747202814
+}

@@ -1,0 +1,25 @@
+# Default settings for `uv run glucose evaluate` (override with CLI flags).
+# Paths are relative to the repo root unless absolute.
+
+data: data/input/metabonet/test.parquet
+out: data/output/compare
+device: auto
+test_split: ""
+batch_size: 2048
+plot: false
+
+zero_cov: false
+include_cov: null
+exclude_cov: null
+model_type: auto
+
+# Starting checkpoints. Raw MetaboNet parquet also needs --source and/or --max-series.
+models:
+  - run_dir: fixtures/checkpoints/sugar_one_1.0
+    label: SugarOne
+    model_type: sugar_one
+    batch_size: 2048
+  - run_dir: fixtures/jepa_zoo/forecasters/sugar_jepa-288
+    label: SugarJepa2-288
+    model_type: sugar_jepa2
+    batch_size: 2048

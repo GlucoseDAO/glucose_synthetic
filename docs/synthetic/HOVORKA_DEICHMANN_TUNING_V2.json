@@ -1,0 +1,138 @@
+{
+  "model": "experimental Hovorka-Deichmann patient generator",
+  "upstream_commit": "f8dd6820b31523da115779b057e6da46331c2be5",
+  "scope": "single post-hoc engineering repair attempt; not an independent validation",
+  "changes": {
+    "meal_carbohydrate_scale": 0.65,
+    "calibration_target_glycemia_mmol": 6.5,
+    "sensor_noise_autocorrelation": 0.95,
+    "sensor_noise_stationary_sd_mmol": 0.15
+  },
+  "experiment": {
+    "accepted_patients": 6,
+    "days": 14,
+    "seed": 7,
+    "five_minute_rows": 24192,
+    "seconds": 207.8
+  },
+  "acceptance": {
+    "sampled_patients": 8,
+    "accepted_patients": 6,
+    "rejected_patients": 2,
+    "rejected_initial_glucose": 0,
+    "rejected_instability": 0,
+    "rejected_quality_hypo": 0,
+    "rejected_quality_hyper": 2,
+    "rejection_rate_percent": 25.0
+  },
+  "realism_gate": {
+    "passed": false,
+    "n_people": 6,
+    "metrics": [
+      {
+        "metric": "mean_glucose",
+        "synthetic_p10": 129.6494756243588,
+        "synthetic_median": 150.25428682942743,
+        "synthetic_p90": 159.1569699255135,
+        "real_p10": 123.23253438066835,
+        "real_p90": 176.61459990406436,
+        "inside": true
+      },
+      {
+        "metric": "cv",
+        "synthetic_p10": 24.525303439822785,
+        "synthetic_median": 28.777819086334727,
+        "synthetic_p90": 33.0202514725686,
+        "real_p10": 30.21124306885011,
+        "real_p90": 42.951796386604634,
+        "inside": false
+      },
+      {
+        "metric": "tir_70_180",
+        "synthetic_p10": 68.09275793650794,
+        "synthetic_median": 76.5873015873016,
+        "synthetic_p90": 85.24305555555554,
+        "real_p10": 56.94937616217403,
+        "real_p90": 84.81260533581404,
+        "inside": true
+      },
+      {
+        "metric": "tbr_70",
+        "synthetic_p10": 0.1488095238095238,
+        "synthetic_median": 1.3392857142857144,
+        "synthetic_p90": 4.241071428571429,
+        "real_p10": 0.7263232068458452,
+        "real_p90": 6.3591555526316546,
+        "inside": true
+      },
+      {
+        "metric": "tar_250",
+        "synthetic_p10": 0.8308531746031745,
+        "synthetic_median": 1.7981150793650795,
+        "synthetic_p90": 3.3978174603174605,
+        "real_p10": 1.0672344677803194,
+        "real_p90": 15.567007960254603,
+        "inside": true
+      },
+      {
+        "metric": "mean_abs_step",
+        "synthetic_p10": 3.9370120077516653,
+        "synthetic_median": 4.144119130646429,
+        "synthetic_p90": 4.398894758313777,
+        "real_p10": 2.9289383946272074,
+        "real_p90": 5.4415554164415285,
+        "inside": true
+      },
+      {
+        "metric": "carbs_per_day",
+        "synthetic_p10": 166.39285714285717,
+        "synthetic_median": 171.35714285714286,
+        "synthetic_p90": 176.28571428571428,
+        "real_p10": 36.59391514720547,
+        "real_p90": 184.9145445016437,
+        "inside": true
+      },
+      {
+        "metric": "tdd",
+        "synthetic_p10": 8.401589716631696,
+        "synthetic_median": 16.59392372777303,
+        "synthetic_p90": 22.278439788431236,
+        "real_p10": 15.88029804903255,
+        "real_p90": 77.28841810680112,
+        "inside": true
+      },
+      {
+        "metric": "meal_rise",
+        "synthetic_p10": 52.47198962815091,
+        "synthetic_median": 52.47198962815091,
+        "synthetic_p90": 52.47198962815091,
+        "real_p10": 28.0,
+        "real_p90": 63.0,
+        "inside": true
+      }
+    ]
+  },
+  "failed_metrics": [
+    "cv"
+  ],
+  "variability": {
+    "n_people": 6,
+    "between_sd": 15.367480622334321,
+    "between_vs_21": 0.7313305690224485,
+    "within_sd": 25.096292994493517,
+    "within_vs_real": 1.2001729490581596,
+    "within_tar_sd": 3.6257903484650384,
+    "within_tar_vs_real": 0.49333295104725683,
+    "lag1": 0.0752813225394934,
+    "lag7": 0.06949505658463603,
+    "lag28": NaN,
+    "block14": NaN,
+    "tbr_median": 1.3392857142857144,
+    "tar_median": 1.798115079365079,
+    "within_sd_loop": NaN,
+    "within_sd_injections": 25.096292994493517,
+    "lag1_loop": NaN,
+    "lag1_injections": 0.0752813225394934
+  },
+  "interpretation": "A pass would show that some marginal misses are configurable. It would not validate the independently sampled population, exercise model, longitudinal capacity, or forecasting utility."
+}

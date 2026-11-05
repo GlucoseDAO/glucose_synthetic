@@ -1,0 +1,366 @@
+{
+  "label": "R.81",
+  "run_dir": "data/output/runs/metabonet/metabonet_timestral_h24_20261024_114153",
+  "weights": "best_model.pt",
+  "kind": "timestral",
+  "gap_mode": true,
+  "horizon_steps": 24,
+  "pair": "data/input/metabonet/additional_masked",
+  "origins": 3173,
+  "origins_logging_carbs_and_bolus": 3108,
+  "mard_announced": 18.56,
+  "mard_withheld": 18.197,
+  "grams_per_unit": 10.0,
+  "probes": {
+    "carbs_announced_first_step": {
+      "30g": {
+        "all": {
+          "30min": 6.354,
+          "60min": 20.698,
+          "90min": 27.679,
+          "120min": 30.55
+        },
+        "logged_history": {
+          "30min": 6.487,
+          "60min": 21.131,
+          "90min": 28.258,
+          "120min": 31.189
+        },
+        "share_right_sign_60min": 0.979,
+        "share_right_sign_120min": 0.979
+      },
+      "60g": {
+        "all": {
+          "30min": 9.052,
+          "60min": 32.543,
+          "90min": 46.793,
+          "120min": 52.992
+        },
+        "logged_history": {
+          "30min": 9.241,
+          "60min": 33.223,
+          "90min": 47.771,
+          "120min": 54.1
+        },
+        "share_right_sign_60min": 0.979,
+        "share_right_sign_120min": 0.979
+      },
+      "90g": {
+        "all": {
+          "30min": 11.024,
+          "60min": 42.04,
+          "90min": 62.758,
+          "120min": 71.706
+        },
+        "logged_history": {
+          "30min": 11.254,
+          "60min": 42.92,
+          "90min": 64.07,
+          "120min": 73.206
+        },
+        "share_right_sign_60min": 0.979,
+        "share_right_sign_120min": 0.979
+      }
+    },
+    "carbs_announced_in_1h": {
+      "30g": {
+        "all": {
+          "30min": -0.101,
+          "60min": 0.222,
+          "90min": 10.115,
+          "120min": 25.304
+        },
+        "logged_history": {
+          "30min": -0.103,
+          "60min": 0.226,
+          "90min": 10.326,
+          "120min": 25.833
+        },
+        "share_right_sign_60min": 0.566,
+        "share_right_sign_120min": 0.979
+      },
+      "60g": {
+        "all": {
+          "30min": -0.095,
+          "60min": 0.347,
+          "90min": 15.043,
+          "120min": 40.028
+        },
+        "logged_history": {
+          "30min": -0.097,
+          "60min": 0.355,
+          "90min": 15.358,
+          "120min": 40.865
+        },
+        "share_right_sign_60min": 0.584,
+        "share_right_sign_120min": 0.979
+      },
+      "90g": {
+        "all": {
+          "30min": -0.084,
+          "60min": 0.44,
+          "90min": 19.331,
+          "120min": 52.696
+        },
+        "logged_history": {
+          "30min": -0.085,
+          "60min": 0.449,
+          "90min": 19.736,
+          "120min": 53.798
+        },
+        "share_right_sign_60min": 0.587,
+        "share_right_sign_120min": 0.979
+      }
+    },
+    "carbs_logged_at_origin": {
+      "30g": {
+        "all": {
+          "30min": 6.309,
+          "60min": 13.702,
+          "90min": 14.857,
+          "120min": 14.041
+        },
+        "logged_history": {
+          "30min": 6.339,
+          "60min": 13.776,
+          "90min": 14.933,
+          "120min": 14.173
+        },
+        "share_right_sign_60min": 0.966,
+        "share_right_sign_120min": 0.931
+      },
+      "60g": {
+        "all": {
+          "30min": 7.937,
+          "60min": 19.37,
+          "90min": 23.11,
+          "120min": 22.602
+        },
+        "logged_history": {
+          "30min": 8.002,
+          "60min": 19.563,
+          "90min": 23.36,
+          "120min": 22.919
+        },
+        "share_right_sign_60min": 0.977,
+        "share_right_sign_120min": 0.958
+      },
+      "90g": {
+        "all": {
+          "30min": 8.878,
+          "60min": 22.874,
+          "90min": 28.57,
+          "120min": 28.368
+        },
+        "logged_history": {
+          "30min": 8.962,
+          "60min": 23.139,
+          "90min": 28.935,
+          "120min": 28.806
+        },
+        "share_right_sign_60min": 0.98,
+        "share_right_sign_120min": 0.971
+      }
+    },
+    "carbs_logged_30min_before": {
+      "30g": {
+        "all": {
+          "30min": 2.225,
+          "60min": 3.051,
+          "90min": 3.132,
+          "120min": 3.472
+        },
+        "logged_history": {
+          "30min": 2.223,
+          "60min": 3.045,
+          "90min": 3.125,
+          "120min": 3.498
+        },
+        "share_right_sign_60min": 0.638,
+        "share_right_sign_120min": 0.643
+      },
+      "60g": {
+        "all": {
+          "30min": 3.673,
+          "60min": 6.447,
+          "90min": 8.196,
+          "120min": 9.059
+        },
+        "logged_history": {
+          "30min": 3.702,
+          "60min": 6.513,
+          "90min": 8.298,
+          "120min": 9.208
+        },
+        "share_right_sign_60min": 0.731,
+        "share_right_sign_120min": 0.765
+      },
+      "90g": {
+        "all": {
+          "30min": 4.358,
+          "60min": 8.396,
+          "90min": 11.426,
+          "120min": 12.735
+        },
+        "logged_history": {
+          "30min": 4.401,
+          "60min": 8.502,
+          "90min": 11.596,
+          "120min": 12.962
+        },
+        "share_right_sign_60min": 0.769,
+        "share_right_sign_120min": 0.813
+      }
+    },
+    "bolus_at_origin": {
+      "30g": {
+        "all": {
+          "30min": -1.547,
+          "60min": -11.868,
+          "90min": -18.2,
+          "120min": -14.915
+        },
+        "logged_history": {
+          "30min": -1.652,
+          "60min": -12.115,
+          "90min": -18.536,
+          "120min": -15.277
+        },
+        "share_right_sign_60min": 0.751,
+        "share_right_sign_120min": 0.789
+      },
+      "60g": {
+        "all": {
+          "30min": -2.552,
+          "60min": -15.37,
+          "90min": -22.525,
+          "120min": -17.811
+        },
+        "logged_history": {
+          "30min": -2.641,
+          "60min": -15.604,
+          "90min": -22.859,
+          "120min": -18.179
+        },
+        "share_right_sign_60min": 0.758,
+        "share_right_sign_120min": 0.783
+      },
+      "90g": {
+        "all": {
+          "30min": -3.14,
+          "60min": -17.294,
+          "90min": -24.975,
+          "120min": -19.628
+        },
+        "logged_history": {
+          "30min": -3.214,
+          "60min": -17.504,
+          "90min": -25.286,
+          "120min": -19.981
+        },
+        "share_right_sign_60min": 0.771,
+        "share_right_sign_120min": 0.787
+      }
+    },
+    "bolus_30min_before": {
+      "30g": {
+        "all": {
+          "30min": -7.621,
+          "60min": -13.33,
+          "90min": -12.221,
+          "120min": -7.001
+        },
+        "logged_history": {
+          "30min": -7.688,
+          "60min": -13.47,
+          "90min": -12.403,
+          "120min": -7.22
+        },
+        "share_right_sign_60min": 0.905,
+        "share_right_sign_120min": 0.725
+      },
+      "60g": {
+        "all": {
+          "30min": -10.03,
+          "60min": -18.29,
+          "90min": -18.006,
+          "120min": -11.663
+        },
+        "logged_history": {
+          "30min": -10.097,
+          "60min": -18.427,
+          "90min": -18.181,
+          "120min": -11.881
+        },
+        "share_right_sign_60min": 0.899,
+        "share_right_sign_120min": 0.746
+      },
+      "90g": {
+        "all": {
+          "30min": -11.414,
+          "60min": -21.434,
+          "90min": -22.029,
+          "120min": -15.452
+        },
+        "logged_history": {
+          "30min": -11.47,
+          "60min": -21.543,
+          "90min": -22.161,
+          "120min": -15.62
+        },
+        "share_right_sign_60min": 0.907,
+        "share_right_sign_120min": 0.78
+      }
+    },
+    "meal_and_bolus_at_origin": {
+      "30g": {
+        "all": {
+          "30min": 3.788,
+          "60min": -0.609,
+          "90min": -7.764,
+          "120min": -7.392
+        },
+        "logged_history": {
+          "30min": 3.76,
+          "60min": -0.624,
+          "90min": -7.804,
+          "120min": -7.386
+        },
+        "share_right_sign_60min": 0.549,
+        "share_right_sign_120min": 0.401
+      },
+      "60g": {
+        "all": {
+          "30min": 3.526,
+          "60min": -1.092,
+          "90min": -7.56,
+          "120min": -6.161
+        },
+        "logged_history": {
+          "30min": 3.509,
+          "60min": -1.046,
+          "90min": -7.497,
+          "120min": -6.035
+        },
+        "share_right_sign_60min": 0.547,
+        "share_right_sign_120min": 0.432
+      },
+      "90g": {
+        "all": {
+          "30min": 3.558,
+          "60min": -0.921,
+          "90min": -6.85,
+          "120min": -5.072
+        },
+        "logged_history": {
+          "30min": 3.554,
+          "60min": -0.828,
+          "90min": -6.713,
+          "120min": -4.866
+        },
+        "share_right_sign_60min": 0.544,
+        "share_right_sign_120min": 0.45
+      }
+    }
+  }
+}

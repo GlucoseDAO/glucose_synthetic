@@ -1,0 +1,313 @@
+{
+  "sensor": {
+    "shape": {
+      "checkpoint": "fixtures\\jepa_zoo\\encoders\\jepa-288\\encoder_best.pt",
+      "trials": [
+        {
+          "seed": 41,
+          "windows_each": 64,
+          "real_groups_disjoint": true,
+          "real_real_median_distance": 0.10017138719558716,
+          "synthetic_to_real_median_distance": 0.15729984641075134,
+          "real_to_synthetic_median_distance": 0.17221805453300476,
+          "synthetic_to_real_ratio": 1.5703071587061026,
+          "real_to_synthetic_ratio": 1.719233998394618,
+          "precision_proxy_at_real_p90_radius": 0.53125,
+          "coverage_proxy_at_real_p90_radius": 0.46875
+        },
+        {
+          "seed": 42,
+          "windows_each": 64,
+          "real_groups_disjoint": true,
+          "real_real_median_distance": 0.09809887409210205,
+          "synthetic_to_real_median_distance": 0.14786624908447266,
+          "real_to_synthetic_median_distance": 0.15457412600517273,
+          "synthetic_to_real_ratio": 1.5073185136217315,
+          "real_to_synthetic_ratio": 1.5756972486763485,
+          "precision_proxy_at_real_p90_radius": 0.515625,
+          "coverage_proxy_at_real_p90_radius": 0.515625
+        },
+        {
+          "seed": 43,
+          "windows_each": 64,
+          "real_groups_disjoint": true,
+          "real_real_median_distance": 0.09890887141227722,
+          "synthetic_to_real_median_distance": 0.13467231392860413,
+          "real_to_synthetic_median_distance": 0.1534014642238617,
+          "synthetic_to_real_ratio": 1.3615797249091623,
+          "real_to_synthetic_ratio": 1.5509373631860135,
+          "precision_proxy_at_real_p90_radius": 0.640625,
+          "coverage_proxy_at_real_p90_radius": 0.546875
+        }
+      ],
+      "median_precision_proxy": 0.53125,
+      "median_coverage_proxy": 0.515625,
+      "warning": "Global-radius exploratory shape proxies, not formal generative precision/recall, body counts or forecast utility; encoder saw overlapping source families"
+    },
+    "sampling": {
+      "sources": [
+        "data\\output\\hovorka_hybrid_v6_observation\\sensor_sensitivity\\real_audit.parquet",
+        "data\\output\\hovorka_hybrid_v6_observation\\sensor_sensitivity\\joint_calendar_1.parquet"
+      ],
+      "people_each": 32,
+      "windows_per_person": 4,
+      "windows_each_source": 128,
+      "eligible_people": [
+        57,
+        80
+      ],
+      "seed": 42,
+      "scope": "Complete CGM days only, no filling; clean-window selection bias; encoder removes absolute glucose level",
+      "encoder_provenance": "Existing JEPA encoder trained on Loop/AI-ready; exploratory, not an independent final realism certificate",
+      "real_ids": [
+        "ReplaceBG:152",
+        "ReplaceBG:101",
+        "ReplaceBG:129",
+        "ReplaceBG:198",
+        "ReplaceBG:30",
+        "ReplaceBG:272",
+        "ReplaceBG:27",
+        "Loop:1137",
+        "Loop:1126",
+        "ReplaceBG:130",
+        "ReplaceBG:128",
+        "ReplaceBG:134",
+        "ReplaceBG:91",
+        "PEDAP:88",
+        "ReplaceBG:188",
+        "ReplaceBG:183",
+        "PEDAP:20",
+        "Loop:312",
+        "ReplaceBG:258",
+        "ReplaceBG:62",
+        "ReplaceBG:38",
+        "ReplaceBG:61",
+        "ReplaceBG:123",
+        "Loop:814",
+        "ReplaceBG:163",
+        "PEDAP:95",
+        "Loop:355",
+        "ReplaceBG:205",
+        "PEDAP:58",
+        "ReplaceBG:54",
+        "Loop:238",
+        "PEDAP:29"
+      ],
+      "synthetic_ids": [
+        "joint_036",
+        "joint_071",
+        "joint_057",
+        "joint_010",
+        "joint_072",
+        "joint_034",
+        "joint_032",
+        "joint_029",
+        "joint_012",
+        "joint_000",
+        "joint_024",
+        "joint_045",
+        "joint_031",
+        "joint_019",
+        "joint_062",
+        "joint_084",
+        "joint_026",
+        "joint_066",
+        "joint_095",
+        "joint_037",
+        "joint_023",
+        "joint_001",
+        "joint_070",
+        "joint_035",
+        "joint_090",
+        "joint_063",
+        "joint_028",
+        "joint_011",
+        "joint_042",
+        "joint_048",
+        "joint_060",
+        "joint_087"
+      ]
+    },
+    "family_classifier": {
+      "representation": [
+        "mean_g",
+        "tbr70",
+        "tar250"
+      ],
+      "fold_auc": [
+        0.7402670932851909,
+        0.7056525036959198,
+        0.6993702082450111
+      ],
+      "mean_auc": 0.7150966017420406,
+      "real_parent_groups": 64,
+      "synthetic_parent_groups": 16,
+      "grouping": "Real person and synthetic originating clinical profile; all derived template variants stay together",
+      "warning": "Daily-summary classifier only; not full-window realism or forecasting utility"
+    }
+  },
+  "fast_route": {
+    "shape": {
+      "checkpoint": "fixtures\\jepa_zoo\\encoders\\jepa-288\\encoder_best.pt",
+      "trials": [
+        {
+          "seed": 41,
+          "windows_each": 64,
+          "real_groups_disjoint": true,
+          "real_real_median_distance": 0.10017138719558716,
+          "synthetic_to_real_median_distance": 0.13397321105003357,
+          "real_to_synthetic_median_distance": 0.14914456009864807,
+          "synthetic_to_real_ratio": 1.337439909746358,
+          "real_to_synthetic_ratio": 1.4888938276100696,
+          "precision_proxy_at_real_p90_radius": 0.625,
+          "coverage_proxy_at_real_p90_radius": 0.625
+        },
+        {
+          "seed": 42,
+          "windows_each": 64,
+          "real_groups_disjoint": true,
+          "real_real_median_distance": 0.09809887409210205,
+          "synthetic_to_real_median_distance": 0.13062700629234314,
+          "real_to_synthetic_median_distance": 0.13271445035934448,
+          "synthetic_to_real_ratio": 1.3315851736453306,
+          "real_to_synthetic_ratio": 1.3528641545339544,
+          "precision_proxy_at_real_p90_radius": 0.6875,
+          "coverage_proxy_at_real_p90_radius": 0.6875
+        },
+        {
+          "seed": 43,
+          "windows_each": 64,
+          "real_groups_disjoint": true,
+          "real_real_median_distance": 0.09890887141227722,
+          "synthetic_to_real_median_distance": 0.11909666657447815,
+          "real_to_synthetic_median_distance": 0.13271203637123108,
+          "synthetic_to_real_ratio": 1.204104999621855,
+          "real_to_synthetic_ratio": 1.341760698269963,
+          "precision_proxy_at_real_p90_radius": 0.71875,
+          "coverage_proxy_at_real_p90_radius": 0.609375
+        }
+      ],
+      "median_precision_proxy": 0.6875,
+      "median_coverage_proxy": 0.625,
+      "warning": "Global-radius exploratory shape proxies, not formal generative precision/recall, body counts or forecast utility; encoder saw overlapping source families"
+    },
+    "sampling": {
+      "sources": [
+        "data\\output\\hovorka_hybrid_v6_fast_route\\fast_route\\real_audit.parquet",
+        "data\\output\\hovorka_hybrid_v6_fast_route\\fast_route\\joint_calendar_1.parquet"
+      ],
+      "people_each": 32,
+      "windows_per_person": 4,
+      "windows_each_source": 128,
+      "eligible_people": [
+        57,
+        80
+      ],
+      "seed": 42,
+      "scope": "Complete CGM days only, no filling; clean-window selection bias; encoder removes absolute glucose level",
+      "encoder_provenance": "Existing JEPA encoder trained on Loop/AI-ready; exploratory, not an independent final realism certificate",
+      "real_ids": [
+        "ReplaceBG:152",
+        "ReplaceBG:101",
+        "ReplaceBG:129",
+        "ReplaceBG:198",
+        "ReplaceBG:30",
+        "ReplaceBG:272",
+        "ReplaceBG:27",
+        "Loop:1137",
+        "Loop:1126",
+        "ReplaceBG:130",
+        "ReplaceBG:128",
+        "ReplaceBG:134",
+        "ReplaceBG:91",
+        "PEDAP:88",
+        "ReplaceBG:188",
+        "ReplaceBG:183",
+        "PEDAP:20",
+        "Loop:312",
+        "ReplaceBG:258",
+        "ReplaceBG:62",
+        "ReplaceBG:38",
+        "ReplaceBG:61",
+        "ReplaceBG:123",
+        "Loop:814",
+        "ReplaceBG:163",
+        "PEDAP:95",
+        "Loop:355",
+        "ReplaceBG:205",
+        "PEDAP:58",
+        "ReplaceBG:54",
+        "Loop:238",
+        "PEDAP:29"
+      ],
+      "synthetic_ids": [
+        "joint_036",
+        "joint_071",
+        "joint_057",
+        "joint_010",
+        "joint_072",
+        "joint_034",
+        "joint_032",
+        "joint_029",
+        "joint_012",
+        "joint_000",
+        "joint_024",
+        "joint_045",
+        "joint_031",
+        "joint_019",
+        "joint_062",
+        "joint_084",
+        "joint_026",
+        "joint_066",
+        "joint_095",
+        "joint_037",
+        "joint_023",
+        "joint_001",
+        "joint_070",
+        "joint_035",
+        "joint_090",
+        "joint_063",
+        "joint_028",
+        "joint_011",
+        "joint_042",
+        "joint_048",
+        "joint_060",
+        "joint_087"
+      ]
+    },
+    "family_classifier": {
+      "representation": [
+        "mean_g",
+        "tbr70",
+        "tar250"
+      ],
+      "fold_auc": [
+        0.6855572301496791,
+        0.6698777384576553,
+        0.6637580582641084
+      ],
+      "mean_auc": 0.673064342290481,
+      "real_parent_groups": 64,
+      "synthetic_parent_groups": 16,
+      "grouping": "Real person and synthetic originating clinical profile; all derived template variants stay together",
+      "warning": "Daily-summary classifier only; not full-window realism or forecasting utility"
+    }
+  },
+  "fast_clean_30min_ratio_bootstrap": {
+    "median": 1.3741238177068014,
+    "interval_95_percentile": [
+      1.2615213263811988,
+      1.489750235532909
+    ],
+    "clusters": 16,
+    "replicates": 2000,
+    "scope": "Paired originating-profile bootstrap, both calendars together; conditional synthetic mechanism effect, not realism or causal identification in real people"
+  },
+  "nominal_rows": {
+    "baseline_two_calendar": 1054080,
+    "sensor_two_calendar": 1071360,
+    "fast_route_two_calendar": 1002240,
+    "train_rows": 132772529,
+    "warning": "Earlier-stage numerical counts only, no stress/third-calendar or usefulness claim for new arms"
+  }
+}

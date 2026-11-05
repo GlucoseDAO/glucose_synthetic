@@ -1,0 +1,14 @@
+# Copy to .leak_words (git-ignored) and put ONE real value per line: a login, a hostname, an
+# account or allocation name, a colleague's login, a project name that must not travel, an
+# absolute path prefix. Lines are case-insensitive extended regexes; `#` starts a comment.
+# The pre-commit hook refuses to run without this file, so an empty gate cannot pass silently.
+#
+# BEFORE ADDING A VALUE, ASK WHETHER IT IS ALREADY IN THE REPOSITORY. A pattern only protects
+# what has not shipped yet: `git grep -il '<value>' | wc -l` on a value that is already in
+# tracked source or history buys nothing and costs every future commit that mentions it. Two
+# such patterns were dropped on 2026-09-19 -- a package name that is also this project's own
+# module, and the cluster account name, which sits in slurm/env.sh and some 570 tracked files.
+# Blocking new lines that name either of them protected nothing and stalled the whole checkout.
+#
+# A value that is genuinely load-bearing but appears in prose in one place is a job for
+# .leak_allow (see .leak_allow.template), not for deleting the pattern.

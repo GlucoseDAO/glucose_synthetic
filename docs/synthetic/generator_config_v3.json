@@ -1,0 +1,67 @@
+{
+ "patient_mix": {
+  "adult": 0.65,
+  "adolescent": 0.2,
+  "child": 0.15
+ },
+ "jitter_sigma": 0.09680870059000896,
+ "loop_fraction": 0.6,
+ "basal_factor": [
+  0.7095779861814504,
+  1.0095779861814504
+ ],
+ "carb_count_sigma": [
+  0.09298986872729538,
+  0.2789696061818861
+ ],
+ "miss_bolus_prob": [
+  0.2,
+  0.45
+ ],
+ "bolus_delay_minutes": [
+  -1.8376489640329843,
+  28.162351035967014
+ ],
+ "meal_scale": [
+  0.8272864934350621,
+  1.3443405518319758
+ ],
+ "meal_size_sigma": 0.13335332643933967,
+ "snack_prob": [
+  0.2283244559021374,
+  0.5283244559021374
+ ],
+ "correction_threshold": [
+  222.37564622862882,
+  302.3756462286288
+ ],
+ "loop_target": [
+  115.28340063969267,
+  145.28340063969267
+ ],
+ "loop_max_basal_multiple": 3.435714388974095,
+ "log_prob": [
+  0.40274295173755614,
+  0.8537651934633398
+ ],
+ "dose_factor": [
+  0.6614537869648538,
+  1.0114537869648539
+ ],
+ "autobolus_fraction": 0.026188542853837815,
+ "autobolus_share": [
+  0.1112285455504686,
+  0.2966094548012497
+ ],
+ "rescue_carb_grams": 15.0,
+ "rescue_below": 65.0,
+ "sensor": "Dexcom",
+ "gut_scale": 0.55,
+ "egp_circadian": 0.45,
+ "dropouts_per_day": 0.3,
+ "short_gap_share": 0.5,
+ "long_gap_minutes": [
+  30.0,
+  180.0
+ ]
+}

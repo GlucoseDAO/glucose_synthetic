@@ -1,0 +1,3154 @@
+{
+  "manifest": {
+    "protocol": {
+      "version": 4,
+      "seed": 20261029,
+      "upstream": "data\\cache\\py-mgipsim",
+      "upstream_commit": "b985f8c2ea385d1b2b8480957b730866e07772f1",
+      "code_cache_sha256": "e6234ca59009169554f9dbbd62eebc07e2ae3f147c134be4d8414ff6c860cfb0",
+      "calibration_ids": [
+        "ReplaceBG:65",
+        "ReplaceBG:288",
+        "ReplaceBG:69",
+        "PEDAP:9",
+        "Loop:666",
+        "ReplaceBG:26",
+        "ReplaceBG:241",
+        "Loop:255",
+        "Loop:76",
+        "ReplaceBG:156",
+        "ReplaceBG:60",
+        "ReplaceBG:274",
+        "PEDAP:103",
+        "ReplaceBG:3",
+        "ReplaceBG:273",
+        "Loop:388"
+      ],
+      "audit_ids": [
+        "ReplaceBG:30",
+        "ReplaceBG:10",
+        "Loop:638",
+        "PEDAP:88",
+        "Loop:355",
+        "Loop:1060",
+        "ReplaceBG:183",
+        "Loop:1126",
+        "ReplaceBG:258",
+        "ReplaceBG:128",
+        "ReplaceBG:152",
+        "ReplaceBG:293",
+        "Loop:980",
+        "PEDAP:20",
+        "ReplaceBG:91",
+        "Loop:716",
+        "ReplaceBG:188",
+        "ReplaceBG:17",
+        "Loop:983",
+        "ReplaceBG:149",
+        "Loop:227",
+        "ReplaceBG:198",
+        "ReplaceBG:218",
+        "ReplaceBG:74",
+        "ReplaceBG:105",
+        "ReplaceBG:283",
+        "ReplaceBG:163",
+        "ReplaceBG:254",
+        "ReplaceBG:62",
+        "Loop:312",
+        "PEDAP:29",
+        "ReplaceBG:78",
+        "ReplaceBG:231",
+        "PEDAP:53",
+        "ReplaceBG:189",
+        "Loop:691",
+        "Loop:953",
+        "ReplaceBG:130",
+        "Loop:326",
+        "ReplaceBG:166",
+        "ReplaceBG:134",
+        "ReplaceBG:33",
+        "PEDAP:95",
+        "Loop:587",
+        "ReplaceBG:272",
+        "ReplaceBG:129",
+        "ReplaceBG:214",
+        "ReplaceBG:61",
+        "Loop:814",
+        "PEDAP:94",
+        "ReplaceBG:54",
+        "Loop:1137",
+        "Loop:306",
+        "ReplaceBG:278",
+        "Loop:238",
+        "ReplaceBG:101",
+        "ReplaceBG:27",
+        "ReplaceBG:38",
+        "Loop:992",
+        "Loop:773",
+        "ReplaceBG:205",
+        "PEDAP:58",
+        "Loop:1021",
+        "ReplaceBG:123"
+      ],
+      "calibration_seeds": [
+        20261360,
+        20261976
+      ],
+      "fitting_days": 14,
+      "sensor_sd": 5,
+      "retained_time_scales": "V3 pairing-specific values; native values for three previously infeasible pairings",
+      "selection": "Hard feasibility on both calendars; robust glucose/treatment/logging/slope discrepancy plus explicit priors",
+      "warning": "Recording scale and food budgets are unconfirmed hypotheses; real file unchanged"
+    },
+    "selected": [
+      {
+        "pair_index": 2,
+        "profile_index": 2,
+        "body_index": 8,
+        "clinical_profile": "ReplaceBG:69",
+        "body_template": "Patient_9",
+        "grid": 63,
+        "axes": [
+          1.0,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 6,
+        "objective": 0.5784692611214792,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.10398218181355712,
+        "mix": 0.4,
+        "hypothesis_index": 2,
+        "hypothesis": {
+          "actual_carbs_day": 258.2166499910842,
+          "record_unit_scale": 1.0,
+          "label": "upper_food_prior",
+          "prior_penalty": 0.05000000000000007
+        },
+        "profile": {
+          "source_id": "ReplaceBG:69",
+          "basal_uh": 1.2999999999999996,
+          "logged_carbs_day": 1.3571428571428572,
+          "actual_carbs_day": 258.2166499910842,
+          "logging_probability": 0.005255830161183321,
+          "target_mgdl": 140.0
+        },
+        "policy": {
+          "source_id": "ReplaceBG:69",
+          "bolus_day": 22.071428571428573,
+          "boluses_day": 8.0,
+          "meal_fraction": 0.7928026172300982,
+          "carb_ratio": 12.985880309091643,
+          "correction_gap_steps": 18,
+          "max_correction_u": 2.295,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 1.0,
+          "insulin_time_scale": 1.0,
+          "meal_time_scale": 0.4,
+          "egp0_ratio_to_anchor": 1.0000000000000004,
+          "equilibrium_residual": 6.661338147750939e-16
+        }
+      },
+      {
+        "pair_index": 9,
+        "profile_index": 9,
+        "body_index": 6,
+        "clinical_profile": "ReplaceBG:156",
+        "body_template": "Patient_7",
+        "grid": 29,
+        "axes": [
+          0.5,
+          1.0,
+          0.6
+        ],
+        "feasible_candidates": 4,
+        "objective": 0.8419219148251038,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.02057009111223751,
+        "mix": 0.4,
+        "hypothesis_index": 0,
+        "hypothesis": {
+          "actual_carbs_day": 100.71428571428571,
+          "record_unit_scale": 1.0,
+          "label": "logged_budget",
+          "prior_penalty": 0.0
+        },
+        "profile": {
+          "source_id": "ReplaceBG:156",
+          "basal_uh": 0.8799999999999997,
+          "logged_carbs_day": 100.71428571428571,
+          "actual_carbs_day": 100.71428571428571,
+          "logging_probability": 1.0,
+          "target_mgdl": 120.0
+        },
+        "policy": {
+          "source_id": "ReplaceBG:156",
+          "bolus_day": 5.892857142857143,
+          "boluses_day": 3.0714285714285716,
+          "meal_fraction": 0.9,
+          "carb_ratio": 16.71111111111111,
+          "correction_gap_steps": 24,
+          "max_correction_u": 1.6380000000000006,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 0.5,
+          "insulin_time_scale": 1.0,
+          "meal_time_scale": 0.6,
+          "egp0_ratio_to_anchor": 0.6280309502887896,
+          "equilibrium_residual": 1.1102230246251565e-15
+        }
+      },
+      {
+        "pair_index": 22,
+        "profile_index": 6,
+        "body_index": 8,
+        "clinical_profile": "ReplaceBG:241",
+        "body_template": "Patient_9",
+        "grid": 53,
+        "axes": [
+          0.5,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 2,
+        "objective": 0.45968783944066244,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.04147317401040429,
+        "mix": 0.4,
+        "hypothesis_index": 0,
+        "hypothesis": {
+          "actual_carbs_day": 123.78571428571429,
+          "record_unit_scale": 1.0,
+          "label": "logged_budget",
+          "prior_penalty": 0.0
+        },
+        "profile": {
+          "source_id": "ReplaceBG:241",
+          "basal_uh": 0.5999999999999988,
+          "logged_carbs_day": 123.78571428571429,
+          "actual_carbs_day": 123.78571428571429,
+          "logging_probability": 1.0,
+          "target_mgdl": 127.0
+        },
+        "policy": {
+          "source_id": "ReplaceBG:241",
+          "bolus_day": 13.099999999999998,
+          "boluses_day": 6.285714285714286,
+          "meal_fraction": 0.7928026172300982,
+          "carb_ratio": 10.488583218707017,
+          "correction_gap_steps": 24,
+          "max_correction_u": 1.8599999999999994,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 0.5,
+          "insulin_time_scale": 1.0,
+          "meal_time_scale": 0.4,
+          "egp0_ratio_to_anchor": 0.8313565071701867,
+          "equilibrium_residual": 6.800116025829084e-16
+        }
+      },
+      {
+        "pair_index": 40,
+        "profile_index": 8,
+        "body_index": 17,
+        "clinical_profile": "Loop:76",
+        "body_template": "Patient_18",
+        "grid": 11,
+        "axes": [
+          0.25,
+          0.4,
+          1.0
+        ],
+        "feasible_candidates": 6,
+        "objective": 0.7152165777743398,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.4168516359634271,
+        "mix": 0.4,
+        "hypothesis_index": 1,
+        "hypothesis": {
+          "actual_carbs_day": 145.39253250265043,
+          "record_unit_scale": 1.0,
+          "label": "dose_conditioned_prior",
+          "prior_penalty": 0.0
+        },
+        "profile": {
+          "source_id": "Loop:76",
+          "basal_uh": 0.4999999999999992,
+          "logged_carbs_day": 0.0,
+          "actual_carbs_day": 145.39253250265043,
+          "logging_probability": 0.0,
+          "target_mgdl": 151.0
+        },
+        "policy": {
+          "source_id": "Loop:76",
+          "bolus_day": 16.34285714285714,
+          "boluses_day": 31.357142857142858,
+          "meal_fraction": 0.7928026172300982,
+          "carb_ratio": 9.874877432382956,
+          "correction_gap_steps": 3,
+          "max_correction_u": 0.8549999999999996,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 0.25,
+          "insulin_time_scale": 0.4,
+          "meal_time_scale": 1.0,
+          "egp0_ratio_to_anchor": 0.552569978284671,
+          "equilibrium_residual": 5.551115123125783e-17
+        }
+      },
+      {
+        "pair_index": 48,
+        "profile_index": 0,
+        "body_index": 18,
+        "clinical_profile": "ReplaceBG:65",
+        "body_template": "Patient_19",
+        "grid": 5,
+        "axes": [
+          0.5,
+          0.4,
+          1.0
+        ],
+        "feasible_candidates": 4,
+        "objective": 1.2165050298474367,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": null,
+        "mix": 0.4,
+        "hypothesis_index": 0,
+        "hypothesis": {
+          "actual_carbs_day": 232.57142857142858,
+          "record_unit_scale": 1.0,
+          "label": "logged_budget",
+          "prior_penalty": 0.0
+        },
+        "profile": {
+          "source_id": "ReplaceBG:65",
+          "basal_uh": 0.8999999999999999,
+          "logged_carbs_day": 232.57142857142858,
+          "actual_carbs_day": 232.57142857142858,
+          "logging_probability": 1.0,
+          "target_mgdl": 130.0
+        },
+        "policy": {
+          "source_id": "ReplaceBG:65",
+          "bolus_day": 22.678571428571427,
+          "boluses_day": 12.714285714285714,
+          "meal_fraction": 0.7776377952755905,
+          "carb_ratio": 11.605022276225196,
+          "correction_gap_steps": 10,
+          "max_correction_u": 2.0150000000000006,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 0.5,
+          "insulin_time_scale": 0.4,
+          "meal_time_scale": 1.0,
+          "egp0_ratio_to_anchor": 0.8928463861470691,
+          "equilibrium_residual": 3.400058012914542e-16
+        }
+      },
+      {
+        "pair_index": 69,
+        "profile_index": 5,
+        "body_index": 16,
+        "clinical_profile": "ReplaceBG:26",
+        "body_template": "Patient_17",
+        "grid": 28,
+        "axes": [
+          0.5,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 10,
+        "objective": 1.6701187663429862,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.032966394334057014,
+        "mix": 0.0,
+        "hypothesis_index": 0,
+        "hypothesis": {
+          "actual_carbs_day": 123.78571428571429,
+          "record_unit_scale": 1.0,
+          "label": "previous_imputation",
+          "prior_penalty": 0.0037897701017883083
+        },
+        "profile": {
+          "source_id": "ReplaceBG:26",
+          "basal_uh": 0.6249999999999996,
+          "logged_carbs_day": 46.285714285714285,
+          "actual_carbs_day": 123.78571428571429,
+          "logging_probability": 0.3739180611656087,
+          "target_mgdl": 139.0
+        },
+        "policy": {
+          "source_id": "ReplaceBG:26",
+          "bolus_day": 8.4,
+          "boluses_day": 2.2857142857142856,
+          "meal_fraction": 0.7928026172300982,
+          "carb_ratio": 16.357195257745463,
+          "correction_gap_steps": 24,
+          "max_correction_u": 2.5,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 0.5,
+          "insulin_time_scale": 1.0,
+          "meal_time_scale": 0.4,
+          "egp0_ratio_to_anchor": 0.7492787667642455,
+          "equilibrium_residual": 6.800116025829084e-16
+        }
+      },
+      {
+        "pair_index": 74,
+        "profile_index": 10,
+        "body_index": 8,
+        "clinical_profile": "ReplaceBG:60",
+        "body_template": "Patient_9",
+        "grid": 36,
+        "axes": [
+          0.5,
+          0.6,
+          0.6
+        ],
+        "feasible_candidates": 1,
+        "objective": 1.4223659449817863,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.05257914239256123,
+        "mix": 0.0,
+        "hypothesis_index": 0,
+        "hypothesis": {
+          "actual_carbs_day": 224.57142857142858,
+          "record_unit_scale": 1.0,
+          "label": "logged_budget",
+          "prior_penalty": 0.0
+        },
+        "profile": {
+          "source_id": "ReplaceBG:60",
+          "basal_uh": 0.75,
+          "logged_carbs_day": 224.57142857142858,
+          "actual_carbs_day": 224.57142857142858,
+          "logging_probability": 1.0,
+          "target_mgdl": 119.0
+        },
+        "policy": {
+          "source_id": "ReplaceBG:60",
+          "bolus_day": 24.974999999999998,
+          "boluses_day": 7.642857142857143,
+          "meal_fraction": 0.8213928213928215,
+          "carb_ratio": 9.63342618384401,
+          "correction_gap_steps": 19,
+          "max_correction_u": 2.5,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 0.5,
+          "insulin_time_scale": 0.6,
+          "meal_time_scale": 0.6,
+          "egp0_ratio_to_anchor": 0.8313565071701865,
+          "equilibrium_residual": 6.38378239159465e-16
+        }
+      },
+      {
+        "pair_index": 75,
+        "profile_index": 11,
+        "body_index": 13,
+        "clinical_profile": "ReplaceBG:274",
+        "body_template": "Patient_14",
+        "grid": 53,
+        "axes": [
+          0.5,
+          0.6,
+          1.0
+        ],
+        "feasible_candidates": 10,
+        "objective": 2.1193143919110673,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.13902790642011764,
+        "mix": 0.4,
+        "hypothesis_index": 1,
+        "hypothesis": {
+          "actual_carbs_day": 204.367984754835,
+          "record_unit_scale": 1.0,
+          "label": "dose_conditioned_prior",
+          "prior_penalty": 0.0
+        },
+        "profile": {
+          "source_id": "ReplaceBG:274",
+          "basal_uh": 1.2499999999999991,
+          "logged_carbs_day": 27.0,
+          "actual_carbs_day": 204.367984754835,
+          "logging_probability": 0.13211462662505521,
+          "target_mgdl": 137.0
+        },
+        "policy": {
+          "source_id": "ReplaceBG:274",
+          "bolus_day": 46.800000000000004,
+          "boluses_day": 32.214285714285715,
+          "meal_fraction": 0.7928026172300982,
+          "carb_ratio": 4.847129315468135,
+          "correction_gap_steps": 3,
+          "max_correction_u": 1.625,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 0.5,
+          "insulin_time_scale": 0.6,
+          "meal_time_scale": 1.0,
+          "egp0_ratio_to_anchor": 0.8757506565965855,
+          "equilibrium_residual": 4.440892098500626e-16
+        }
+      },
+      {
+        "pair_index": 77,
+        "profile_index": 13,
+        "body_index": 19,
+        "clinical_profile": "ReplaceBG:3",
+        "body_template": "Patient_20",
+        "grid": 15,
+        "axes": [
+          1.0,
+          1.0,
+          0.6
+        ],
+        "feasible_candidates": 2,
+        "objective": 4.768826504161804,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.063931166437734,
+        "mix": 0.4,
+        "hypothesis_index": 0,
+        "hypothesis": {
+          "actual_carbs_day": 123.78571428571429,
+          "record_unit_scale": 1.0,
+          "label": "previous_imputation",
+          "prior_penalty": 0.05424583495511635
+        },
+        "profile": {
+          "source_id": "ReplaceBG:3",
+          "basal_uh": 1.35,
+          "logged_carbs_day": 58.92857142857143,
+          "actual_carbs_day": 123.78571428571429,
+          "logging_probability": 0.4760530871321408,
+          "target_mgdl": 118.0
+        },
+        "policy": {
+          "source_id": "ReplaceBG:3",
+          "bolus_day": 12.828571428571427,
+          "boluses_day": 2.2857142857142856,
+          "meal_fraction": 0.7928026172300982,
+          "carb_ratio": 10.710502017321085,
+          "correction_gap_steps": 24,
+          "max_correction_u": 2.5,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 1.0,
+          "insulin_time_scale": 1.0,
+          "meal_time_scale": 0.6,
+          "egp0_ratio_to_anchor": 1.000000000000001,
+          "equilibrium_residual": 4.718447854656915e-16
+        }
+      },
+      {
+        "pair_index": 78,
+        "profile_index": 14,
+        "body_index": 5,
+        "clinical_profile": "ReplaceBG:273",
+        "body_template": "Patient_6",
+        "grid": 37,
+        "axes": [
+          0.5,
+          0.6,
+          1.0
+        ],
+        "feasible_candidates": 4,
+        "objective": 1.9172882893486964,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.04653479451437148,
+        "mix": 0.4,
+        "hypothesis_index": 0,
+        "hypothesis": {
+          "actual_carbs_day": 107.35714285714286,
+          "record_unit_scale": 1.0,
+          "label": "logged_budget",
+          "prior_penalty": 0.0
+        },
+        "profile": {
+          "source_id": "ReplaceBG:273",
+          "basal_uh": 0.9999999999999996,
+          "logged_carbs_day": 107.35714285714286,
+          "actual_carbs_day": 107.35714285714286,
+          "logging_probability": 1.0,
+          "target_mgdl": 134.0
+        },
+        "policy": {
+          "source_id": "ReplaceBG:273",
+          "bolus_day": 31.246428571428574,
+          "boluses_day": 6.571428571428571,
+          "meal_fraction": 0.49468510686935646,
+          "carb_ratio": 6.112014787430684,
+          "correction_gap_steps": 24,
+          "max_correction_u": 2.5,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 0.5,
+          "insulin_time_scale": 0.6,
+          "meal_time_scale": 1.0,
+          "egp0_ratio_to_anchor": 0.686140451771203,
+          "equilibrium_residual": 4.753142324176451e-16
+        }
+      },
+      {
+        "pair_index": 79,
+        "profile_index": 15,
+        "body_index": 3,
+        "clinical_profile": "Loop:388",
+        "body_template": "Patient_4",
+        "grid": 47,
+        "axes": [
+          1.0,
+          0.4,
+          1.0
+        ],
+        "feasible_candidates": 2,
+        "objective": 0.7286426538986279,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.0893425369268912,
+        "mix": 0.4,
+        "hypothesis_index": 0,
+        "hypothesis": {
+          "actual_carbs_day": 258.5,
+          "record_unit_scale": 1.0,
+          "label": "logged_budget",
+          "prior_penalty": 0.0
+        },
+        "profile": {
+          "source_id": "Loop:388",
+          "basal_uh": 1.7999999999999998,
+          "logged_carbs_day": 258.5,
+          "actual_carbs_day": 258.5,
+          "logging_probability": 1.0,
+          "target_mgdl": 108.0
+        },
+        "policy": {
+          "source_id": "Loop:388",
+          "bolus_day": 25.853571428571428,
+          "boluses_day": 4.714285714285714,
+          "meal_fraction": 0.8372703412073491,
+          "carb_ratio": 10.508892921960072,
+          "correction_gap_steps": 24,
+          "max_correction_u": 2.5,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 1.0,
+          "insulin_time_scale": 0.4,
+          "meal_time_scale": 1.0,
+          "egp0_ratio_to_anchor": 1.0000000000000009,
+          "equilibrium_residual": 1.1657341758564144e-15
+        }
+      },
+      {
+        "pair_index": 81,
+        "profile_index": 1,
+        "body_index": 13,
+        "clinical_profile": "ReplaceBG:288",
+        "body_template": "Patient_14",
+        "grid": 10,
+        "axes": [
+          0.25,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 3,
+        "objective": 1.8410435511483612,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.15347837374158657,
+        "mix": 0.0,
+        "hypothesis_index": 0,
+        "hypothesis": {
+          "actual_carbs_day": 123.78571428571429,
+          "record_unit_scale": 1.0,
+          "label": "previous_imputation",
+          "prior_penalty": 0.10767309551927651
+        },
+        "profile": {
+          "source_id": "ReplaceBG:288",
+          "basal_uh": 1.0499999999999994,
+          "logged_carbs_day": 15.928571428571429,
+          "actual_carbs_day": 123.78571428571429,
+          "logging_probability": 0.12867859203693016,
+          "target_mgdl": 151.0
+        },
+        "policy": {
+          "source_id": "ReplaceBG:288",
+          "bolus_day": 58.607142857142854,
+          "boluses_day": 5.071428571428571,
+          "meal_fraction": 0.7928026172300982,
+          "carb_ratio": 2.3444316420607763,
+          "correction_gap_steps": 24,
+          "max_correction_u": 2.5,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 0.25,
+          "insulin_time_scale": 1.0,
+          "meal_time_scale": 0.4,
+          "egp0_ratio_to_anchor": 0.8444748181220504,
+          "equilibrium_residual": 2.220446049250313e-16
+        }
+      },
+      {
+        "pair_index": 83,
+        "profile_index": 3,
+        "body_index": 19,
+        "clinical_profile": "PEDAP:9",
+        "body_template": "Patient_20",
+        "grid": 65,
+        "axes": [
+          0.125,
+          0.4,
+          0.4
+        ],
+        "feasible_candidates": 4,
+        "objective": 2.3017872810651823,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.02584427943692269,
+        "mix": 0.4,
+        "hypothesis_index": 0,
+        "hypothesis": {
+          "actual_carbs_day": 95.5,
+          "record_unit_scale": 1.0,
+          "label": "logged_budget",
+          "prior_penalty": 0.0
+        },
+        "profile": {
+          "source_id": "PEDAP:9",
+          "basal_uh": 0.18149999999999938,
+          "logged_carbs_day": 95.5,
+          "actual_carbs_day": 95.5,
+          "logging_probability": 1.0,
+          "target_mgdl": 132.0
+        },
+        "policy": {
+          "source_id": "PEDAP:9",
+          "bolus_day": 8.3145,
+          "boluses_day": 11.285714285714286,
+          "meal_fraction": 0.7382464369475014,
+          "carb_ratio": 13.691421682428745,
+          "correction_gap_steps": 11,
+          "max_correction_u": 0.99,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 0.125,
+          "insulin_time_scale": 0.4,
+          "meal_time_scale": 0.4,
+          "egp0_ratio_to_anchor": 0.9082049505679997,
+          "equilibrium_residual": 1.1666015375944028e-16
+        }
+      },
+      {
+        "pair_index": 84,
+        "profile_index": 4,
+        "body_index": 5,
+        "clinical_profile": "Loop:666",
+        "body_template": "Patient_6",
+        "grid": 15,
+        "axes": [
+          1.0,
+          1.0,
+          0.6
+        ],
+        "feasible_candidates": 4,
+        "objective": 0.46715731821268863,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.01259562291843519,
+        "mix": 0.4,
+        "hypothesis_index": 1,
+        "hypothesis": {
+          "actual_carbs_day": 139.19958723217053,
+          "record_unit_scale": 1.0,
+          "label": "dose_conditioned_prior",
+          "prior_penalty": 0.0
+        },
+        "profile": {
+          "source_id": "Loop:666",
+          "basal_uh": 0.6499999999999992,
+          "logged_carbs_day": 0.0,
+          "actual_carbs_day": 139.19958723217053,
+          "logging_probability": 0.0,
+          "target_mgdl": 108.0
+        },
+        "policy": {
+          "source_id": "Loop:666",
+          "bolus_day": 13.514999999999999,
+          "boluses_day": 6.714285714285714,
+          "meal_fraction": 0.7928026172300982,
+          "carb_ratio": 11.432454836505196,
+          "correction_gap_steps": 24,
+          "max_correction_u": 2.25,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 1.0,
+          "insulin_time_scale": 1.0,
+          "meal_time_scale": 0.6,
+          "egp0_ratio_to_anchor": 1.0000000000000016,
+          "equilibrium_residual": 6.800116025829084e-16
+        }
+      },
+      {
+        "pair_index": 87,
+        "profile_index": 7,
+        "body_index": 6,
+        "clinical_profile": "Loop:255",
+        "body_template": "Patient_7",
+        "grid": 59,
+        "axes": [
+          0.25,
+          1.0,
+          1.0
+        ],
+        "feasible_candidates": 4,
+        "objective": 2.756947835629342,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.6048828628080363,
+        "mix": 0.4,
+        "hypothesis_index": 0,
+        "hypothesis": {
+          "actual_carbs_day": 162.78571428571428,
+          "record_unit_scale": 1.0,
+          "label": "logged_budget",
+          "prior_penalty": 0.0
+        },
+        "profile": {
+          "source_id": "Loop:255",
+          "basal_uh": 0.2999999999999988,
+          "logged_carbs_day": 162.78571428571428,
+          "actual_carbs_day": 162.78571428571428,
+          "logging_probability": 1.0,
+          "target_mgdl": 160.0
+        },
+        "policy": {
+          "source_id": "Loop:255",
+          "bolus_day": 6.778571428571428,
+          "boluses_day": 6.071428571428571,
+          "meal_fraction": 0.887249736564805,
+          "carb_ratio": 23.81852731591449,
+          "correction_gap_steps": 24,
+          "max_correction_u": 1.075,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 0.25,
+          "insulin_time_scale": 1.0,
+          "meal_time_scale": 1.0,
+          "egp0_ratio_to_anchor": 0.5324661272714625,
+          "equilibrium_residual": 7.28583859910259e-16
+        }
+      },
+      {
+        "pair_index": 92,
+        "profile_index": 12,
+        "body_index": 9,
+        "clinical_profile": "PEDAP:103",
+        "body_template": "Patient_10",
+        "grid": 6,
+        "axes": [
+          1.0,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 1,
+        "objective": 1.7899011055176621,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.04388294595590736,
+        "mix": 0.0,
+        "hypothesis_index": 0,
+        "hypothesis": {
+          "actual_carbs_day": 120.14285714285714,
+          "record_unit_scale": 1.0,
+          "label": "logged_budget",
+          "prior_penalty": 0.0
+        },
+        "profile": {
+          "source_id": "PEDAP:103",
+          "basal_uh": 0.20499999999999963,
+          "logged_carbs_day": 120.14285714285714,
+          "actual_carbs_day": 120.14285714285714,
+          "logging_probability": 1.0,
+          "target_mgdl": 123.0
+        },
+        "policy": {
+          "source_id": "PEDAP:103",
+          "bolus_day": 5.145578571428572,
+          "boluses_day": 9.5,
+          "meal_fraction": 0.67969171868775,
+          "carb_ratio": 30.22974162491805,
+          "correction_gap_steps": 14,
+          "max_correction_u": 0.653,
+          "quantum_u": 0.05
+        },
+        "constraint": {
+          "peripheral_scale": 1.0,
+          "insulin_time_scale": 1.0,
+          "meal_time_scale": 0.4,
+          "egp0_ratio_to_anchor": 0.9999999999999996,
+          "equilibrium_residual": 4.0245584642661925e-16
+        }
+      }
+    ],
+    "balance": {
+      "quota_per_profile": 1,
+      "feasible_per_profile": [
+        4,
+        2,
+        4,
+        5,
+        6,
+        6,
+        6,
+        4,
+        6,
+        6,
+        1,
+        6,
+        6,
+        6,
+        5,
+        4
+      ],
+      "selected": 16,
+      "rule": "Equal clinical-profile quota; lowest calibration objective within each profile"
+    },
+    "life_fit": {
+      "patterns": [
+        {
+          "hour_probabilities": [
+            0.0010113268608414239,
+            0.033474919093851134,
+            0.021844660194174758,
+            0.00020226537216828477,
+            0.03307038834951456,
+            0.0010113268608414239,
+            0.0034385113268608418,
+            0.025586569579288024,
+            0.11650485436893204,
+            0.017495954692556635,
+            0.019518608414239483,
+            0.07726537216828479,
+            0.09536812297734627,
+            0.04318365695792881,
+            0.05036407766990291,
+            0.022350323624595467,
+            0.0279126213592233,
+            0.06401699029126214,
+            0.060072815533980584,
+            0.12135922330097088,
+            0.063207928802589,
+            0.04955501618122977,
+            0.03711569579288026,
+            0.015068770226537216
+          ],
+          "count_probabilities": [
+            0.007161125319693095,
+            0.08439897698209718,
+            0.058312020460358056,
+            0.2245524296675192,
+            0.2081841432225064,
+            0.15549872122762148,
+            0.0762148337595908,
+            0.18567774936061382
+          ],
+          "mark_log_sd": 0.3263410336759672,
+          "uses_local_timing": true,
+          "observed_episodes": 76,
+          "complete_calendar_days": 13
+        },
+        {
+          "hour_probabilities": [
+            0.0013869625520110955,
+            0.0030513176144244102,
+            0.0013869625520110955,
+            0.00027739251040221914,
+            0.0024965325936199723,
+            0.0013869625520110955,
+            0.019001386962552012,
+            0.09223300970873786,
+            0.10263522884882109,
+            0.03828016643550624,
+            0.012482662968099863,
+            0.06310679611650485,
+            0.08793342579750346,
+            0.07350901525658808,
+            0.02621359223300971,
+            0.05922330097087379,
+            0.06685159500693481,
+            0.11636615811373094,
+            0.0680998613037448,
+            0.0521497919556172,
+            0.07239944521497921,
+            0.025104022191400833,
+            0.008044382801664354,
+            0.00638002773925104
+          ],
+          "count_probabilities": [
+            0.007161125319693095,
+            0.02557544757033248,
+            0.2936061381074169,
+            0.5774936061381074,
+            0.031713554987212275,
+            0.03785166240409207,
+            0.017391304347826087,
+            0.009207161125319694
+          ],
+          "mark_log_sd": 0.4803094744181083,
+          "uses_local_timing": true,
+          "observed_episodes": 50,
+          "complete_calendar_days": 13
+        },
+        {
+          "hour_probabilities": [
+            0.0048543689320388345,
+            0.010679611650485437,
+            0.0048543689320388345,
+            0.000970873786407767,
+            0.008737864077669903,
+            0.0048543689320388345,
+            0.01650485436893204,
+            0.07281553398058252,
+            0.059223300970873784,
+            0.03398058252427184,
+            0.043689320388349516,
+            0.070873786407767,
+            0.10776699029126213,
+            0.05728155339805825,
+            0.04174757281553398,
+            0.05728155339805825,
+            0.03398058252427184,
+            0.05728155339805825,
+            0.0883495145631068,
+            0.0825242718446602,
+            0.05339805825242718,
+            0.037864077669902914,
+            0.02815533980582524,
+            0.02233009708737864
+          ],
+          "count_probabilities": [
+            0.030434782608695653,
+            0.10869565217391304,
+            0.24782608695652175,
+            0.20434782608695654,
+            0.13478260869565217,
+            0.1608695652173913,
+            0.07391304347826087,
+            0.0391304347826087
+          ],
+          "mark_log_sd": 0.6882300319934906,
+          "uses_local_timing": false,
+          "observed_episodes": 2,
+          "complete_calendar_days": 13
+        },
+        {
+          "hour_probabilities": [
+            0.0011697274535033336,
+            0.002573400397707334,
+            0.0011697274535033336,
+            0.00023394549070066673,
+            0.0021055094163060007,
+            0.0011697274535033336,
+            0.0039770733419113346,
+            0.06573868288688736,
+            0.09860802433033104,
+            0.020236284945607672,
+            0.10691308925020471,
+            0.07731898467657036,
+            0.09825710609428003,
+            0.025850976722423674,
+            0.04620423441338168,
+            0.08609194057784536,
+            0.03228447771669201,
+            0.12223651889109838,
+            0.0935781962802667,
+            0.019885366709556675,
+            0.03696338753070535,
+            0.03322025967949468,
+            0.01883261200140367,
+            0.005380746286115335
+          ],
+          "count_probabilities": [
+            0.007161125319693095,
+            0.08439897698209718,
+            0.17595907928388746,
+            0.28337595907928387,
+            0.1493606138107417,
+            0.27314578005115087,
+            0.017391304347826087,
+            0.009207161125319694
+          ],
+          "mark_log_sd": 0.6761489798263279,
+          "uses_local_timing": true,
+          "observed_episodes": 63,
+          "complete_calendar_days": 13
+        },
+        {
+          "hour_probabilities": [
+            0.0048543689320388345,
+            0.010679611650485437,
+            0.0048543689320388345,
+            0.000970873786407767,
+            0.008737864077669903,
+            0.0048543689320388345,
+            0.01650485436893204,
+            0.07281553398058252,
+            0.059223300970873784,
+            0.03398058252427184,
+            0.043689320388349516,
+            0.070873786407767,
+            0.10776699029126213,
+            0.05728155339805825,
+            0.04174757281553398,
+            0.05728155339805825,
+            0.03398058252427184,
+            0.05728155339805825,
+            0.0883495145631068,
+            0.0825242718446602,
+            0.05339805825242718,
+            0.037864077669902914,
+            0.02815533980582524,
+            0.02233009708737864
+          ],
+          "count_probabilities": [
+            0.030434782608695653,
+            0.10869565217391304,
+            0.24782608695652175,
+            0.20434782608695654,
+            0.13478260869565217,
+            0.1608695652173913,
+            0.07391304347826087,
+            0.0391304347826087
+          ],
+          "mark_log_sd": 0.6882300319934906,
+          "uses_local_timing": false,
+          "observed_episodes": 0,
+          "complete_calendar_days": 13
+        },
+        {
+          "hour_probabilities": [
+            0.0048543689320388345,
+            0.010679611650485437,
+            0.0048543689320388345,
+            0.000970873786407767,
+            0.008737864077669903,
+            0.0048543689320388345,
+            0.01650485436893204,
+            0.07281553398058252,
+            0.059223300970873784,
+            0.03398058252427184,
+            0.043689320388349516,
+            0.070873786407767,
+            0.10776699029126213,
+            0.05728155339805825,
+            0.04174757281553398,
+            0.05728155339805825,
+            0.03398058252427184,
+            0.05728155339805825,
+            0.0883495145631068,
+            0.0825242718446602,
+            0.05339805825242718,
+            0.037864077669902914,
+            0.02815533980582524,
+            0.02233009708737864
+          ],
+          "count_probabilities": [
+            0.030434782608695653,
+            0.10869565217391304,
+            0.24782608695652175,
+            0.20434782608695654,
+            0.13478260869565217,
+            0.1608695652173913,
+            0.07391304347826087,
+            0.0391304347826087
+          ],
+          "mark_log_sd": 0.6882300319934906,
+          "uses_local_timing": false,
+          "observed_episodes": 18,
+          "complete_calendar_days": 13
+        },
+        {
+          "hour_probabilities": [
+            0.0014710208884966165,
+            0.0032362459546925564,
+            0.0014710208884966165,
+            0.0002942041776993233,
+            0.00264783759929391,
+            0.0014710208884966165,
+            0.020152986172403648,
+            0.12812591938805531,
+            0.03309796999117387,
+            0.040600176522506616,
+            0.0283907031479847,
+            0.05177993527508091,
+            0.1841718152397764,
+            0.017358046484260075,
+            0.027802294792586058,
+            0.07796410709032069,
+            0.025448661370991468,
+            0.06281259193880553,
+            0.1328331862312445,
+            0.08561341571050309,
+            0.04648426007649309,
+            0.01147396293027361,
+            0.008531921153280376,
+            0.006766696087084436
+          ],
+          "count_probabilities": [
+            0.00676328502415459,
+            0.19082125603864736,
+            0.3884057971014493,
+            0.21207729468599035,
+            0.14106280193236714,
+            0.0357487922705314,
+            0.01642512077294686,
+            0.008695652173913044
+          ],
+          "mark_log_sd": 0.41891565728538455,
+          "uses_local_timing": true,
+          "observed_episodes": 46,
+          "complete_calendar_days": 14
+        },
+        {
+          "hour_probabilities": [
+            0.001090869422930075,
+            0.0023999127304461655,
+            0.001090869422930075,
+            0.00021817388458601503,
+            0.01319952001745391,
+            0.023562779535289624,
+            0.026180866150321804,
+            0.08377877168102979,
+            0.024544562015926693,
+            0.04134395112904985,
+            0.021053779862550453,
+            0.11705028908039708,
+            0.057925166357586995,
+            0.06905203447147377,
+            0.054325297261917746,
+            0.05781607941529399,
+            0.052579906185229626,
+            0.06905203447147377,
+            0.0535616886658667,
+            0.07472455547071016,
+            0.04570742882077016,
+            0.06468855677975346,
+            0.017562997709174213,
+            0.027489909457837896
+          ],
+          "count_probabilities": [
+            0.008695652173913044,
+            0.031055900621118012,
+            0.07080745341614907,
+            0.1298136645962733,
+            0.10993788819875776,
+            0.1888198757763975,
+            0.3782608695652174,
+            0.08260869565217391
+          ],
+          "mark_log_sd": 0.7374368077807016,
+          "uses_local_timing": true,
+          "observed_episodes": 69,
+          "complete_calendar_days": 13
+        },
+        {
+          "hour_probabilities": [
+            0.0048543689320388345,
+            0.010679611650485437,
+            0.0048543689320388345,
+            0.000970873786407767,
+            0.008737864077669903,
+            0.0048543689320388345,
+            0.01650485436893204,
+            0.07281553398058252,
+            0.059223300970873784,
+            0.03398058252427184,
+            0.043689320388349516,
+            0.070873786407767,
+            0.10776699029126213,
+            0.05728155339805825,
+            0.04174757281553398,
+            0.05728155339805825,
+            0.03398058252427184,
+            0.05728155339805825,
+            0.0883495145631068,
+            0.0825242718446602,
+            0.05339805825242718,
+            0.037864077669902914,
+            0.02815533980582524,
+            0.02233009708737864
+          ],
+          "count_probabilities": [
+            0.030434782608695653,
+            0.10869565217391304,
+            0.24782608695652175,
+            0.20434782608695654,
+            0.13478260869565217,
+            0.1608695652173913,
+            0.07391304347826087,
+            0.0391304347826087
+          ],
+          "mark_log_sd": 0.6882300319934906,
+          "uses_local_timing": false,
+          "observed_episodes": 0,
+          "complete_calendar_days": 13
+        },
+        {
+          "hour_probabilities": [
+            0.0018670649738610902,
+            0.004107542942494399,
+            0.0018670649738610902,
+            0.00037341299477221804,
+            0.0033607169529499626,
+            0.0018670649738610902,
+            0.02557879014189694,
+            0.10492905153099329,
+            0.0227781926811053,
+            0.01306945481702763,
+            0.03603435399551905,
+            0.04648991784914115,
+            0.0991411501120239,
+            0.13741598207617625,
+            0.05451829723674384,
+            0.060492905153099324,
+            0.01306945481702763,
+            0.04126213592233009,
+            0.09167289021657954,
+            0.1278939507094847,
+            0.05899925317401045,
+            0.03379387602688574,
+            0.010828976848394324,
+            0.008588498879761016
+          ],
+          "count_probabilities": [
+            0.12480818414322252,
+            0.319693094629156,
+            0.3524296675191816,
+            0.10690537084398978,
+            0.031713554987212275,
+            0.03785166240409207,
+            0.017391304347826087,
+            0.009207161125319694
+          ],
+          "mark_log_sd": 0.45919151890381676,
+          "uses_local_timing": true,
+          "observed_episodes": 32,
+          "complete_calendar_days": 13
+        },
+        {
+          "hour_probabilities": [
+            0.01192486281131279,
+            0.0023216547066272687,
+            0.0010552975939214857,
+            0.00021105951878429716,
+            0.0018995356690586745,
+            0.0010552975939214857,
+            0.03619670747150696,
+            0.08104685521317012,
+            0.05635289151540735,
+            0.029126213592233007,
+            0.052975939214858596,
+            0.04801604052342761,
+            0.12125369354157872,
+            0.04506120726044745,
+            0.030814689742507388,
+            0.04506120726044745,
+            0.029126213592233007,
+            0.023322076825664836,
+            0.05181511186154496,
+            0.08315745040101309,
+            0.08769523005487548,
+            0.051709582102152804,
+            0.049598986914309834,
+            0.05920219501899535
+          ],
+          "count_probabilities": [
+            0.007161125319693095,
+            0.02557544757033248,
+            0.17595907928388746,
+            0.10690537084398978,
+            0.2081841432225064,
+            0.3907928388746803,
+            0.0762148337595908,
+            0.009207161125319694
+          ],
+          "mark_log_sd": 0.6349348717100548,
+          "uses_local_timing": true,
+          "observed_episodes": 72,
+          "complete_calendar_days": 13
+        },
+        {
+          "hour_probabilities": [
+            0.0048543689320388345,
+            0.010679611650485437,
+            0.0048543689320388345,
+            0.000970873786407767,
+            0.008737864077669903,
+            0.0048543689320388345,
+            0.01650485436893204,
+            0.07281553398058252,
+            0.059223300970873784,
+            0.03398058252427184,
+            0.043689320388349516,
+            0.070873786407767,
+            0.10776699029126213,
+            0.05728155339805825,
+            0.04174757281553398,
+            0.05728155339805825,
+            0.03398058252427184,
+            0.05728155339805825,
+            0.0883495145631068,
+            0.0825242718446602,
+            0.05339805825242718,
+            0.037864077669902914,
+            0.02815533980582524,
+            0.02233009708737864
+          ],
+          "count_probabilities": [
+            0.030434782608695653,
+            0.10869565217391304,
+            0.24782608695652175,
+            0.20434782608695654,
+            0.13478260869565217,
+            0.1608695652173913,
+            0.07391304347826087,
+            0.0391304347826087
+          ],
+          "mark_log_sd": 0.6882300319934906,
+          "uses_local_timing": false,
+          "observed_episodes": 13,
+          "complete_calendar_days": 13
+        },
+        {
+          "hour_probabilities": [
+            0.00124470998257406,
+            0.015558874782175752,
+            0.00124470998257406,
+            0.00024894199651481205,
+            0.0022404779686333084,
+            0.00124470998257406,
+            0.017052526761264626,
+            0.018670649738610903,
+            0.06646751306945482,
+            0.034353995519044056,
+            0.036843415484192184,
+            0.05663430420711974,
+            0.11737615135673388,
+            0.0659696290764252,
+            0.04916604431167538,
+            0.07879014189693802,
+            0.04717450833955688,
+            0.05314911625591238,
+            0.1508588498879761,
+            0.07244212098581031,
+            0.05215334826985313,
+            0.009708737864077669,
+            0.02003983071944237,
+            0.031366691560866314
+          ],
+          "count_probabilities": [
+            0.007161125319693095,
+            0.08439897698209718,
+            0.2936061381074169,
+            0.28337595907928387,
+            0.09053708439897698,
+            0.15549872122762148,
+            0.0762148337595908,
+            0.009207161125319694
+          ],
+          "mark_log_sd": 0.8181240211164963,
+          "uses_local_timing": true,
+          "observed_episodes": 58,
+          "complete_calendar_days": 13
+        },
+        {
+          "hour_probabilities": [
+            0.0048543689320388345,
+            0.010679611650485437,
+            0.0048543689320388345,
+            0.000970873786407767,
+            0.008737864077669903,
+            0.0048543689320388345,
+            0.01650485436893204,
+            0.07281553398058252,
+            0.059223300970873784,
+            0.03398058252427184,
+            0.043689320388349516,
+            0.070873786407767,
+            0.10776699029126213,
+            0.05728155339805825,
+            0.04174757281553398,
+            0.05728155339805825,
+            0.03398058252427184,
+            0.05728155339805825,
+            0.0883495145631068,
+            0.0825242718446602,
+            0.05339805825242718,
+            0.037864077669902914,
+            0.02815533980582524,
+            0.02233009708737864
+          ],
+          "count_probabilities": [
+            0.030434782608695653,
+            0.10869565217391304,
+            0.24782608695652175,
+            0.20434782608695654,
+            0.13478260869565217,
+            0.1608695652173913,
+            0.07391304347826087,
+            0.0391304347826087
+          ],
+          "mark_log_sd": 0.6882300319934906,
+          "uses_local_timing": false,
+          "observed_episodes": 19,
+          "complete_calendar_days": 13
+        },
+        {
+          "hour_probabilities": [
+            0.0020226537216828477,
+            0.004449838187702265,
+            0.0020226537216828477,
+            0.00040453074433656954,
+            0.0036407766990291263,
+            0.0020226537216828477,
+            0.0068770226537216836,
+            0.030339805825242715,
+            0.08717637540453076,
+            0.11832524271844659,
+            0.018203883495145633,
+            0.02953074433656958,
+            0.1490695792880259,
+            0.06553398058252427,
+            0.03822815533980583,
+            0.044700647249190935,
+            0.03499190938511327,
+            0.023867313915857603,
+            0.12014563106796117,
+            0.07605177993527508,
+            0.08474919093851134,
+            0.03661003236245955,
+            0.011731391585760517,
+            0.009304207119741099
+          ],
+          "count_probabilities": [
+            0.0862876254180602,
+            0.11036789297658862,
+            0.46086956521739136,
+            0.21672240802675585,
+            0.04147157190635452,
+            0.04949832775919732,
+            0.02274247491638796,
+            0.012040133779264215
+          ],
+          "mark_log_sd": 0.3471646326379408,
+          "uses_local_timing": true,
+          "observed_episodes": 28,
+          "complete_calendar_days": 13
+        },
+        {
+          "hour_probabilities": [
+            0.013887182008111097,
+            0.015361927000122894,
+            0.0012289541600098315,
+            0.0002457908320019663,
+            0.002212117488017697,
+            0.0012289541600098315,
+            0.0041784441440334275,
+            0.13235836303305887,
+            0.014993240752119944,
+            0.021260906968170085,
+            0.06169349883249355,
+            0.1065503256728524,
+            0.0905739215927246,
+            0.07779279832862235,
+            0.023227233624185818,
+            0.05247634263241981,
+            0.03391913481627135,
+            0.03981811478431854,
+            0.08565810495268526,
+            0.09684158780877473,
+            0.013518495760108147,
+            0.03490229814427922,
+            0.05776084552046208,
+            0.01831141698414649
+          ],
+          "count_probabilities": [
+            0.007161125319693095,
+            0.02557544757033248,
+            0.2936061381074169,
+            0.28337595907928387,
+            0.2081841432225064,
+            0.15549872122762148,
+            0.017391304347826087,
+            0.009207161125319694
+          ],
+          "mark_log_sd": 0.5642554857836255,
+          "uses_local_timing": true,
+          "observed_episodes": 59,
+          "complete_calendar_days": 13
+        }
+      ],
+      "food_hypotheses": [
+        [
+          {
+            "actual_carbs_day": 232.57142857142858,
+            "record_unit_scale": 1.0,
+            "label": "logged_budget",
+            "prior_penalty": 0.0
+          }
+        ],
+        [
+          {
+            "actual_carbs_day": 123.78571428571429,
+            "record_unit_scale": 1.0,
+            "label": "previous_imputation",
+            "prior_penalty": 0.10767309551927651
+          },
+          {
+            "actual_carbs_day": 204.7846890351485,
+            "record_unit_scale": 1.0,
+            "label": "dose_conditioned_prior",
+            "prior_penalty": 0.0
+          },
+          {
+            "actual_carbs_day": 288.5891058311204,
+            "record_unit_scale": 1.0,
+            "label": "upper_food_prior",
+            "prior_penalty": 0.05000000000000007
+          },
+          {
+            "actual_carbs_day": 238.92857142857144,
+            "record_unit_scale": 15.0,
+            "label": "exchange_scale_hypothesis",
+            "prior_penalty": 0.010103415354568542
+          }
+        ],
+        [
+          {
+            "actual_carbs_day": 123.78571428571429,
+            "record_unit_scale": 1.0,
+            "label": "previous_imputation",
+            "prior_penalty": 0.06535646151999912
+          },
+          {
+            "actual_carbs_day": 183.2321986647207,
+            "record_unit_scale": 1.0,
+            "label": "dose_conditioned_prior",
+            "prior_penalty": 0.0
+          },
+          {
+            "actual_carbs_day": 258.2166499910842,
+            "record_unit_scale": 1.0,
+            "label": "upper_food_prior",
+            "prior_penalty": 0.05000000000000007
+          }
+        ],
+        [
+          {
+            "actual_carbs_day": 95.5,
+            "record_unit_scale": 1.0,
+            "label": "logged_budget",
+            "prior_penalty": 0.0
+          }
+        ],
+        [
+          {
+            "actual_carbs_day": 123.78571428571429,
+            "record_unit_scale": 1.0,
+            "label": "previous_imputation",
+            "prior_penalty": 0.0058517409230172705
+          },
+          {
+            "actual_carbs_day": 139.19958723217053,
+            "record_unit_scale": 1.0,
+            "label": "dose_conditioned_prior",
+            "prior_penalty": 0.0
+          },
+          {
+            "actual_carbs_day": 196.1644915968217,
+            "record_unit_scale": 1.0,
+            "label": "upper_food_prior",
+            "prior_penalty": 0.05000000000000007
+          }
+        ],
+        [
+          {
+            "actual_carbs_day": 123.78571428571429,
+            "record_unit_scale": 1.0,
+            "label": "previous_imputation",
+            "prior_penalty": 0.0037897701017883083
+          },
+          {
+            "actual_carbs_day": 112.63003559187214,
+            "record_unit_scale": 1.0,
+            "label": "dose_conditioned_prior",
+            "prior_penalty": 0.0
+          },
+          {
+            "actual_carbs_day": 158.7218332304463,
+            "record_unit_scale": 1.0,
+            "label": "upper_food_prior",
+            "prior_penalty": 0.05000000000000007
+          }
+        ],
+        [
+          {
+            "actual_carbs_day": 123.78571428571429,
+            "record_unit_scale": 1.0,
+            "label": "logged_budget",
+            "prior_penalty": 0.0
+          }
+        ],
+        [
+          {
+            "actual_carbs_day": 162.78571428571428,
+            "record_unit_scale": 1.0,
+            "label": "logged_budget",
+            "prior_penalty": 0.0
+          }
+        ],
+        [
+          {
+            "actual_carbs_day": 123.78571428571429,
+            "record_unit_scale": 1.0,
+            "label": "previous_imputation",
+            "prior_penalty": 0.01099767395281713
+          },
+          {
+            "actual_carbs_day": 145.39253250265043,
+            "record_unit_scale": 1.0,
+            "label": "dose_conditioned_prior",
+            "prior_penalty": 0.0
+          },
+          {
+            "actual_carbs_day": 204.89178730671782,
+            "record_unit_scale": 1.0,
+            "label": "upper_food_prior",
+            "prior_penalty": 0.05000000000000007
+          }
+        ],
+        [
+          {
+            "actual_carbs_day": 100.71428571428571,
+            "record_unit_scale": 1.0,
+            "label": "logged_budget",
+            "prior_penalty": 0.0
+          }
+        ],
+        [
+          {
+            "actual_carbs_day": 224.57142857142858,
+            "record_unit_scale": 1.0,
+            "label": "logged_budget",
+            "prior_penalty": 0.0
+          }
+        ],
+        [
+          {
+            "actual_carbs_day": 123.78571428571429,
+            "record_unit_scale": 1.0,
+            "label": "previous_imputation",
+            "prior_penalty": 0.10680351262445618
+          },
+          {
+            "actual_carbs_day": 204.367984754835,
+            "record_unit_scale": 1.0,
+            "label": "dose_conditioned_prior",
+            "prior_penalty": 0.0
+          },
+          {
+            "actual_carbs_day": 288.00187288798253,
+            "record_unit_scale": 1.0,
+            "label": "upper_food_prior",
+            "prior_penalty": 0.05000000000000007
+          }
+        ],
+        [
+          {
+            "actual_carbs_day": 120.14285714285714,
+            "record_unit_scale": 1.0,
+            "label": "logged_budget",
+            "prior_penalty": 0.0
+          }
+        ],
+        [
+          {
+            "actual_carbs_day": 123.78571428571429,
+            "record_unit_scale": 1.0,
+            "label": "previous_imputation",
+            "prior_penalty": 0.05424583495511635
+          },
+          {
+            "actual_carbs_day": 176.94962851536724,
+            "record_unit_scale": 1.0,
+            "label": "dose_conditioned_prior",
+            "prior_penalty": 0.0
+          },
+          {
+            "actual_carbs_day": 249.36305204748007,
+            "record_unit_scale": 1.0,
+            "label": "upper_food_prior",
+            "prior_penalty": 0.05000000000000007
+          }
+        ],
+        [
+          {
+            "actual_carbs_day": 107.35714285714286,
+            "record_unit_scale": 1.0,
+            "label": "logged_budget",
+            "prior_penalty": 0.0
+          }
+        ],
+        [
+          {
+            "actual_carbs_day": 258.5,
+            "record_unit_scale": 1.0,
+            "label": "logged_budget",
+            "prior_penalty": 0.0
+          }
+        ]
+      ],
+      "prior": {
+        "log_food_intercept": 3.835629430430849,
+        "log_tdd_slope": 0.3433907619842625,
+        "log_residual_sd": 0.34304476749429,
+        "donor_profiles": [
+          0,
+          3,
+          6,
+          7,
+          9,
+          10,
+          12,
+          14,
+          15
+        ],
+        "tdd_log_support": [
+          2.419249090061821,
+          4.328391628186396
+        ],
+        "count_prior": [
+          0.030434782608695653,
+          0.10869565217391304,
+          0.24782608695652175,
+          0.20434782608695654,
+          0.13478260869565217,
+          0.1608695652173913,
+          0.07391304347826087,
+          0.0391304347826087
+        ]
+      },
+      "fitting_days": 14,
+      "perception_log_sd": 0.15,
+      "warning": "Food prior and recording scale are hypotheses; diet, recording units and selective logging are not separately identified"
+    },
+    "clinical_profiles": [
+      {
+        "source_id": "ReplaceBG:65",
+        "basal_uh": 0.8999999999999999,
+        "logged_carbs_day": 232.57142857142858,
+        "actual_carbs_day": 232.57142857142858,
+        "logging_probability": 1.0,
+        "target_mgdl": 130.0
+      },
+      {
+        "source_id": "ReplaceBG:288",
+        "basal_uh": 1.0499999999999994,
+        "logged_carbs_day": 15.928571428571429,
+        "actual_carbs_day": 123.78571428571429,
+        "logging_probability": 0.12867859203693016,
+        "target_mgdl": 151.0
+      },
+      {
+        "source_id": "ReplaceBG:69",
+        "basal_uh": 1.2999999999999996,
+        "logged_carbs_day": 1.3571428571428572,
+        "actual_carbs_day": 123.78571428571429,
+        "logging_probability": 0.010963646855164455,
+        "target_mgdl": 140.0
+      },
+      {
+        "source_id": "PEDAP:9",
+        "basal_uh": 0.18149999999999938,
+        "logged_carbs_day": 95.5,
+        "actual_carbs_day": 95.5,
+        "logging_probability": 1.0,
+        "target_mgdl": 132.0
+      },
+      {
+        "source_id": "Loop:666",
+        "basal_uh": 0.6499999999999992,
+        "logged_carbs_day": 0.0,
+        "actual_carbs_day": 123.78571428571429,
+        "logging_probability": 0.0,
+        "target_mgdl": 108.0
+      },
+      {
+        "source_id": "ReplaceBG:26",
+        "basal_uh": 0.6249999999999996,
+        "logged_carbs_day": 46.285714285714285,
+        "actual_carbs_day": 123.78571428571429,
+        "logging_probability": 0.3739180611656087,
+        "target_mgdl": 139.0
+      },
+      {
+        "source_id": "ReplaceBG:241",
+        "basal_uh": 0.5999999999999988,
+        "logged_carbs_day": 123.78571428571429,
+        "actual_carbs_day": 123.78571428571429,
+        "logging_probability": 1.0,
+        "target_mgdl": 127.0
+      },
+      {
+        "source_id": "Loop:255",
+        "basal_uh": 0.2999999999999988,
+        "logged_carbs_day": 162.78571428571428,
+        "actual_carbs_day": 162.78571428571428,
+        "logging_probability": 1.0,
+        "target_mgdl": 160.0
+      },
+      {
+        "source_id": "Loop:76",
+        "basal_uh": 0.4999999999999992,
+        "logged_carbs_day": 0.0,
+        "actual_carbs_day": 123.78571428571429,
+        "logging_probability": 0.0,
+        "target_mgdl": 151.0
+      },
+      {
+        "source_id": "ReplaceBG:156",
+        "basal_uh": 0.8799999999999997,
+        "logged_carbs_day": 100.71428571428571,
+        "actual_carbs_day": 100.71428571428571,
+        "logging_probability": 1.0,
+        "target_mgdl": 120.0
+      },
+      {
+        "source_id": "ReplaceBG:60",
+        "basal_uh": 0.75,
+        "logged_carbs_day": 224.57142857142858,
+        "actual_carbs_day": 224.57142857142858,
+        "logging_probability": 1.0,
+        "target_mgdl": 119.0
+      },
+      {
+        "source_id": "ReplaceBG:274",
+        "basal_uh": 1.2499999999999991,
+        "logged_carbs_day": 27.0,
+        "actual_carbs_day": 123.78571428571429,
+        "logging_probability": 0.21811886901327177,
+        "target_mgdl": 137.0
+      },
+      {
+        "source_id": "PEDAP:103",
+        "basal_uh": 0.20499999999999963,
+        "logged_carbs_day": 120.14285714285714,
+        "actual_carbs_day": 120.14285714285714,
+        "logging_probability": 1.0,
+        "target_mgdl": 123.0
+      },
+      {
+        "source_id": "ReplaceBG:3",
+        "basal_uh": 1.35,
+        "logged_carbs_day": 58.92857142857143,
+        "actual_carbs_day": 123.78571428571429,
+        "logging_probability": 0.4760530871321408,
+        "target_mgdl": 118.0
+      },
+      {
+        "source_id": "ReplaceBG:273",
+        "basal_uh": 0.9999999999999996,
+        "logged_carbs_day": 107.35714285714286,
+        "actual_carbs_day": 107.35714285714286,
+        "logging_probability": 1.0,
+        "target_mgdl": 134.0
+      },
+      {
+        "source_id": "Loop:388",
+        "basal_uh": 1.7999999999999998,
+        "logged_carbs_day": 258.5,
+        "actual_carbs_day": 258.5,
+        "logging_probability": 1.0,
+        "target_mgdl": 108.0
+      }
+    ],
+    "treatment_profiles": [
+      {
+        "source_id": "ReplaceBG:65",
+        "bolus_day": 22.678571428571427,
+        "boluses_day": 12.714285714285714,
+        "meal_fraction": 0.7776377952755905,
+        "carb_ratio": 11.605022276225196,
+        "correction_gap_steps": 10,
+        "max_correction_u": 2.0150000000000006,
+        "quantum_u": 0.05
+      },
+      {
+        "source_id": "ReplaceBG:288",
+        "bolus_day": 58.607142857142854,
+        "boluses_day": 5.071428571428571,
+        "meal_fraction": 0.7928026172300982,
+        "carb_ratio": 2.3444316420607763,
+        "correction_gap_steps": 24,
+        "max_correction_u": 2.5,
+        "quantum_u": 0.05
+      },
+      {
+        "source_id": "ReplaceBG:69",
+        "bolus_day": 22.071428571428573,
+        "boluses_day": 8.0,
+        "meal_fraction": 0.7928026172300982,
+        "carb_ratio": 6.225262661200215,
+        "correction_gap_steps": 18,
+        "max_correction_u": 2.295,
+        "quantum_u": 0.05
+      },
+      {
+        "source_id": "PEDAP:9",
+        "bolus_day": 8.3145,
+        "boluses_day": 11.285714285714286,
+        "meal_fraction": 0.7382464369475014,
+        "carb_ratio": 13.691421682428745,
+        "correction_gap_steps": 11,
+        "max_correction_u": 0.99,
+        "quantum_u": 0.05
+      },
+      {
+        "source_id": "Loop:666",
+        "bolus_day": 13.514999999999999,
+        "boluses_day": 6.714285714285714,
+        "meal_fraction": 0.7928026172300982,
+        "carb_ratio": 10.166514255646462,
+        "correction_gap_steps": 24,
+        "max_correction_u": 2.25,
+        "quantum_u": 0.05
+      },
+      {
+        "source_id": "ReplaceBG:26",
+        "bolus_day": 8.4,
+        "boluses_day": 2.2857142857142856,
+        "meal_fraction": 0.7928026172300982,
+        "carb_ratio": 16.357195257745463,
+        "correction_gap_steps": 24,
+        "max_correction_u": 2.5,
+        "quantum_u": 0.05
+      },
+      {
+        "source_id": "ReplaceBG:241",
+        "bolus_day": 13.099999999999998,
+        "boluses_day": 6.285714285714286,
+        "meal_fraction": 0.7928026172300982,
+        "carb_ratio": 10.488583218707017,
+        "correction_gap_steps": 24,
+        "max_correction_u": 1.8599999999999994,
+        "quantum_u": 0.05
+      },
+      {
+        "source_id": "Loop:255",
+        "bolus_day": 6.778571428571428,
+        "boluses_day": 6.071428571428571,
+        "meal_fraction": 0.887249736564805,
+        "carb_ratio": 23.81852731591449,
+        "correction_gap_steps": 24,
+        "max_correction_u": 1.075,
+        "quantum_u": 0.05
+      },
+      {
+        "source_id": "Loop:76",
+        "bolus_day": 16.34285714285714,
+        "boluses_day": 31.357142857142858,
+        "meal_fraction": 0.7928026172300982,
+        "carb_ratio": 8.407369590519524,
+        "correction_gap_steps": 3,
+        "max_correction_u": 0.8549999999999996,
+        "quantum_u": 0.05
+      },
+      {
+        "source_id": "ReplaceBG:156",
+        "bolus_day": 5.892857142857143,
+        "boluses_day": 3.0714285714285716,
+        "meal_fraction": 0.9,
+        "carb_ratio": 16.71111111111111,
+        "correction_gap_steps": 24,
+        "max_correction_u": 1.6380000000000006,
+        "quantum_u": 0.05
+      },
+      {
+        "source_id": "ReplaceBG:60",
+        "bolus_day": 24.974999999999998,
+        "boluses_day": 7.642857142857143,
+        "meal_fraction": 0.8213928213928215,
+        "carb_ratio": 9.63342618384401,
+        "correction_gap_steps": 19,
+        "max_correction_u": 2.5,
+        "quantum_u": 0.05
+      },
+      {
+        "source_id": "ReplaceBG:274",
+        "bolus_day": 46.800000000000004,
+        "boluses_day": 32.214285714285715,
+        "meal_fraction": 0.7928026172300982,
+        "carb_ratio": 2.9359068411338014,
+        "correction_gap_steps": 3,
+        "max_correction_u": 1.625,
+        "quantum_u": 0.05
+      },
+      {
+        "source_id": "PEDAP:103",
+        "bolus_day": 5.145578571428572,
+        "boluses_day": 9.5,
+        "meal_fraction": 0.67969171868775,
+        "carb_ratio": 30.22974162491805,
+        "correction_gap_steps": 14,
+        "max_correction_u": 0.653,
+        "quantum_u": 0.05
+      },
+      {
+        "source_id": "ReplaceBG:3",
+        "bolus_day": 12.828571428571427,
+        "boluses_day": 2.2857142857142856,
+        "meal_fraction": 0.7928026172300982,
+        "carb_ratio": 10.710502017321085,
+        "correction_gap_steps": 24,
+        "max_correction_u": 2.5,
+        "quantum_u": 0.05
+      },
+      {
+        "source_id": "ReplaceBG:273",
+        "bolus_day": 31.246428571428574,
+        "boluses_day": 6.571428571428571,
+        "meal_fraction": 0.49468510686935646,
+        "carb_ratio": 6.112014787430684,
+        "correction_gap_steps": 24,
+        "max_correction_u": 2.5,
+        "quantum_u": 0.05
+      },
+      {
+        "source_id": "Loop:388",
+        "bolus_day": 25.853571428571428,
+        "boluses_day": 4.714285714285714,
+        "meal_fraction": 0.8372703412073491,
+        "carb_ratio": 10.508892921960072,
+        "correction_gap_steps": 24,
+        "max_correction_u": 2.5,
+        "quantum_u": 0.05
+      }
+    ],
+    "day_fit": {
+      "fitting_days": 14,
+      "profiles": 16,
+      "incomplete_diary_hypothesis_threshold_g_day": 60.0,
+      "fallback_actual_carbs_day": 123.78571428571429,
+      "profiles_using_fallback": 7,
+      "day_log_carb_raw_phi": 0.5867918227215096,
+      "day_log_carb_phi": 0.5867918227215096,
+      "day_log_carb_raw_sd": 0.7444652425447376,
+      "day_log_carb_sd": 0.6,
+      "warning": "Food/logging decomposition and inferred policy targets are hypotheses, not identified clinical truth."
+    },
+    "policy_fit": {
+      "fitting_days": 14,
+      "fallback_meal_association_fraction": 0.7928026172300982,
+      "association_window_minutes": [
+        -15,
+        50
+      ],
+      "association_eligible_profiles": 9,
+      "profiles": [
+        {
+          "source_id": "ReplaceBG:65",
+          "bolus_day": 22.678571428571427,
+          "boluses_day": 12.714285714285714,
+          "association_fraction": 0.7776377952755905,
+          "association_usable": true,
+          "positive_dose_p90": 4.030000000000001,
+          "meal_fraction_used": 0.7776377952755905,
+          "raw_carb_ratio": 11.605022276225196,
+          "carb_ratio_guardrail_used": false
+        },
+        {
+          "source_id": "ReplaceBG:288",
+          "bolus_day": 58.607142857142854,
+          "boluses_day": 5.071428571428571,
+          "association_fraction": 0.0,
+          "association_usable": false,
+          "positive_dose_p90": 19.3,
+          "meal_fraction_used": 0.7928026172300982,
+          "raw_carb_ratio": 2.3444316420607763,
+          "carb_ratio_guardrail_used": false
+        },
+        {
+          "source_id": "ReplaceBG:69",
+          "bolus_day": 22.071428571428573,
+          "boluses_day": 8.0,
+          "association_fraction": 0.006472491909385114,
+          "association_usable": false,
+          "positive_dose_p90": 4.59,
+          "meal_fraction_used": 0.7928026172300982,
+          "raw_carb_ratio": 6.225262661200215,
+          "carb_ratio_guardrail_used": false
+        },
+        {
+          "source_id": "PEDAP:9",
+          "bolus_day": 8.3145,
+          "boluses_day": 11.285714285714286,
+          "association_fraction": 0.7382464369475014,
+          "association_usable": true,
+          "positive_dose_p90": 1.98,
+          "meal_fraction_used": 0.7382464369475014,
+          "raw_carb_ratio": 13.691421682428745,
+          "carb_ratio_guardrail_used": false
+        },
+        {
+          "source_id": "Loop:666",
+          "bolus_day": 13.514999999999999,
+          "boluses_day": 6.714285714285714,
+          "association_fraction": 0.0,
+          "association_usable": false,
+          "positive_dose_p90": 4.5,
+          "meal_fraction_used": 0.7928026172300982,
+          "raw_carb_ratio": 10.166514255646462,
+          "carb_ratio_guardrail_used": false
+        },
+        {
+          "source_id": "ReplaceBG:26",
+          "bolus_day": 8.4,
+          "boluses_day": 2.2857142857142856,
+          "association_fraction": 0.8282312925170068,
+          "association_usable": false,
+          "positive_dose_p90": 8.0,
+          "meal_fraction_used": 0.7928026172300982,
+          "raw_carb_ratio": 16.357195257745463,
+          "carb_ratio_guardrail_used": false
+        },
+        {
+          "source_id": "ReplaceBG:241",
+          "bolus_day": 13.099999999999998,
+          "boluses_day": 6.285714285714286,
+          "association_fraction": 0.7928026172300982,
+          "association_usable": true,
+          "positive_dose_p90": 3.719999999999999,
+          "meal_fraction_used": 0.7928026172300982,
+          "raw_carb_ratio": 10.488583218707017,
+          "carb_ratio_guardrail_used": false
+        },
+        {
+          "source_id": "Loop:255",
+          "bolus_day": 6.778571428571428,
+          "boluses_day": 6.071428571428571,
+          "association_fraction": 0.887249736564805,
+          "association_usable": true,
+          "positive_dose_p90": 2.15,
+          "meal_fraction_used": 0.887249736564805,
+          "raw_carb_ratio": 23.81852731591449,
+          "carb_ratio_guardrail_used": false
+        },
+        {
+          "source_id": "Loop:76",
+          "bolus_day": 16.34285714285714,
+          "boluses_day": 31.357142857142858,
+          "association_fraction": 0.0,
+          "association_usable": false,
+          "positive_dose_p90": 1.7099999999999993,
+          "meal_fraction_used": 0.7928026172300982,
+          "raw_carb_ratio": 8.407369590519524,
+          "carb_ratio_guardrail_used": false
+        },
+        {
+          "source_id": "ReplaceBG:156",
+          "bolus_day": 5.892857142857143,
+          "boluses_day": 3.0714285714285716,
+          "association_fraction": 0.9179393939393938,
+          "association_usable": true,
+          "positive_dose_p90": 3.276000000000001,
+          "meal_fraction_used": 0.9,
+          "raw_carb_ratio": 16.71111111111111,
+          "carb_ratio_guardrail_used": false
+        },
+        {
+          "source_id": "ReplaceBG:60",
+          "bolus_day": 24.974999999999998,
+          "boluses_day": 7.642857142857143,
+          "association_fraction": 0.8213928213928215,
+          "association_usable": true,
+          "positive_dose_p90": 6.94,
+          "meal_fraction_used": 0.8213928213928215,
+          "raw_carb_ratio": 9.63342618384401,
+          "carb_ratio_guardrail_used": false
+        },
+        {
+          "source_id": "ReplaceBG:274",
+          "bolus_day": 46.800000000000004,
+          "boluses_day": 32.214285714285715,
+          "association_fraction": 0.08928571428571427,
+          "association_usable": false,
+          "positive_dose_p90": 3.25,
+          "meal_fraction_used": 0.7928026172300982,
+          "raw_carb_ratio": 2.9359068411338014,
+          "carb_ratio_guardrail_used": false
+        },
+        {
+          "source_id": "PEDAP:103",
+          "bolus_day": 5.145578571428572,
+          "boluses_day": 9.5,
+          "association_fraction": 0.67969171868775,
+          "association_usable": true,
+          "positive_dose_p90": 1.306,
+          "meal_fraction_used": 0.67969171868775,
+          "raw_carb_ratio": 30.22974162491805,
+          "carb_ratio_guardrail_used": false
+        },
+        {
+          "source_id": "ReplaceBG:3",
+          "bolus_day": 12.828571428571427,
+          "boluses_day": 2.2857142857142856,
+          "association_fraction": 0.7054565701559021,
+          "association_usable": false,
+          "positive_dose_p90": 8.59,
+          "meal_fraction_used": 0.7928026172300982,
+          "raw_carb_ratio": 10.710502017321085,
+          "carb_ratio_guardrail_used": false
+        },
+        {
+          "source_id": "ReplaceBG:273",
+          "bolus_day": 31.246428571428574,
+          "boluses_day": 6.571428571428571,
+          "association_fraction": 0.49468510686935646,
+          "association_usable": true,
+          "positive_dose_p90": 8.1,
+          "meal_fraction_used": 0.49468510686935646,
+          "raw_carb_ratio": 6.112014787430684,
+          "carb_ratio_guardrail_used": false
+        },
+        {
+          "source_id": "Loop:388",
+          "bolus_day": 25.853571428571428,
+          "boluses_day": 4.714285714285714,
+          "association_fraction": 0.8372703412073491,
+          "association_usable": true,
+          "positive_dose_p90": 9.5,
+          "meal_fraction_used": 0.8372703412073491,
+          "raw_carb_ratio": 10.508892921960072,
+          "carb_ratio_guardrail_used": false
+        }
+      ],
+      "warning": "Dose/meal association and sparse-food imputation do not identify true meal doses or clinical settings."
+    }
+  },
+  "calendars": [
+    {
+      "rows": 276480,
+      "numerical": {
+        "calendar_seed": 20265048,
+        "physiology_clean_mean_glucose": 151.2619568643997,
+        "repair_fraction_per_person": [
+          0.0007048092868988391,
+          0.0,
+          0.0,
+          0.00101575456053068,
+          0.0022336235489220564,
+          0.007612976782752902,
+          0.0003679519071310116,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.000912106135986733,
+          0.0004249585406301824,
+          0.003197553897180763,
+          0.00076181592039801,
+          0.0
+        ],
+        "invalid_step_fraction_per_person": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sensor_clipped_fraction_per_person": [
+          0.010105721393034827,
+          0.00404228855721393,
+          0.0012437810945273632,
+          0.0029539800995024876,
+          0.005182421227197346,
+          0.017205638474295192,
+          0.003316749585406302,
+          0.006115257048092869,
+          0.004560530679933665,
+          0.0029539800995024876,
+          0.0011401326699834163,
+          0.009742951907131012,
+          0.0021766169154228856,
+          0.00912106135986733,
+          0.007980928689883914,
+          0.0028503316749585407
+        ],
+        "rescue_count_including_burn_per_person": [
+          95.0,
+          12.0,
+          53.0,
+          10.0,
+          22.0,
+          80.0,
+          57.0,
+          0.0,
+          71.0,
+          0.0,
+          22.0,
+          23.0,
+          360.0,
+          72.0,
+          3.0,
+          16.0
+        ],
+        "accepted_people": 11,
+        "attempted_people": 16,
+        "median_repair_fraction": 0.000396455223880597,
+        "max_repair_fraction": 0.007612976782752902,
+        "sensor_clipped_fraction": 0.005668273217247098,
+        "qualification_rule": "All states finite/nonnegative, <=0.1% RK-stage Q1 repairs, <=1% CGM clipping per person; includes burn-in"
+      },
+      "realism_gate": {
+        "passed": false,
+        "metrics_passed": 8,
+        "rows": [
+          {
+            "metric": "carbs_per_day",
+            "key": true,
+            "real_p10": 37.92333333333333,
+            "real_median": 135.325,
+            "real_p90": 232.22148333333334,
+            "real_n": 58,
+            "synthetic_p10": 12.522012339949757,
+            "synthetic_median": 108.45816113743292,
+            "synthetic_p90": 223.89706228716832,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -0.36861116156453483
+          },
+          {
+            "metric": "cv",
+            "key": true,
+            "real_p10": 27.005195459889144,
+            "real_median": 34.5328858528318,
+            "real_p90": 42.78319017383189,
+            "real_n": 64,
+            "synthetic_p10": 23.58912151493623,
+            "synthetic_median": 32.967323299264535,
+            "synthetic_p90": 39.347652351422475,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -0.19918632254304594
+          },
+          {
+            "metric": "meal_rise",
+            "key": true,
+            "real_p10": 24.8,
+            "real_median": 41.0,
+            "real_p90": 67.3,
+            "real_n": 57,
+            "synthetic_p10": 44.25615628180439,
+            "synthetic_median": 55.85661183359974,
+            "synthetic_p90": 76.05998916450451,
+            "synthetic_n": 13,
+            "inside": true,
+            "gap_in_real_iqr": 0.9285382395999839
+          },
+          {
+            "metric": "mean_abs_step",
+            "key": true,
+            "real_p10": 2.878393775173094,
+            "real_median": 3.826906640325343,
+            "real_p90": 5.474725006579425,
+            "real_n": 64,
+            "synthetic_p10": 2.6969777543390157,
+            "synthetic_median": 2.9144751206972366,
+            "synthetic_p90": 3.2058916354534697,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -1.0679634296428868
+          },
+          {
+            "metric": "mean_glucose",
+            "key": true,
+            "real_p10": 124.22548872302602,
+            "real_median": 154.80293218660293,
+            "real_p90": 184.54451464485433,
+            "real_n": 64,
+            "synthetic_p10": 133.13546969149468,
+            "synthetic_median": 147.7783999671824,
+            "synthetic_p90": 182.23480258356415,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -0.22236775399083772
+          },
+          {
+            "metric": "tar_250",
+            "key": true,
+            "real_p10": 0.4678936803683877,
+            "real_median": 7.593231606895092,
+            "real_p90": 18.651118821396167,
+            "real_n": 64,
+            "synthetic_p10": 2.0949074074074074,
+            "synthetic_median": 3.107638888888889,
+            "synthetic_p90": 6.950231481481482,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -0.4735985890438448
+          },
+          {
+            "metric": "tbr_70",
+            "key": true,
+            "real_p10": 0.3431309548193065,
+            "real_median": 2.3680919306509893,
+            "real_p90": 5.783283101147088,
+            "real_n": 64,
+            "synthetic_p10": 0.026041666666666668,
+            "synthetic_median": 0.30671296296296297,
+            "synthetic_p90": 1.368634259259259,
+            "synthetic_n": 16,
+            "inside": false,
+            "gap_in_real_iqr": -0.8311764476009836
+          },
+          {
+            "metric": "tdd",
+            "key": true,
+            "real_p10": 15.014502222222212,
+            "real_median": 37.254815277777766,
+            "real_p90": 69.49777722222221,
+            "real_n": 64,
+            "synthetic_p10": 11.867195833333312,
+            "synthetic_median": 33.4875,
+            "synthetic_p90": 67.49416666666667,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -0.15479001017346486
+          },
+          {
+            "metric": "tir_70_180",
+            "key": true,
+            "real_p10": 51.14771148249982,
+            "real_median": 66.48899410401398,
+            "real_p90": 87.80833751499051,
+            "real_n": 64,
+            "synthetic_p10": 56.498842592592595,
+            "synthetic_median": 81.953125,
+            "synthetic_p90": 88.09895833333334,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": 0.6642771463402102
+          },
+          {
+            "metric": "autocorr_1h",
+            "key": false,
+            "real_p10": 0.549490706387185,
+            "real_median": 0.7296750554295137,
+            "real_p90": 0.8190108857211218,
+            "real_n": 64,
+            "synthetic_p10": 0.7169303882500166,
+            "synthetic_median": 0.7929061108187183,
+            "synthetic_p90": 0.8578583810538456,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": 0.5121046513715887
+          },
+          {
+            "metric": "basal_share",
+            "key": false,
+            "real_p10": 34.65841672971855,
+            "real_median": 52.30679435183924,
+            "real_p90": 68.50998508767313,
+            "real_n": 64,
+            "synthetic_p10": 39.01922380707349,
+            "synthetic_median": 55.44980659171006,
+            "synthetic_p90": 68.01660962511886,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": 0.14519756474425852
+          },
+          {
+            "metric": "boluses_per_day",
+            "key": false,
+            "real_p10": 4.716666666666667,
+            "real_median": 8.633333333333333,
+            "real_p90": 15.826666666666668,
+            "real_n": 63,
+            "synthetic_p10": 4.566666666666666,
+            "synthetic_median": 5.958333333333334,
+            "synthetic_p90": 15.208333333333334,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -0.4349593495934958
+          },
+          {
+            "metric": "tar_180",
+            "key": false,
+            "real_p10": 7.518140097170115,
+            "real_median": 29.408081272830053,
+            "real_p90": 45.365932802378424,
+            "real_n": 64,
+            "synthetic_p10": 10.405092592592592,
+            "synthetic_median": 16.67824074074074,
+            "synthetic_p90": 43.501157407407405,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -0.5317496878151996
+          },
+          {
+            "metric": "tbr_54",
+            "key": false,
+            "real_p10": 0.019661441552705043,
+            "real_median": 0.33629706568520745,
+            "real_p90": 1.4556126939710448,
+            "real_n": 64,
+            "synthetic_p10": 0.0,
+            "synthetic_median": 0.0,
+            "synthetic_p90": 0.07233796296296297,
+            "synthetic_n": 16,
+            "inside": false,
+            "gap_in_real_iqr": -0.45096629715024295
+          }
+        ]
+      },
+      "variability": {
+        "n_people": 16,
+        "between_sd": 19.581488777048495,
+        "within_sd": 19.163337942599036,
+        "within_tar_sd": 6.283988618302864,
+        "lag1": 0.19152177044920393,
+        "lag7": -0.02855146423910537,
+        "block14": 0.3767829940244237
+      },
+      "hierarchy_ratios": {
+        "within_sd": 0.9066467689644004,
+        "between_sd": 0.766313223147317,
+        "within_tar_sd": 0.7431770988950093
+      },
+      "c2st": {
+        "representation": [
+          "mean_g",
+          "tbr70",
+          "tar250"
+        ],
+        "grouped_by_person": true,
+        "fold_auc": [
+          0.7312936757512228,
+          0.7749845679012346,
+          0.6793763102725366
+        ],
+        "mean_auc": 0.728551517974998,
+        "warning": "Only a day-summary screen, not full raw-window/embedding qualification."
+      },
+      "duplicate_days": {
+        "closest_daily_rmse_mgdl": 9.930694473534304,
+        "median_person_closest_daily_rmse_mgdl": 31.30348455122725,
+        "pairs_under_5_mgdl_rmse": 0,
+        "pairs": 28320
+      },
+      "matched_prefix_tail_coverage": {
+        "curve": [
+          {
+            "prefix_pool_days": 10,
+            "sample_days_each": 10,
+            "median_ratio_to_floor": 0.8341033003816558,
+            "people": 16
+          },
+          {
+            "prefix_pool_days": 14,
+            "sample_days_each": 10,
+            "median_ratio_to_floor": 0.7657474512472655,
+            "people": 16
+          },
+          {
+            "prefix_pool_days": 21,
+            "sample_days_each": 10,
+            "median_ratio_to_floor": 0.8263407903496877,
+            "people": 16
+          },
+          {
+            "prefix_pool_days": 30,
+            "sample_days_each": 10,
+            "median_ratio_to_floor": 0.8417304254619713,
+            "people": 16
+          }
+        ],
+        "warning": "Equal sample sizes; no confidence bounds or useful-day ceiling inferred."
+      },
+      "insulin_challenge": {
+        "pulse_u": 0.25,
+        "glucose_drop_per_u": [
+          18.49188152193517,
+          23.584054282147065,
+          34.764430632580456,
+          126.39867982300842,
+          66.14532406581026,
+          113.90968283787441,
+          31.30970777627249,
+          16.244745652858796,
+          33.32933817829684,
+          18.567140234264855,
+          28.527626106388084,
+          16.919275760177925,
+          310.61555933096065,
+          31.426493815568506,
+          59.68187639404266,
+          68.76236295939913
+        ],
+        "policy_scale_guardrail_g_u": [
+          10,
+          150
+        ],
+        "guardrail_count": 1,
+        "numerically_valid": 16,
+        "insulin_direction_pass": 16,
+        "people": 16
+      }
+    },
+    {
+      "rows": 276480,
+      "numerical": {
+        "calendar_seed": 20269040,
+        "physiology_clean_mean_glucose": 149.84329184535613,
+        "repair_fraction_per_person": [
+          0.004760053897180763,
+          0.0,
+          0.0,
+          0.0015702736318407961,
+          0.0030161691542288558,
+          0.004177031509121062,
+          0.002912520729684909,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.002015961857379768,
+          0.0,
+          0.0
+        ],
+        "invalid_step_fraction_per_person": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sensor_clipped_fraction_per_person": [
+          0.015339966832504145,
+          0.002435737976782753,
+          0.002902155887230514,
+          0.007721807628524047,
+          0.009328358208955223,
+          0.011038557213930348,
+          0.008188225538971807,
+          0.0,
+          0.0020729684908789387,
+          0.0019174958540630182,
+          0.004456882255389718,
+          0.0008291873963515755,
+          0.0007255389718076285,
+          0.005856135986733002,
+          0.004249585406301824,
+          0.0016065505804311775
+        ],
+        "rescue_count_including_burn_per_person": [
+          89.0,
+          6.0,
+          39.0,
+          12.0,
+          12.0,
+          71.0,
+          49.0,
+          0.0,
+          55.0,
+          0.0,
+          27.0,
+          27.0,
+          420.0,
+          72.0,
+          0.0,
+          10.0
+        ],
+        "accepted_people": 10,
+        "attempted_people": 16,
+        "median_repair_fraction": 0.0,
+        "max_repair_fraction": 0.004760053897180763,
+        "sensor_clipped_fraction": 0.004916822139303482,
+        "qualification_rule": "All states finite/nonnegative, <=0.1% RK-stage Q1 repairs, <=1% CGM clipping per person; includes burn-in"
+      },
+      "realism_gate": {
+        "passed": false,
+        "metrics_passed": 8,
+        "rows": [
+          {
+            "metric": "carbs_per_day",
+            "key": true,
+            "real_p10": 37.92333333333333,
+            "real_median": 135.325,
+            "real_p90": 232.22148333333334,
+            "real_n": 58,
+            "synthetic_p10": 13.38293188716812,
+            "synthetic_median": 97.29485865849531,
+            "synthetic_p90": 243.12585953693986,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -0.5217708955662399
+          },
+          {
+            "metric": "cv",
+            "key": true,
+            "real_p10": 27.005195459889144,
+            "real_median": 34.5328858528318,
+            "real_p90": 42.78319017383189,
+            "real_n": 64,
+            "synthetic_p10": 21.135124532737017,
+            "synthetic_median": 33.02988809273096,
+            "synthetic_p90": 40.15653389408477,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -0.19122621190879124
+          },
+          {
+            "metric": "meal_rise",
+            "key": true,
+            "real_p10": 24.8,
+            "real_median": 41.0,
+            "real_p90": 67.3,
+            "real_n": 57,
+            "synthetic_p10": 44.48319767490901,
+            "synthetic_median": 59.698041000500545,
+            "synthetic_p90": 68.70237048847007,
+            "synthetic_n": 13,
+            "inside": true,
+            "gap_in_real_iqr": 1.168627562531284
+          },
+          {
+            "metric": "mean_abs_step",
+            "key": true,
+            "real_p10": 2.878393775173094,
+            "real_median": 3.826906640325343,
+            "real_p90": 5.474725006579425,
+            "real_n": 64,
+            "synthetic_p10": 2.647173277778613,
+            "synthetic_median": 2.8930630871402143,
+            "synthetic_p90": 3.262355173235852,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -1.0930253310582463
+          },
+          {
+            "metric": "mean_glucose",
+            "key": true,
+            "real_p10": 124.22548872302602,
+            "real_median": 154.80293218660293,
+            "real_p90": 184.54451464485433,
+            "real_n": 64,
+            "synthetic_p10": 129.77124053808896,
+            "synthetic_median": 145.46685909947962,
+            "synthetic_p90": 175.58147478483767,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -0.2955416159581902
+          },
+          {
+            "metric": "tar_250",
+            "key": true,
+            "real_p10": 0.4678936803683877,
+            "real_median": 7.593231606895092,
+            "real_p90": 18.651118821396167,
+            "real_n": 64,
+            "synthetic_p10": 1.8721064814814814,
+            "synthetic_median": 3.5590277777777777,
+            "synthetic_p90": 6.956018518518519,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -0.42593997304206294
+          },
+          {
+            "metric": "tbr_70",
+            "key": true,
+            "real_p10": 0.3431309548193065,
+            "real_median": 2.3680919306509893,
+            "real_p90": 5.783283101147088,
+            "real_n": 64,
+            "synthetic_p10": 0.0,
+            "synthetic_median": 0.2980324074074074,
+            "synthetic_p90": 1.3368055555555556,
+            "synthetic_n": 16,
+            "inside": false,
+            "gap_in_real_iqr": -0.8346765673960166
+          },
+          {
+            "metric": "tdd",
+            "key": true,
+            "real_p10": 15.014502222222212,
+            "real_median": 37.254815277777766,
+            "real_p90": 69.49777722222221,
+            "real_n": 64,
+            "synthetic_p10": 11.449104166666645,
+            "synthetic_median": 35.06815972222222,
+            "synthetic_p90": 69.69302083333335,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -0.08984446767353162
+          },
+          {
+            "metric": "tir_70_180",
+            "key": true,
+            "real_p10": 51.14771148249982,
+            "real_median": 66.48899410401398,
+            "real_p90": 87.80833751499051,
+            "real_n": 64,
+            "synthetic_p10": 64.30266203703704,
+            "synthetic_median": 81.53356481481481,
+            "synthetic_p90": 87.5810185185185,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": 0.646254520664872
+          },
+          {
+            "metric": "autocorr_1h",
+            "key": false,
+            "real_p10": 0.549490706387185,
+            "real_median": 0.7296750554295137,
+            "real_p90": 0.8190108857211218,
+            "real_n": 64,
+            "synthetic_p10": 0.7001386594356662,
+            "synthetic_median": 0.7835270280354407,
+            "synthetic_p90": 0.8563216843260021,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": 0.4361440037222429
+          },
+          {
+            "metric": "basal_share",
+            "key": false,
+            "real_p10": 34.65841672971855,
+            "real_median": 52.30679435183924,
+            "real_p90": 68.50998508767313,
+            "real_n": 64,
+            "synthetic_p10": 39.28472437485296,
+            "synthetic_median": 53.39292781857829,
+            "synthetic_p90": 70.32200506797838,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": 0.050176048428062066
+          },
+          {
+            "metric": "boluses_per_day",
+            "key": false,
+            "real_p10": 4.716666666666667,
+            "real_median": 8.633333333333333,
+            "real_p90": 15.826666666666668,
+            "real_n": 63,
+            "synthetic_p10": 4.75,
+            "synthetic_median": 6.116666666666667,
+            "synthetic_p90": 15.441666666666666,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -0.4092140921409213
+          },
+          {
+            "metric": "tar_180",
+            "key": false,
+            "real_p10": 7.518140097170115,
+            "real_median": 29.408081272830053,
+            "real_p90": 45.365932802378424,
+            "real_n": 64,
+            "synthetic_p10": 11.284722222222221,
+            "synthetic_median": 17.138310185185183,
+            "synthetic_p90": 35.64814814814815,
+            "synthetic_n": 16,
+            "inside": true,
+            "gap_in_real_iqr": -0.5125317107447129
+          },
+          {
+            "metric": "tbr_54",
+            "key": false,
+            "real_p10": 0.019661441552705043,
+            "real_median": 0.33629706568520745,
+            "real_p90": 1.4556126939710448,
+            "real_n": 64,
+            "synthetic_p10": 0.0,
+            "synthetic_median": 0.0,
+            "synthetic_p90": 0.21122685185185186,
+            "synthetic_n": 16,
+            "inside": false,
+            "gap_in_real_iqr": -0.45096629715024295
+          }
+        ]
+      },
+      "variability": {
+        "n_people": 16,
+        "between_sd": 18.62724401875342,
+        "within_sd": 16.77553700755857,
+        "within_tar_sd": 5.686962341062413,
+        "lag1": 0.2740404161504958,
+        "lag7": -0.015280699357546933,
+        "block14": 0.2665037469242014
+      },
+      "hierarchy_ratios": {
+        "within_sd": 0.7936762619906556,
+        "between_sd": 0.7289692609631121,
+        "within_tar_sd": 0.6725696736378521
+      },
+      "c2st": {
+        "representation": [
+          "mean_g",
+          "tbr70",
+          "tar250"
+        ],
+        "grouped_by_person": true,
+        "fold_auc": [
+          0.695138888888889,
+          0.7858281893004115,
+          0.673254716981132
+        ],
+        "mean_auc": 0.7180739317234774,
+        "warning": "Only a day-summary screen, not full raw-window/embedding qualification."
+      },
+      "duplicate_days": {
+        "closest_daily_rmse_mgdl": 7.772834707131726,
+        "median_person_closest_daily_rmse_mgdl": 31.24491914627253,
+        "pairs_under_5_mgdl_rmse": 0,
+        "pairs": 28320
+      },
+      "matched_prefix_tail_coverage": {
+        "curve": [
+          {
+            "prefix_pool_days": 10,
+            "sample_days_each": 10,
+            "median_ratio_to_floor": 1.4267785204796097,
+            "people": 16
+          },
+          {
+            "prefix_pool_days": 14,
+            "sample_days_each": 10,
+            "median_ratio_to_floor": 1.1831790747576,
+            "people": 16
+          },
+          {
+            "prefix_pool_days": 21,
+            "sample_days_each": 10,
+            "median_ratio_to_floor": 1.2213035927133373,
+            "people": 16
+          },
+          {
+            "prefix_pool_days": 30,
+            "sample_days_each": 10,
+            "median_ratio_to_floor": 1.1561253601023322,
+            "people": 16
+          }
+        ],
+        "warning": "Equal sample sizes; no confidence bounds or useful-day ceiling inferred."
+      },
+      "insulin_challenge": {
+        "pulse_u": 0.25,
+        "glucose_drop_per_u": [
+          18.49188152193517,
+          23.584054282147065,
+          34.764430632580456,
+          126.39867982300842,
+          66.14532406581026,
+          113.90968283787441,
+          31.30970777627249,
+          16.244745652858796,
+          33.32933817829684,
+          18.567140234264855,
+          28.527626106388084,
+          16.919275760177925,
+          310.61555933096065,
+          31.426493815568506,
+          59.68187639404266,
+          68.76236295939913
+        ],
+        "policy_scale_guardrail_g_u": [
+          10,
+          150
+        ],
+        "guardrail_count": 1,
+        "numerically_valid": 16,
+        "insulin_direction_pass": 16,
+        "people": 16
+      },
+      "calendar_separation": {
+        "n_people": 16,
+        "sample_days_each": 10,
+        "seed": 20261029,
+        "median_ratio_to_within_calendar_floor": 1.0906948774335616,
+        "p10_ratio": 0.8016347976514746,
+        "p90_ratio": 1.5517939040038282,
+        "calendars_clear_1_25": 4,
+        "individual_ratios": [
+          0.8199774763836433,
+          0.7628805809015378,
+          0.8403342320303161,
+          1.1916708297080625,
+          1.3883381787473326,
+          0.8486873041351357,
+          0.9493572799354506,
+          1.7619267422734204,
+          1.4843883245736997,
+          0.7832921189193061,
+          1.619199483433957,
+          1.1815050582073034,
+          1.047582038778624,
+          1.1338077160884992,
+          0.82349074373553,
+          1.1880871057517657
+        ],
+        "rule": "exploratory matched-size ratio >= 1.25; confidence-bound qualification remains required"
+      }
+    }
+  ],
+  "real_variability": {
+    "n_people": 64,
+    "between_sd": 25.552852522400133,
+    "within_sd": 21.136498357004,
+    "within_tar_sd": 8.455573547201864,
+    "lag1": 0.2251177097147729,
+    "lag7": 0.028707117548494712,
+    "block14": 0.350942839624866
+  },
+  "both_calendars_accepted": 10,
+  "attempted_rows": 552960,
+  "elapsed_seconds": 220.9094498000004,
+  "decision": "Research screen; no validated useful-row capacity",
+  "audit_status": "Same reused 64-person T1 development reference"
+}

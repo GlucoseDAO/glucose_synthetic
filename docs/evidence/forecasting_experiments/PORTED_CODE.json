@@ -1,0 +1,26 @@
+{
+  "source_commit": "32326279defbf68ad5832d8295c1c6773fe8cf26",
+  "files": [
+    {
+      "source": "src/metabonet/synthetic_missingness.py",
+      "source_sha256": "c70f80a1ef72f90c7fefde2c87dac75db983bcb752145af6f4cf8c9e92fa03e9",
+      "file": "src/synthetic/missingness.py",
+      "sha256": "c70f80a1ef72f90c7fefde2c87dac75db983bcb752145af6f4cf8c9e92fa03e9",
+      "change": "Package import changed to synthetic.missingness; newline normalization only otherwise."
+    },
+    {
+      "source": "tests/test_synthetic_missingness.py",
+      "source_sha256": "9dce9d883f06b1fa58440609317933da76ed20d3012ee83d4944e8e3c712bf8c",
+      "file": "tests/test_synthetic_missingness.py",
+      "sha256": "0f00b5fa398e895e09dfeaa502241d10590ca7f1eefd2e7a9acc4862a19749d4",
+      "change": "Package import changed to synthetic.missingness; newline normalization only otherwise."
+    },
+    {
+      "source": "scripts/mask_synthetic_like_real.py",
+      "source_sha256": "4178bc60650a8d28ddd48d14e0920de32e8772b453ae104a11b550cfbba792dd",
+      "file": "scripts/mask_synthetic_like_real.py",
+      "sha256": "259a367066db529e0b1119dd75d80cdeee6e2d671c5598492c8f14283ce48733",
+      "change": "Package import changed to synthetic.missingness; newline normalization only otherwise."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "checkpoint": "fixtures\\jepa_zoo\\encoders\\jepa-288\\encoder_best.pt",
+  "trials": [
+    {
+      "seed": 41,
+      "windows_each": 64,
+      "real_groups_disjoint": true,
+      "real_real_median_distance": 0.10017138719558716,
+      "synthetic_to_real_median_distance": 0.13881012797355652,
+      "real_to_synthetic_median_distance": 0.15053731203079224,
+      "synthetic_to_real_ratio": 1.385726322253342,
+      "real_to_synthetic_ratio": 1.502797517786834,
+      "precision_proxy_at_real_p90_radius": 0.65625,
+      "coverage_proxy_at_real_p90_radius": 0.578125
+    },
+    {
+      "seed": 42,
+      "windows_each": 64,
+      "real_groups_disjoint": true,
+      "real_real_median_distance": 0.09809887409210205,
+      "synthetic_to_real_median_distance": 0.12917560338974,
+      "real_to_synthetic_median_distance": 0.1344102919101715,
+      "synthetic_to_real_ratio": 1.3167898672156109,
+      "real_to_synthetic_ratio": 1.3701512189016336,
+      "precision_proxy_at_real_p90_radius": 0.65625,
+      "coverage_proxy_at_real_p90_radius": 0.671875
+    },
+    {
+      "seed": 43,
+      "windows_each": 64,
+      "real_groups_disjoint": true,
+      "real_real_median_distance": 0.09890887141227722,
+      "synthetic_to_real_median_distance": 0.11930090188980103,
+      "real_to_synthetic_median_distance": 0.13374942541122437,
+      "synthetic_to_real_ratio": 1.2061698833113226,
+      "real_to_synthetic_ratio": 1.3522490298541867,
+      "precision_proxy_at_real_p90_radius": 0.703125,
+      "coverage_proxy_at_real_p90_radius": 0.640625
+    }
+  ],
+  "median_precision_proxy": 0.65625,
+  "median_coverage_proxy": 0.640625,
+  "warning": "Global-radius exploratory shape proxies, not formal generative precision/recall, body counts or forecast utility; encoder saw overlapping source families"
+}

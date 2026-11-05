@@ -1,0 +1,138 @@
+[
+  {
+    "label": "R.124_pretrain",
+    "run_dir": "data/output/runs/metabonet/R.124/pretrain/metabonet_kronlstm_h120_20261101_234011",
+    "pair": "data/input/metabonet/additional_masked",
+    "routes": {
+      "carbs_announced_first_step": {
+        "kind": "meal",
+        "sign": true,
+        "dose": false,
+        "size_ratio_120min": 0.076,
+        "change_60g_120min": 18.927,
+        "teacher_60g_120min": 250.1,
+        "share_right_sign_120min": 0.834
+      },
+      "carbs_logged_at_origin": {
+        "kind": "meal",
+        "sign": true,
+        "dose": true,
+        "size_ratio_120min": 0.114,
+        "change_60g_120min": 28.84,
+        "teacher_60g_120min": 252.33,
+        "share_right_sign_120min": 0.93
+      },
+      "carbs_logged_30min_before": {
+        "kind": "meal",
+        "sign": true,
+        "dose": true,
+        "size_ratio_120min": 0.243,
+        "change_60g_120min": 63.337,
+        "teacher_60g_120min": 260.58,
+        "share_right_sign_120min": 0.987
+      },
+      "bolus_at_origin": {
+        "kind": "bolus",
+        "sign": false,
+        "dose": true,
+        "size_ratio_120min": 0.126,
+        "change_60g_120min": -18.937,
+        "teacher_60g_120min": -149.83,
+        "share_right_sign_120min": 0.68
+      },
+      "bolus_30min_before": {
+        "kind": "bolus",
+        "sign": true,
+        "dose": true,
+        "size_ratio_120min": 0.206,
+        "change_60g_120min": -39.719,
+        "teacher_60g_120min": -192.99,
+        "share_right_sign_120min": 0.911
+      },
+      "carbs_announced_in_1h": {
+        "kind": "meal",
+        "causal": false,
+        "sign": true,
+        "dose": true,
+        "size_ratio_120min": 0.152,
+        "change_60g_120min": 26.013,
+        "teacher_60g_120min": 171.24,
+        "share_right_sign_120min": 0.957
+      }
+    },
+    "offset": true,
+    "passed": 11,
+    "checks": 14,
+    "mard_announced": 24.012,
+    "mard_withheld": 23.995,
+    "file": "R.124_pretrain_ilet.json"
+  },
+  {
+    "label": "R.124_pretrain",
+    "run_dir": "data/output/runs/metabonet/R.124/pretrain/metabonet_kronlstm_h120_20261101_234011",
+    "pair": "data/input/person/livia/test_pair",
+    "routes": {
+      "carbs_announced_first_step": {
+        "kind": "meal",
+        "sign": true,
+        "dose": true,
+        "size_ratio_120min": 0.089,
+        "change_60g_120min": 22.216,
+        "teacher_60g_120min": 250.1,
+        "share_right_sign_120min": 0.84
+      },
+      "carbs_logged_at_origin": {
+        "kind": "meal",
+        "sign": true,
+        "dose": true,
+        "size_ratio_120min": 0.152,
+        "change_60g_120min": 38.386,
+        "teacher_60g_120min": 252.33,
+        "share_right_sign_120min": 0.968
+      },
+      "carbs_logged_30min_before": {
+        "kind": "meal",
+        "sign": true,
+        "dose": true,
+        "size_ratio_120min": 0.351,
+        "change_60g_120min": 91.534,
+        "teacher_60g_120min": 260.58,
+        "share_right_sign_120min": 1.0
+      },
+      "bolus_at_origin": {
+        "kind": "bolus",
+        "sign": false,
+        "dose": false,
+        "size_ratio_120min": -0.006,
+        "change_60g_120min": 0.892,
+        "teacher_60g_120min": -149.83,
+        "share_right_sign_120min": 0.429
+      },
+      "bolus_30min_before": {
+        "kind": "bolus",
+        "sign": false,
+        "dose": true,
+        "size_ratio_120min": 0.12,
+        "change_60g_120min": -23.111,
+        "teacher_60g_120min": -192.99,
+        "share_right_sign_120min": 0.717
+      },
+      "carbs_announced_in_1h": {
+        "kind": "meal",
+        "causal": false,
+        "sign": true,
+        "dose": true,
+        "size_ratio_120min": 0.207,
+        "change_60g_120min": 35.478,
+        "teacher_60g_120min": 171.24,
+        "share_right_sign_120min": 0.995
+      }
+    },
+    "offset": true,
+    "passed": 10,
+    "checks": 14,
+    "mard_announced": 28.633,
+    "mard_withheld": 28.47,
+    "file": "R.124_pretrain_livia.json"
+  }
+]

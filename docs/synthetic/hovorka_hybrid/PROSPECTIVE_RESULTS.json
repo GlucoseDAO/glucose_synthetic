@@ -1,0 +1,1980 @@
+{
+  "rows": 1054080,
+  "numerical": {
+    "calendar_seed": 20273375,
+    "physiology_clean_mean_glucose": 154.5497529013596,
+    "repair_fraction_per_person": [
+      0.0,
+      0.0007566334991708126,
+      0.0,
+      0.00046123548922056385,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.006882255389718077,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0008240049751243781,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0003213101160862355,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0010416666666666667,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.002140339966832504,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "invalid_step_fraction_per_person": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sensor_clipped_fraction_per_person": [
+      0.0024875621890547263,
+      0.013422470978441127,
+      0.0001554726368159204,
+      0.005182421227197346,
+      0.0,
+      0.0,
+      0.0,
+      0.0023839137645107794,
+      0.000777363184079602,
+      0.002591210613598673,
+      0.027259535655058044,
+      0.0,
+      0.0,
+      0.0019174958540630182,
+      0.0,
+      0.001451077943615257,
+      0.0,
+      0.0041459369817578775,
+      0.0,
+      0.003420398009950249,
+      0.0012956053067993366,
+      0.0,
+      0.002228441127694859,
+      0.005804311774461028,
+      0.006996268656716418,
+      0.006840796019900498,
+      0.0,
+      0.0010883084577114428,
+      0.001451077943615257,
+      0.0,
+      0.0010883084577114428,
+      0.0020729684908789387,
+      0.0029539800995024876,
+      0.015391791044776119,
+      0.002435737976782753,
+      0.0,
+      0.0,
+      0.002798507462686567,
+      0.0,
+      0.0017620232172470978,
+      0.00036276948590381424,
+      0.002228441127694859,
+      0.00025912106135986734,
+      0.007307213930348258,
+      0.0023320895522388058,
+      0.005026948590381426,
+      0.004456882255389718,
+      0.001969320066334992,
+      0.0,
+      0.0008810116086235489,
+      0.0,
+      0.0041459369817578775,
+      0.0,
+      0.0,
+      0.011401326699834163,
+      0.0005700663349917081,
+      0.0,
+      0.0,
+      0.0,
+      0.0007255389718076285,
+      0.003420398009950249
+    ],
+    "rescue_count_including_burn_per_person": [
+      27.0,
+      63.0,
+      3.0,
+      2.0,
+      50.0,
+      0.0,
+      165.0,
+      0.0,
+      55.0,
+      347.0,
+      90.0,
+      0.0,
+      70.0,
+      72.0,
+      0.0,
+      0.0,
+      29.0,
+      148.0,
+      178.0,
+      0.0,
+      0.0,
+      50.0,
+      22.0,
+      546.0,
+      217.0,
+      0.0,
+      66.0,
+      40.0,
+      4.0,
+      5.0,
+      111.0,
+      29.0,
+      1.0,
+      124.0,
+      410.0,
+      132.0,
+      12.0,
+      3.0,
+      14.0,
+      138.0,
+      0.0,
+      0.0,
+      0.0,
+      309.0,
+      362.0,
+      101.0,
+      208.0,
+      0.0,
+      2.0,
+      0.0,
+      55.0,
+      0.0,
+      18.0,
+      76.0,
+      28.0,
+      0.0,
+      0.0,
+      26.0,
+      0.0,
+      4.0,
+      43.0
+    ],
+    "accepted_people": 56,
+    "attempted_people": 61,
+    "median_repair_fraction": 0.0,
+    "max_repair_fraction": 0.006882255389718077,
+    "sensor_clipped_fraction": 0.002696558192643341,
+    "qualification_rule": "All states finite/nonnegative, <=0.1% RK-stage Q1 repairs, <=1% CGM clipping per person; includes burn-in"
+  },
+  "realism_gate": {
+    "passed": false,
+    "metrics_passed": 8,
+    "rows": [
+      {
+        "metric": "carbs_per_day",
+        "key": true,
+        "real_p10": 37.92333333333333,
+        "real_median": 135.325,
+        "real_p90": 232.22148333333334,
+        "real_n": 58,
+        "synthetic_p10": 5.336460125810057,
+        "synthetic_median": 90.17498855656007,
+        "synthetic_p90": 216.22060977203031,
+        "synthetic_n": 59,
+        "inside": true,
+        "gap_in_real_iqr": -0.6194550184319023
+      },
+      {
+        "metric": "cv",
+        "key": true,
+        "real_p10": 27.005195459889144,
+        "real_median": 34.5328858528318,
+        "real_p90": 42.78319017383189,
+        "real_n": 64,
+        "synthetic_p10": 19.016127327418065,
+        "synthetic_median": 27.475278005225874,
+        "synthetic_p90": 38.46353555123059,
+        "synthetic_n": 61,
+        "inside": true,
+        "gap_in_real_iqr": -0.8979385396721351
+      },
+      {
+        "metric": "meal_rise",
+        "key": true,
+        "real_p10": 24.8,
+        "real_median": 41.0,
+        "real_p90": 67.3,
+        "real_n": 57,
+        "synthetic_p10": 19.245338985936876,
+        "synthetic_median": 52.89152725549986,
+        "synthetic_p90": 81.53347376286628,
+        "synthetic_n": 48,
+        "inside": true,
+        "gap_in_real_iqr": 0.7432204534687412
+      },
+      {
+        "metric": "mean_abs_step",
+        "key": true,
+        "real_p10": 2.878393775173094,
+        "real_median": 3.826906640325343,
+        "real_p90": 5.474725006579425,
+        "real_n": 64,
+        "synthetic_p10": 2.4807741131200753,
+        "synthetic_median": 2.7928054033703904,
+        "synthetic_p90": 3.319612903090994,
+        "synthetic_n": 61,
+        "inside": false,
+        "gap_in_real_iqr": -1.2103728113935528
+      },
+      {
+        "metric": "mean_glucose",
+        "key": true,
+        "real_p10": 124.22548872302602,
+        "real_median": 154.80293218660293,
+        "real_p90": 184.54451464485433,
+        "real_n": 64,
+        "synthetic_p10": 123.6196519966888,
+        "synthetic_median": 150.43802147301946,
+        "synthetic_p90": 191.4339463530058,
+        "synthetic_n": 61,
+        "inside": true,
+        "gap_in_real_iqr": -0.13817509286478416
+      },
+      {
+        "metric": "tar_250",
+        "key": true,
+        "real_p10": 0.4678936803683877,
+        "real_median": 7.593231606895092,
+        "real_p90": 18.651118821396167,
+        "real_n": 64,
+        "synthetic_p10": 0.28935185185185186,
+        "synthetic_median": 2.4247685185185186,
+        "synthetic_p90": 10.023148148148147,
+        "synthetic_n": 61,
+        "inside": true,
+        "gap_in_real_iqr": -0.5456975209439763
+      },
+      {
+        "metric": "tbr_70",
+        "key": true,
+        "real_p10": 0.3431309548193065,
+        "real_median": 2.3680919306509893,
+        "real_p90": 5.783283101147088,
+        "real_n": 64,
+        "synthetic_p10": 0.0,
+        "synthetic_median": 0.35300925925925924,
+        "synthetic_p90": 3.1655092592592595,
+        "synthetic_n": 61,
+        "inside": true,
+        "gap_in_real_iqr": -0.812509142027474
+      },
+      {
+        "metric": "tdd",
+        "key": true,
+        "real_p10": 15.014502222222212,
+        "real_median": 37.254815277777766,
+        "real_p90": 69.49777722222221,
+        "real_n": 64,
+        "synthetic_p10": 11.620185416666654,
+        "synthetic_median": 28.861944444444422,
+        "synthetic_p90": 68.04666666666668,
+        "synthetic_n": 61,
+        "inside": true,
+        "gap_in_real_iqr": -0.3448430688398784
+      },
+      {
+        "metric": "tir_70_180",
+        "key": true,
+        "real_p10": 51.14771148249982,
+        "real_median": 66.48899410401398,
+        "real_p90": 87.80833751499051,
+        "real_n": 64,
+        "synthetic_p10": 47.64467592592593,
+        "synthetic_median": 78.06712962962963,
+        "synthetic_p90": 92.39004629629629,
+        "synthetic_n": 61,
+        "inside": true,
+        "gap_in_real_iqr": 0.4973503443955282
+      },
+      {
+        "metric": "autocorr_1h",
+        "key": false,
+        "real_p10": 0.549490706387185,
+        "real_median": 0.7296750554295137,
+        "real_p90": 0.8190108857211218,
+        "real_n": 64,
+        "synthetic_p10": 0.6765888270517632,
+        "synthetic_median": 0.7878330550591716,
+        "synthetic_p90": 0.8949888112256501,
+        "synthetic_n": 61,
+        "inside": true,
+        "gap_in_real_iqr": 0.471018266917932
+      },
+      {
+        "metric": "basal_share",
+        "key": false,
+        "real_p10": 34.65841672971855,
+        "real_median": 52.30679435183924,
+        "real_p90": 68.50998508767313,
+        "real_n": 64,
+        "synthetic_p10": 35.89500710422012,
+        "synthetic_median": 53.2623169107856,
+        "synthetic_p90": 68.1466266392795,
+        "synthetic_n": 61,
+        "inside": true,
+        "gap_in_real_iqr": 0.04414222345596606
+      },
+      {
+        "metric": "boluses_per_day",
+        "key": false,
+        "real_p10": 4.716666666666667,
+        "real_median": 8.633333333333333,
+        "real_p90": 15.826666666666668,
+        "real_n": 63,
+        "synthetic_p10": 3.533333333333333,
+        "synthetic_median": 5.6,
+        "synthetic_p90": 11.65,
+        "synthetic_n": 61,
+        "inside": true,
+        "gap_in_real_iqr": -0.4932249322493225
+      },
+      {
+        "metric": "tar_180",
+        "key": false,
+        "real_p10": 7.518140097170115,
+        "real_median": 29.408081272830053,
+        "real_p90": 45.365932802378424,
+        "real_n": 64,
+        "synthetic_p10": 6.232638888888889,
+        "synthetic_median": 20.52662037037037,
+        "synthetic_p90": 52.35532407407407,
+        "synthetic_n": 61,
+        "inside": true,
+        "gap_in_real_iqr": -0.3709955399928888
+      },
+      {
+        "metric": "tbr_54",
+        "key": false,
+        "real_p10": 0.019661441552705043,
+        "real_median": 0.33629706568520745,
+        "real_p90": 1.4556126939710448,
+        "real_n": 64,
+        "synthetic_p10": 0.0,
+        "synthetic_median": 0.0,
+        "synthetic_p90": 0.2199074074074074,
+        "synthetic_n": 61,
+        "inside": false,
+        "gap_in_real_iqr": -0.45096629715024295
+      }
+    ]
+  },
+  "variability": {
+    "n_people": 61,
+    "between_sd": 26.924443069709938,
+    "within_sd": 17.067776116551848,
+    "within_tar_sd": 5.746543038774843,
+    "lag1": 0.27063507469809855,
+    "lag7": 0.004129771947521048,
+    "block14": 0.34376365580167156
+  },
+  "hierarchy_ratios": {
+    "within_sd": 0.8075025403106139,
+    "between_sd": 1.053676611881489,
+    "within_tar_sd": 0.6796159960877522
+  },
+  "c2st": {
+    "representation": [
+      "mean_g",
+      "tbr70",
+      "tar250"
+    ],
+    "grouped_by_person": true,
+    "fold_auc": [
+      0.7258104225209489,
+      0.7453030617899694,
+      0.7693273760044332
+    ],
+    "mean_auc": 0.7468136201051173,
+    "warning": "Only a day-summary screen, not full raw-window/embedding qualification."
+  },
+  "duplicate_days": {
+    "closest_daily_rmse_mgdl": 7.430491843360709,
+    "median_person_closest_daily_rmse_mgdl": 23.294436195991363,
+    "pairs_under_5_mgdl_rmse": 0,
+    "pairs": 107970
+  },
+  "matched_prefix_tail_coverage": {
+    "curve": [
+      {
+        "prefix_pool_days": 10,
+        "sample_days_each": 10,
+        "median_ratio_to_floor": 1.5903754041969314,
+        "people": 61
+      },
+      {
+        "prefix_pool_days": 14,
+        "sample_days_each": 10,
+        "median_ratio_to_floor": 1.3637846930274617,
+        "people": 61
+      },
+      {
+        "prefix_pool_days": 21,
+        "sample_days_each": 10,
+        "median_ratio_to_floor": 1.4053105889024713,
+        "people": 61
+      },
+      {
+        "prefix_pool_days": 30,
+        "sample_days_each": 10,
+        "median_ratio_to_floor": 1.3949913689526006,
+        "people": 61
+      }
+    ],
+    "warning": "Equal sample sizes; no confidence bounds or useful-day ceiling inferred."
+  },
+  "selection": {
+    "selected": [
+      {
+        "pair_index": 0,
+        "profile_index": 0,
+        "body_index": 1,
+        "clinical_profile": "ReplaceBG:65",
+        "body_template": "Patient_2",
+        "grid": 24,
+        "axes": [
+          0.5,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 11,
+        "objective": 1.309386951625049,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.006411020199784012
+      },
+      {
+        "pair_index": 1,
+        "profile_index": 1,
+        "body_index": 15,
+        "clinical_profile": "ReplaceBG:288",
+        "body_template": "Patient_16",
+        "grid": 24,
+        "axes": [
+          0.5,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 12,
+        "objective": 2.5889828632111014,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.08329969923554259
+      },
+      {
+        "pair_index": 2,
+        "profile_index": 2,
+        "body_index": 8,
+        "clinical_profile": "ReplaceBG:69",
+        "body_template": "Patient_9",
+        "grid": 24,
+        "axes": [
+          0.5,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 18,
+        "objective": 1.061054943337938,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.10398218181355712
+      },
+      {
+        "pair_index": 3,
+        "profile_index": 3,
+        "body_index": 13,
+        "clinical_profile": "PEDAP:9",
+        "body_template": "Patient_14",
+        "grid": 3,
+        "axes": [
+          0.125,
+          0.6,
+          0.4
+        ],
+        "feasible_candidates": 27,
+        "objective": 1.9963623317276813,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.09813180110797104
+      },
+      {
+        "pair_index": 4,
+        "profile_index": 4,
+        "body_index": 14,
+        "clinical_profile": "Loop:666",
+        "body_template": "Patient_15",
+        "grid": 24,
+        "axes": [
+          0.5,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 18,
+        "objective": 0.2798626666714659,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.08054119837052715
+      },
+      {
+        "pair_index": 9,
+        "profile_index": 9,
+        "body_index": 6,
+        "clinical_profile": "ReplaceBG:156",
+        "body_template": "Patient_7",
+        "grid": 25,
+        "axes": [
+          0.5,
+          1.0,
+          0.6
+        ],
+        "feasible_candidates": 28,
+        "objective": 0.4406372971799481,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.02057009111223751
+      },
+      {
+        "pair_index": 10,
+        "profile_index": 10,
+        "body_index": 11,
+        "clinical_profile": "ReplaceBG:60",
+        "body_template": "Patient_12",
+        "grid": 21,
+        "axes": [
+          0.5,
+          0.6,
+          0.4
+        ],
+        "feasible_candidates": 9,
+        "objective": 0.5878216009325227,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.03804664355608578
+      },
+      {
+        "pair_index": 11,
+        "profile_index": 11,
+        "body_index": 0,
+        "clinical_profile": "ReplaceBG:274",
+        "body_template": "Patient_1",
+        "grid": 8,
+        "axes": [
+          0.125,
+          1.0,
+          1.0
+        ],
+        "feasible_candidates": 27,
+        "objective": 2.336487795954837,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.04394981054108804
+      },
+      {
+        "pair_index": 12,
+        "profile_index": 12,
+        "body_index": 17,
+        "clinical_profile": "PEDAP:103",
+        "body_template": "Patient_18",
+        "grid": 8,
+        "axes": [
+          0.125,
+          1.0,
+          1.0
+        ],
+        "feasible_candidates": 27,
+        "objective": 1.560316993399665,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.18878230412639474
+      },
+      {
+        "pair_index": 13,
+        "profile_index": 13,
+        "body_index": 10,
+        "clinical_profile": "ReplaceBG:3",
+        "body_template": "Patient_11",
+        "grid": 35,
+        "axes": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "feasible_candidates": 27,
+        "objective": 4.012179420408864,
+        "near_ties_within_0_1": 7,
+        "runner_up_gap": 0.021156316168760902
+      },
+      {
+        "pair_index": 17,
+        "profile_index": 1,
+        "body_index": 16,
+        "clinical_profile": "ReplaceBG:288",
+        "body_template": "Patient_17",
+        "grid": 5,
+        "axes": [
+          0.125,
+          0.6,
+          1.0
+        ],
+        "feasible_candidates": 4,
+        "objective": 2.3589528170767173,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.5426589265043407
+      },
+      {
+        "pair_index": 19,
+        "profile_index": 3,
+        "body_index": 7,
+        "clinical_profile": "PEDAP:9",
+        "body_template": "Patient_8",
+        "grid": 12,
+        "axes": [
+          0.25,
+          0.6,
+          0.4
+        ],
+        "feasible_candidates": 27,
+        "objective": 2.7352626042678176,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.025905436827927897
+      },
+      {
+        "pair_index": 20,
+        "profile_index": 4,
+        "body_index": 1,
+        "clinical_profile": "Loop:666",
+        "body_template": "Patient_2",
+        "grid": 24,
+        "axes": [
+          0.5,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 18,
+        "objective": 0.3582274641464127,
+        "near_ties_within_0_1": 5,
+        "runner_up_gap": 0.004323355550117813
+      },
+      {
+        "pair_index": 22,
+        "profile_index": 6,
+        "body_index": 8,
+        "clinical_profile": "ReplaceBG:241",
+        "body_template": "Patient_9",
+        "grid": 24,
+        "axes": [
+          0.5,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 16,
+        "objective": 0.707264530719341,
+        "near_ties_within_0_1": 4,
+        "runner_up_gap": 0.04147317401040429
+      },
+      {
+        "pair_index": 23,
+        "profile_index": 7,
+        "body_index": 13,
+        "clinical_profile": "Loop:255",
+        "body_template": "Patient_14",
+        "grid": 23,
+        "axes": [
+          0.5,
+          0.6,
+          1.0
+        ],
+        "feasible_candidates": 11,
+        "objective": 2.472246255006123,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.07527002146889039
+      },
+      {
+        "pair_index": 24,
+        "profile_index": 8,
+        "body_index": 14,
+        "clinical_profile": "Loop:76",
+        "body_template": "Patient_15",
+        "grid": 2,
+        "axes": [
+          0.125,
+          0.4,
+          1.0
+        ],
+        "feasible_candidates": 18,
+        "objective": 1.0381638586222102,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.02672340310885013
+      },
+      {
+        "pair_index": 25,
+        "profile_index": 9,
+        "body_index": 19,
+        "clinical_profile": "ReplaceBG:156",
+        "body_template": "Patient_20",
+        "grid": 35,
+        "axes": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "feasible_candidates": 19,
+        "objective": 0.23822501616085753,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.06106488677189556
+      },
+      {
+        "pair_index": 26,
+        "profile_index": 10,
+        "body_index": 5,
+        "clinical_profile": "ReplaceBG:60",
+        "body_template": "Patient_6",
+        "grid": 28,
+        "axes": [
+          1.0,
+          0.4,
+          0.6
+        ],
+        "feasible_candidates": 9,
+        "objective": 0.5351786685137848,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.06295181625651425
+      },
+      {
+        "pair_index": 28,
+        "profile_index": 12,
+        "body_index": 18,
+        "clinical_profile": "PEDAP:103",
+        "body_template": "Patient_19",
+        "grid": 14,
+        "axes": [
+          0.25,
+          0.6,
+          1.0
+        ],
+        "feasible_candidates": 26,
+        "objective": 1.169309206746628,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.1184579526952505
+      },
+      {
+        "pair_index": 29,
+        "profile_index": 13,
+        "body_index": 6,
+        "clinical_profile": "ReplaceBG:3",
+        "body_template": "Patient_7",
+        "grid": 17,
+        "axes": [
+          0.25,
+          1.0,
+          1.0
+        ],
+        "feasible_candidates": 18,
+        "objective": 5.364161035192984,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.032782439273995045
+      },
+      {
+        "pair_index": 30,
+        "profile_index": 14,
+        "body_index": 11,
+        "clinical_profile": "ReplaceBG:273",
+        "body_template": "Patient_12",
+        "grid": 5,
+        "axes": [
+          0.125,
+          0.6,
+          1.0
+        ],
+        "feasible_candidates": 27,
+        "objective": 2.0732588336873006,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.042210579659369696
+      },
+      {
+        "pair_index": 31,
+        "profile_index": 15,
+        "body_index": 0,
+        "clinical_profile": "Loop:388",
+        "body_template": "Patient_1",
+        "grid": 32,
+        "axes": [
+          1.0,
+          0.6,
+          1.0
+        ],
+        "feasible_candidates": 9,
+        "objective": 0.5180100470788443,
+        "near_ties_within_0_1": 5,
+        "runner_up_gap": 0.00088762753842897
+      },
+      {
+        "pair_index": 34,
+        "profile_index": 2,
+        "body_index": 5,
+        "clinical_profile": "ReplaceBG:69",
+        "body_template": "Patient_6",
+        "grid": 33,
+        "axes": [
+          1.0,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 9,
+        "objective": 0.5700628672729913,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.11919328751007519
+      },
+      {
+        "pair_index": 35,
+        "profile_index": 3,
+        "body_index": 3,
+        "clinical_profile": "PEDAP:9",
+        "body_template": "Patient_4",
+        "grid": 0,
+        "axes": [
+          0.125,
+          0.4,
+          0.4
+        ],
+        "feasible_candidates": 25,
+        "objective": 2.6523185772763447,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.23906128676493488
+      },
+      {
+        "pair_index": 36,
+        "profile_index": 4,
+        "body_index": 18,
+        "clinical_profile": "Loop:666",
+        "body_template": "Patient_19",
+        "grid": 23,
+        "axes": [
+          0.5,
+          0.6,
+          1.0
+        ],
+        "feasible_candidates": 11,
+        "objective": 0.31387165974581094,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.00015612232256101422
+      },
+      {
+        "pair_index": 37,
+        "profile_index": 5,
+        "body_index": 6,
+        "clinical_profile": "ReplaceBG:26",
+        "body_template": "Patient_7",
+        "grid": 12,
+        "axes": [
+          0.25,
+          0.6,
+          0.4
+        ],
+        "feasible_candidates": 19,
+        "objective": 2.0749057522517433,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.023190687282824918
+      },
+      {
+        "pair_index": 38,
+        "profile_index": 6,
+        "body_index": 11,
+        "clinical_profile": "ReplaceBG:241",
+        "body_template": "Patient_12",
+        "grid": 24,
+        "axes": [
+          0.5,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 26,
+        "objective": 0.974945879475706,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.12405384071271319
+      },
+      {
+        "pair_index": 39,
+        "profile_index": 7,
+        "body_index": 0,
+        "clinical_profile": "Loop:255",
+        "body_template": "Patient_1",
+        "grid": 18,
+        "axes": [
+          0.5,
+          0.4,
+          0.4
+        ],
+        "feasible_candidates": 9,
+        "objective": 2.91437483998312,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.0995565151972837
+      },
+      {
+        "pair_index": 40,
+        "profile_index": 8,
+        "body_index": 17,
+        "clinical_profile": "Loop:76",
+        "body_template": "Patient_18",
+        "grid": 2,
+        "axes": [
+          0.125,
+          0.4,
+          1.0
+        ],
+        "feasible_candidates": 18,
+        "objective": 1.7874550038478594,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.4168516359634271
+      },
+      {
+        "pair_index": 41,
+        "profile_index": 9,
+        "body_index": 10,
+        "clinical_profile": "ReplaceBG:156",
+        "body_template": "Patient_11",
+        "grid": 24,
+        "axes": [
+          0.5,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 32,
+        "objective": 0.5202596384404896,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.06557292393228997
+      },
+      {
+        "pair_index": 43,
+        "profile_index": 11,
+        "body_index": 12,
+        "clinical_profile": "ReplaceBG:274",
+        "body_template": "Patient_13",
+        "grid": 11,
+        "axes": [
+          0.25,
+          0.4,
+          1.0
+        ],
+        "feasible_candidates": 17,
+        "objective": 2.6450386117355573,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.09184682053394244
+      },
+      {
+        "pair_index": 44,
+        "profile_index": 12,
+        "body_index": 4,
+        "clinical_profile": "PEDAP:103",
+        "body_template": "Patient_5",
+        "grid": 26,
+        "axes": [
+          0.5,
+          1.0,
+          1.0
+        ],
+        "feasible_candidates": 18,
+        "objective": 1.572316475741081,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.03926452207420317
+      },
+      {
+        "pair_index": 45,
+        "profile_index": 13,
+        "body_index": 16,
+        "clinical_profile": "ReplaceBG:3",
+        "body_template": "Patient_17",
+        "grid": 22,
+        "axes": [
+          0.5,
+          0.6,
+          0.6
+        ],
+        "feasible_candidates": 18,
+        "objective": 3.982936955146318,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.05690717640811194
+      },
+      {
+        "pair_index": 46,
+        "profile_index": 14,
+        "body_index": 2,
+        "clinical_profile": "ReplaceBG:273",
+        "body_template": "Patient_3",
+        "grid": 2,
+        "axes": [
+          0.125,
+          0.4,
+          1.0
+        ],
+        "feasible_candidates": 26,
+        "objective": 0.8089810012277777,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.07062317899302306
+      },
+      {
+        "pair_index": 48,
+        "profile_index": 0,
+        "body_index": 18,
+        "clinical_profile": "ReplaceBG:65",
+        "body_template": "Patient_19",
+        "grid": 29,
+        "axes": [
+          1.0,
+          0.4,
+          1.0
+        ],
+        "feasible_candidates": 1,
+        "objective": 1.5585956235244554,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": null
+      },
+      {
+        "pair_index": 53,
+        "profile_index": 5,
+        "body_index": 10,
+        "clinical_profile": "ReplaceBG:26",
+        "body_template": "Patient_11",
+        "grid": 24,
+        "axes": [
+          0.5,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 18,
+        "objective": 1.6763469740917778,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.0052598507872236855
+      },
+      {
+        "pair_index": 54,
+        "profile_index": 6,
+        "body_index": 9,
+        "clinical_profile": "ReplaceBG:241",
+        "body_template": "Patient_10",
+        "grid": 34,
+        "axes": [
+          1.0,
+          1.0,
+          0.6
+        ],
+        "feasible_candidates": 14,
+        "objective": 0.569601119718647,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.05542798583403008
+      },
+      {
+        "pair_index": 56,
+        "profile_index": 8,
+        "body_index": 4,
+        "clinical_profile": "Loop:76",
+        "body_template": "Patient_5",
+        "grid": 11,
+        "axes": [
+          0.25,
+          0.4,
+          1.0
+        ],
+        "feasible_candidates": 14,
+        "objective": 0.8617472412568417,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.8195501440546056
+      },
+      {
+        "pair_index": 57,
+        "profile_index": 9,
+        "body_index": 16,
+        "clinical_profile": "ReplaceBG:156",
+        "body_template": "Patient_17",
+        "grid": 25,
+        "axes": [
+          0.5,
+          1.0,
+          0.6
+        ],
+        "feasible_candidates": 34,
+        "objective": 0.2895819863366183,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.021669974189566177
+      },
+      {
+        "pair_index": 59,
+        "profile_index": 11,
+        "body_index": 7,
+        "clinical_profile": "ReplaceBG:274",
+        "body_template": "Patient_8",
+        "grid": 20,
+        "axes": [
+          0.5,
+          0.4,
+          1.0
+        ],
+        "feasible_candidates": 18,
+        "objective": 3.094208949361158,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.03914582790149712
+      },
+      {
+        "pair_index": 60,
+        "profile_index": 12,
+        "body_index": 1,
+        "clinical_profile": "PEDAP:103",
+        "body_template": "Patient_2",
+        "grid": 15,
+        "axes": [
+          0.25,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 18,
+        "objective": 2.396703305503579,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.16432641722466323
+      },
+      {
+        "pair_index": 62,
+        "profile_index": 14,
+        "body_index": 8,
+        "clinical_profile": "ReplaceBG:273",
+        "body_template": "Patient_9",
+        "grid": 10,
+        "axes": [
+          0.25,
+          0.4,
+          0.6
+        ],
+        "feasible_candidates": 21,
+        "objective": 2.359497303742547,
+        "near_ties_within_0_1": 5,
+        "runner_up_gap": 0.008907813047381197
+      },
+      {
+        "pair_index": 66,
+        "profile_index": 2,
+        "body_index": 9,
+        "clinical_profile": "ReplaceBG:69",
+        "body_template": "Patient_10",
+        "grid": 33,
+        "axes": [
+          1.0,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 9,
+        "objective": 0.36630766652417457,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.07711132899102047
+      },
+      {
+        "pair_index": 67,
+        "profile_index": 3,
+        "body_index": 12,
+        "clinical_profile": "PEDAP:9",
+        "body_template": "Patient_13",
+        "grid": 8,
+        "axes": [
+          0.125,
+          1.0,
+          1.0
+        ],
+        "feasible_candidates": 20,
+        "objective": 1.6726573740119397,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.14898314519789047
+      },
+      {
+        "pair_index": 68,
+        "profile_index": 4,
+        "body_index": 4,
+        "clinical_profile": "Loop:666",
+        "body_template": "Patient_5",
+        "grid": 29,
+        "axes": [
+          1.0,
+          0.4,
+          1.0
+        ],
+        "feasible_candidates": 18,
+        "objective": 0.35088310639651166,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.06314542968099562
+      },
+      {
+        "pair_index": 69,
+        "profile_index": 5,
+        "body_index": 16,
+        "clinical_profile": "ReplaceBG:26",
+        "body_template": "Patient_17",
+        "grid": 24,
+        "axes": [
+          0.5,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 18,
+        "objective": 1.5897098581088631,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.032966394334057014
+      },
+      {
+        "pair_index": 70,
+        "profile_index": 6,
+        "body_index": 2,
+        "clinical_profile": "ReplaceBG:241",
+        "body_template": "Patient_3",
+        "grid": 13,
+        "axes": [
+          0.25,
+          0.6,
+          0.6
+        ],
+        "feasible_candidates": 27,
+        "objective": 0.37462978797250823,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.1003224313178831
+      },
+      {
+        "pair_index": 71,
+        "profile_index": 7,
+        "body_index": 7,
+        "clinical_profile": "Loop:255",
+        "body_template": "Patient_8",
+        "grid": 24,
+        "axes": [
+          0.5,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 18,
+        "objective": 2.2847109624695565,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.058424154545880125
+      },
+      {
+        "pair_index": 72,
+        "profile_index": 8,
+        "body_index": 1,
+        "clinical_profile": "Loop:76",
+        "body_template": "Patient_2",
+        "grid": 17,
+        "axes": [
+          0.25,
+          1.0,
+          1.0
+        ],
+        "feasible_candidates": 20,
+        "objective": 1.744361172431262,
+        "near_ties_within_0_1": 4,
+        "runner_up_gap": 0.066286075585126
+      },
+      {
+        "pair_index": 76,
+        "profile_index": 12,
+        "body_index": 14,
+        "clinical_profile": "PEDAP:103",
+        "body_template": "Patient_15",
+        "grid": 15,
+        "axes": [
+          0.25,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 25,
+        "objective": 2.335875135303579,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.19395852635921607
+      },
+      {
+        "pair_index": 77,
+        "profile_index": 13,
+        "body_index": 19,
+        "clinical_profile": "ReplaceBG:3",
+        "body_template": "Patient_20",
+        "grid": 34,
+        "axes": [
+          1.0,
+          1.0,
+          0.6
+        ],
+        "feasible_candidates": 14,
+        "objective": 4.217876034977908,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.063931166437734
+      },
+      {
+        "pair_index": 78,
+        "profile_index": 14,
+        "body_index": 5,
+        "clinical_profile": "ReplaceBG:273",
+        "body_template": "Patient_6",
+        "grid": 23,
+        "axes": [
+          0.5,
+          0.6,
+          1.0
+        ],
+        "feasible_candidates": 18,
+        "objective": 1.6756560922160877,
+        "near_ties_within_0_1": 5,
+        "runner_up_gap": 0.04653479451437148
+      },
+      {
+        "pair_index": 82,
+        "profile_index": 2,
+        "body_index": 14,
+        "clinical_profile": "ReplaceBG:69",
+        "body_template": "Patient_15",
+        "grid": 24,
+        "axes": [
+          0.5,
+          1.0,
+          0.4
+        ],
+        "feasible_candidates": 15,
+        "objective": 0.6688125437705291,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.12118822315577604
+      },
+      {
+        "pair_index": 84,
+        "profile_index": 4,
+        "body_index": 5,
+        "clinical_profile": "Loop:666",
+        "body_template": "Patient_6",
+        "grid": 34,
+        "axes": [
+          1.0,
+          1.0,
+          0.6
+        ],
+        "feasible_candidates": 17,
+        "objective": 0.2490146852974121,
+        "near_ties_within_0_1": 4,
+        "runner_up_gap": 0.01259562291843519
+      },
+      {
+        "pair_index": 85,
+        "profile_index": 5,
+        "body_index": 3,
+        "clinical_profile": "ReplaceBG:26",
+        "body_template": "Patient_4",
+        "grid": 11,
+        "axes": [
+          0.25,
+          0.4,
+          1.0
+        ],
+        "feasible_candidates": 17,
+        "objective": 1.0373138270454605,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.054345022650811536
+      },
+      {
+        "pair_index": 88,
+        "profile_index": 8,
+        "body_index": 11,
+        "clinical_profile": "Loop:76",
+        "body_template": "Patient_12",
+        "grid": 7,
+        "axes": [
+          0.125,
+          1.0,
+          0.6
+        ],
+        "feasible_candidates": 15,
+        "objective": 0.827268654587293,
+        "near_ties_within_0_1": 1,
+        "runner_up_gap": 0.337969502501272
+      },
+      {
+        "pair_index": 89,
+        "profile_index": 9,
+        "body_index": 0,
+        "clinical_profile": "ReplaceBG:156",
+        "body_template": "Patient_1",
+        "grid": 25,
+        "axes": [
+          0.5,
+          1.0,
+          0.6
+        ],
+        "feasible_candidates": 26,
+        "objective": 0.8944994067398847,
+        "near_ties_within_0_1": 5,
+        "runner_up_gap": 0.012653363724689393
+      },
+      {
+        "pair_index": 91,
+        "profile_index": 11,
+        "body_index": 10,
+        "clinical_profile": "ReplaceBG:274",
+        "body_template": "Patient_11",
+        "grid": 2,
+        "axes": [
+          0.125,
+          0.4,
+          1.0
+        ],
+        "feasible_candidates": 18,
+        "objective": 1.913010825845047,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.02338894308748163
+      },
+      {
+        "pair_index": 93,
+        "profile_index": 13,
+        "body_index": 12,
+        "clinical_profile": "ReplaceBG:3",
+        "body_template": "Patient_13",
+        "grid": 20,
+        "axes": [
+          0.5,
+          0.4,
+          1.0
+        ],
+        "feasible_candidates": 10,
+        "objective": 5.438989914369424,
+        "near_ties_within_0_1": 4,
+        "runner_up_gap": 0.0017462686388221016
+      },
+      {
+        "pair_index": 94,
+        "profile_index": 14,
+        "body_index": 4,
+        "clinical_profile": "ReplaceBG:273",
+        "body_template": "Patient_5",
+        "grid": 23,
+        "axes": [
+          0.5,
+          0.6,
+          1.0
+        ],
+        "feasible_candidates": 15,
+        "objective": 0.8715004830988419,
+        "near_ties_within_0_1": 2,
+        "runner_up_gap": 0.055216740189769076
+      },
+      {
+        "pair_index": 95,
+        "profile_index": 15,
+        "body_index": 16,
+        "clinical_profile": "Loop:388",
+        "body_template": "Patient_17",
+        "grid": 29,
+        "axes": [
+          1.0,
+          0.4,
+          1.0
+        ],
+        "feasible_candidates": 5,
+        "objective": 0.7412689113796526,
+        "near_ties_within_0_1": 3,
+        "runner_up_gap": 0.03190077900608179
+      }
+    ],
+    "seed": 20273375,
+    "days": 60,
+    "profile_counts": {
+      "0": 2,
+      "1": 2,
+      "2": 4,
+      "3": 4,
+      "4": 5,
+      "9": 5,
+      "10": 2,
+      "11": 4,
+      "12": 5,
+      "13": 5,
+      "6": 4,
+      "7": 3,
+      "8": 5,
+      "14": 5,
+      "15": 2,
+      "5": 4
+    },
+    "mixture_weights": [
+      {
+        "id": "joint_000",
+        "profile_index": 0,
+        "weight_for_equal_profile_mixture": 0.03125
+      },
+      {
+        "id": "joint_001",
+        "profile_index": 1,
+        "weight_for_equal_profile_mixture": 0.03125
+      },
+      {
+        "id": "joint_002",
+        "profile_index": 2,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_003",
+        "profile_index": 3,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_004",
+        "profile_index": 4,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_009",
+        "profile_index": 9,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_010",
+        "profile_index": 10,
+        "weight_for_equal_profile_mixture": 0.03125
+      },
+      {
+        "id": "joint_011",
+        "profile_index": 11,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_012",
+        "profile_index": 12,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_013",
+        "profile_index": 13,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_017",
+        "profile_index": 1,
+        "weight_for_equal_profile_mixture": 0.03125
+      },
+      {
+        "id": "joint_019",
+        "profile_index": 3,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_020",
+        "profile_index": 4,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_022",
+        "profile_index": 6,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_023",
+        "profile_index": 7,
+        "weight_for_equal_profile_mixture": 0.020833333333333332
+      },
+      {
+        "id": "joint_024",
+        "profile_index": 8,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_025",
+        "profile_index": 9,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_026",
+        "profile_index": 10,
+        "weight_for_equal_profile_mixture": 0.03125
+      },
+      {
+        "id": "joint_028",
+        "profile_index": 12,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_029",
+        "profile_index": 13,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_030",
+        "profile_index": 14,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_031",
+        "profile_index": 15,
+        "weight_for_equal_profile_mixture": 0.03125
+      },
+      {
+        "id": "joint_034",
+        "profile_index": 2,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_035",
+        "profile_index": 3,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_036",
+        "profile_index": 4,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_037",
+        "profile_index": 5,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_038",
+        "profile_index": 6,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_039",
+        "profile_index": 7,
+        "weight_for_equal_profile_mixture": 0.020833333333333332
+      },
+      {
+        "id": "joint_040",
+        "profile_index": 8,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_041",
+        "profile_index": 9,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_043",
+        "profile_index": 11,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_044",
+        "profile_index": 12,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_045",
+        "profile_index": 13,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_046",
+        "profile_index": 14,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_048",
+        "profile_index": 0,
+        "weight_for_equal_profile_mixture": 0.03125
+      },
+      {
+        "id": "joint_053",
+        "profile_index": 5,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_054",
+        "profile_index": 6,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_056",
+        "profile_index": 8,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_057",
+        "profile_index": 9,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_059",
+        "profile_index": 11,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_060",
+        "profile_index": 12,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_062",
+        "profile_index": 14,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_066",
+        "profile_index": 2,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_067",
+        "profile_index": 3,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_068",
+        "profile_index": 4,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_069",
+        "profile_index": 5,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_070",
+        "profile_index": 6,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_071",
+        "profile_index": 7,
+        "weight_for_equal_profile_mixture": 0.020833333333333332
+      },
+      {
+        "id": "joint_072",
+        "profile_index": 8,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_076",
+        "profile_index": 12,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_077",
+        "profile_index": 13,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_078",
+        "profile_index": 14,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_082",
+        "profile_index": 2,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_084",
+        "profile_index": 4,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_085",
+        "profile_index": 5,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_088",
+        "profile_index": 8,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_089",
+        "profile_index": 9,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_091",
+        "profile_index": 11,
+        "weight_for_equal_profile_mixture": 0.015625
+      },
+      {
+        "id": "joint_093",
+        "profile_index": 13,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_094",
+        "profile_index": 14,
+        "weight_for_equal_profile_mixture": 0.0125
+      },
+      {
+        "id": "joint_095",
+        "profile_index": 15,
+        "weight_for_equal_profile_mixture": 0.03125
+      }
+    ],
+    "rule": "Pass both prior calendars and predeclared stress; no marginal-metric selection",
+    "scope": "Same 16 clinical sources; rejection may alter support; weights preserve equal-source mixture only for future controlled arms"
+  },
+  "insulin_challenge": {
+    "pulse_u": 0.25,
+    "glucose_drop_per_u": [
+      15.683311785543935,
+      14.769671635929512,
+      16.3337921146412,
+      111.00795052829898,
+      24.681149209734713,
+      23.584054282147065,
+      31.634272655492623,
+      9.668450559243752,
+      360.3639999999999,
+      26.13812401142667,
+      125.93665772471905,
+      49.885001002363936,
+      21.54521389189256,
+      34.764430632580456,
+      64.31356129924882,
+      30.437106053920388,
+      50.69319154568683,
+      34.032780430293315,
+      150.35706627459615,
+      13.738569970179583,
+      19.174074084005042,
+      14.618246444510817,
+      15.938515642509287,
+      314.55048030899945,
+      89.59927963377288,
+      32.9142239389239,
+      35.324923550620156,
+      66.45539822055167,
+      131.85568993594984,
+      35.5753093939868,
+      35.73377449627378,
+      125.36214280689916,
+      56.932516242091424,
+      114.78554027136778,
+      49.16186019378648,
+      49.49461985735809,
+      24.540369211483437,
+      89.23474024099266,
+      83.80951376022381,
+      12.20835365748502,
+      47.45661629143109,
+      23.807097995556774,
+      11.467832630252815,
+      129.2521826392815,
+      53.60294459112305,
+      113.90968283787441,
+      113.73029344393206,
+      34.21144189203471,
+      20.127511703797836,
+      65.76389854238073,
+      33.32933817829684,
+      18.567140234264855,
+      12.502453918576066,
+      31.426493815568506,
+      114.06160519840864,
+      35.95096776258714,
+      18.60725315271202,
+      43.31975131710914,
+      25.64294260633011,
+      32.27828895582218,
+      31.719146556634428
+    ],
+    "policy_scale_guardrail_g_u": [
+      10,
+      150
+    ],
+    "guardrail_count": 4,
+    "numerically_valid": 60,
+    "insulin_direction_pass": 61,
+    "people": 61
+  },
+  "third_calendar_accepted": 56,
+  "tested_records": 61,
+  "nominal_rows_passing_all_three_calendars": 2903040,
+  "decision": "Numerical survival is not realism, independent body count or demonstrated forecasting utility",
+  "audit_status": "New event/noise calendar; same reused 64-person development reference"
+}

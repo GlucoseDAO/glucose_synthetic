@@ -1,0 +1,253 @@
+{
+  "model": "experimental Hovorka-Deichmann patient generator",
+  "upstream_repository": "https://github.com/federicomarra/dtu-mt-patient-generator",
+  "upstream_commit": "f8dd6820b31523da115779b057e6da46331c2be5",
+  "license": "MIT text in README; evaluated checkout has no separate LICENSE file",
+  "validation_status": "Upstream explicitly states that it has not been validated against real T1D data",
+  "experiment": {
+    "accepted_patients_per_cohort": 6,
+    "days_per_patient": 14,
+    "cohort_seeds": [
+      7,
+      29
+    ],
+    "generated_five_minute_rows": 48384,
+    "seconds": 469.2,
+    "seconds_per_cohort": [
+      257.8,
+      209.4
+    ],
+    "upstream_defaults_preserved": true
+  },
+  "prior_geometry": {
+    "draws": 500,
+    "numeric_parameters": 45,
+    "varying_parameters": 25,
+    "varying_parameter_names": [
+      "Ag",
+      "BW",
+      "EGP0",
+      "F01",
+      "SI1",
+      "SI2",
+      "SI3",
+      "VG",
+      "VI",
+      "age_years",
+      "dawn_amp",
+      "eth_b",
+      "eth_q1",
+      "eth_q2",
+      "eth_q3l",
+      "eth_q4l",
+      "glycemic_target_offset_mmol",
+      "k12",
+      "ka1",
+      "ka2",
+      "ka3",
+      "ke",
+      "tauG",
+      "tauI",
+      "therapy_mult"
+    ],
+    "matrix_rank": 25,
+    "participation_ratio": 23.832041755401395,
+    "components_for_90_percent_variance": 22,
+    "components_for_95_percent_variance": 24,
+    "nearest_neighbor_distance": {
+      "p10": 3.849435780636648,
+      "median": 4.497469538922945,
+      "p90": 5.179000871972552
+    },
+    "warning": "These are nominal prior draws. No real-data posterior or output-space equivalence test qualifies them as distinct patients."
+  },
+  "acceptance": [
+    {
+      "sampled_patients": 8,
+      "accepted_patients": 6,
+      "rejected_patients": 2,
+      "rejected_initial_glucose": 0,
+      "rejected_instability": 1,
+      "rejected_quality_hypo": 0,
+      "rejected_quality_hyper": 1,
+      "rejection_rate_percent": 25.0
+    },
+    {
+      "sampled_patients": 13,
+      "accepted_patients": 6,
+      "rejected_patients": 7,
+      "rejected_initial_glucose": 0,
+      "rejected_instability": 0,
+      "rejected_quality_hypo": 0,
+      "rejected_quality_hyper": 7,
+      "rejection_rate_percent": 53.846
+    }
+  ],
+  "realism_gate_first_cohort": {
+    "passed": false,
+    "n_people": 6,
+    "metrics": [
+      {
+        "metric": "mean_glucose",
+        "synthetic_p10": 164.1239590940525,
+        "synthetic_median": 178.9652635693563,
+        "synthetic_p90": 184.91495770458826,
+        "real_p10": 123.23253438066835,
+        "real_p90": 176.61459990406436,
+        "inside": false
+      },
+      {
+        "metric": "cv",
+        "synthetic_p10": 25.860691419369697,
+        "synthetic_median": 29.735058829817444,
+        "synthetic_p90": 35.967942089891025,
+        "real_p10": 30.21124306885011,
+        "real_p90": 42.951796386604634,
+        "inside": false
+      },
+      {
+        "metric": "tir_70_180",
+        "synthetic_p10": 47.37103174603175,
+        "synthetic_median": 51.58730158730159,
+        "synthetic_p90": 65.17857142857143,
+        "real_p10": 56.94937616217403,
+        "real_p90": 84.81260533581404,
+        "inside": false
+      },
+      {
+        "metric": "tbr_70",
+        "synthetic_p10": 0.01240079365079365,
+        "synthetic_median": 1.066468253968254,
+        "synthetic_p90": 2.418154761904762,
+        "real_p10": 0.7263232068458452,
+        "real_p90": 6.3591555526316546,
+        "inside": true
+      },
+      {
+        "metric": "tar_250",
+        "synthetic_p10": 4.241071428571429,
+        "synthetic_median": 9.188988095238095,
+        "synthetic_p90": 15.079365079365079,
+        "real_p10": 1.0672344677803194,
+        "real_p90": 15.567007960254603,
+        "inside": true
+      },
+      {
+        "metric": "mean_abs_step",
+        "synthetic_p10": 12.756141445816702,
+        "synthetic_median": 12.84383174709228,
+        "synthetic_p90": 13.269905016466563,
+        "real_p10": 2.9289383946272074,
+        "real_p90": 5.4415554164415285,
+        "inside": false
+      },
+      {
+        "metric": "carbs_per_day",
+        "synthetic_p10": 255.71428571428572,
+        "synthetic_median": 262.92857142857144,
+        "synthetic_p90": 270.82142857142856,
+        "real_p10": 36.59391514720547,
+        "real_p90": 184.9145445016437,
+        "inside": false
+      },
+      {
+        "metric": "tdd",
+        "synthetic_p10": 9.025629914204234,
+        "synthetic_median": 17.9141286781623,
+        "synthetic_p90": 21.81589584870421,
+        "real_p10": 15.88029804903255,
+        "real_p90": 77.28841810680112,
+        "inside": true
+      },
+      {
+        "metric": "meal_rise",
+        "synthetic_p10": 79.23649612736449,
+        "synthetic_median": 113.66402247450785,
+        "synthetic_p90": 143.29114510233717,
+        "real_p10": 28.0,
+        "real_p90": 63.0,
+        "inside": false
+      }
+    ]
+  },
+  "variability_first_cohort": {
+    "n_people": 6,
+    "between_sd": 13.135559515297556,
+    "between_vs_21": 0.6251145812924788,
+    "within_sd": 21.21969045799048,
+    "within_vs_real": 1.0147832781780008,
+    "within_tar_sd": 9.28435070412852,
+    "within_tar_vs_real": 1.263249027447061,
+    "lag1": 0.20081456136082296,
+    "lag7": -0.09044084952573359,
+    "lag28": NaN,
+    "block14": NaN,
+    "tbr_median": 1.066468253968254,
+    "tar_median": 9.188988095238097,
+    "within_sd_loop": NaN,
+    "within_sd_injections": 21.21969045799048,
+    "lag1_loop": NaN,
+    "lag1_injections": 0.20081456136082296
+  },
+  "short_horizon_saturation": {
+    "useful_days": null,
+    "curve": [
+      {
+        "days": 3,
+        "ratio_to_floor": 1.3450801840944562,
+        "n_people": 6
+      },
+      {
+        "days": 7,
+        "ratio_to_floor": 0.7099852705247469,
+        "n_people": 6
+      },
+      {
+        "days": 10,
+        "ratio_to_floor": 0.48029964235787137,
+        "n_people": 6
+      }
+    ]
+  },
+  "independent_cohort_distance": {
+    "first_days": 84,
+    "second_days": 84,
+    "ratio_to_first_cohort_sampling_floor": 2.4172646941995932,
+    "interpretation": "This compares independently sampled patients and calendars. It is a replication-distance check, not a same-body second-calendar test."
+  },
+  "duplicates_first_cohort": {
+    "closest_daily_rmse_mgdl": 25.84343602324135,
+    "median_person_closest_daily_rmse_mgdl": 40.386419833372884,
+    "pairs_under_5_mgdl_rmse": 0,
+    "pairs": 546
+  },
+  "capacity_prediction": {
+    "target_rows": 132772529,
+    "tested_people_per_cohort": 6,
+    "tested_days_per_person": 14,
+    "longitudinal_saturation_resolved": false,
+    "largest_tested_prefix_days": 10,
+    "users_required_if_30_days_are_useful": 15368,
+    "mechanical_runtime_projection_days_single_process": 14.902729734436326,
+    "qualified_distinct_users": null,
+    "quality_adjusted_train_size_supported": false,
+    "prediction": "Arbitrary Monte Carlo draws make the raw row count mechanically possible, but no calibrated posterior, output-equivalence count, long-stay horizon, or held-out utility result supports a train.parquet-sized quality claim."
+  },
+  "extension_potential": {
+    "engineering_strengths": [
+      "Arbitrary Monte Carlo patient generation with explicit rejection",
+      "Hovorka core plus published aerobic-exercise state structure",
+      "Behavior overlays, sensor process, dawn effect, safety policy, and labels",
+      "Patient parameters and acceptance pipeline are directly editable in Python"
+    ],
+    "required_scientific_updates": [
+      "Replace independent literature-prior sampling with a joint posterior fitted on calibration-only real people",
+      "Validate adult exercise responses; anaerobic and multi-day exercise caps are currently experimental",
+      "Add correlated day-to-day insulin-sensitivity and action-time states fitted from longitudinal data",
+      "Calibrate behavior, therapy, sensor, and missingness layers on separate real data",
+      "Count output-space equivalence classes and same-body calendar separation before scaling",
+      "Pass held-out distribution, coverage, and forecast-utility gates"
+    ],
+    "could_be_updated_to_fit_requirement": "Plausible as a research architecture, unproven as a corpus engine. The required work is population fitting and external validation, not parameter-range tuning."
+  }
+}

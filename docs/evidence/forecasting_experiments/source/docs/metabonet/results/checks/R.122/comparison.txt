@@ -1,0 +1,6 @@
+this pretrain strict equal-mean MARD 24.0700  data/output/runs/metabonet/R.122/pretrain/metabonet_kronlstm_h24_20261101_225815
+this fine-tune strict equal-mean MARD 19.3225  data/output/runs/metabonet/R.122/finetune/metabonet_kronlstm_h24_20261102_012129
+R.119 fine-tune strict equal-mean MARD 19.3000  this fine-tune minus that +0.0225  no effect
+R.119 pretrain strict equal-mean MARD 25.4675  this fine-tune minus that -6.1450  helps
+R.119 scratch strict equal-mean MARD 19.2650  this fine-tune minus that +0.0575  worse
+RULE the registered comparison is this fine-tune against R.119's fine-tune: it helps only when its strict full corrected-iLet MARD is more than 0.03 below that run. The two physiological batteries are reported separately and do not change the call. R.119's scratch half is the no-pretrain baseline and is not retrained here.

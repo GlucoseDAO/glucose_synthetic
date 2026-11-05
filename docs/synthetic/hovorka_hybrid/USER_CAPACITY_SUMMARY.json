@@ -1,0 +1,387 @@
+{
+  "version": 8,
+  "attempted": 4096,
+  "numerical_both": 1889,
+  "individual_both": 980,
+  "individual_and_small_gap": 303,
+  "maximum_selection_users": 17,
+  "selection_upper_bound": 17,
+  "first_fresh_users": 6,
+  "second_fresh_users": 3,
+  "final_new_variants": 2,
+  "final_clinical_profiles": 2,
+  "final_population_gate": 7,
+  "final_variability": {
+    "n_people": 3,
+    "between_sd": 14.300338257336493,
+    "within_sd": 17.811758802855856,
+    "within_tar_sd": 4.238223883232776,
+    "lag1": 0.38161413858914656,
+    "lag7": -0.15059200433293835,
+    "block14": 0.15796485801370386
+  },
+  "real_variability": {
+    "n_people": 64,
+    "between_sd": 26.90454550373606,
+    "within_sd": 21.20803457951392,
+    "within_tar_sd": 8.015591471100315,
+    "lag1": 0.18132393056751409,
+    "lag7": -0.05496110531538577,
+    "block14": 0.253247794131833
+  },
+  "nominal_rows": 25920,
+  "percent_train": 0.019522110631785886,
+  "train_30day_stays_equivalent": 15367.190856481482,
+  "main_sweep_scored_samples_excluding_reused_prefix": 88473600,
+  "stable_local_gap_rows": [
+    {
+      "id": 9,
+      "parent": 9,
+      "variant": 0,
+      "gap_ratio": 0.0,
+      "inside_target_band": false
+    },
+    {
+      "id": 1892,
+      "parent": 4,
+      "variant": 118,
+      "gap_ratio": 1.694083843515087,
+      "inside_target_band": true
+    },
+    {
+      "id": 3449,
+      "parent": 9,
+      "variant": 215,
+      "gap_ratio": 1.3182811226763496,
+      "inside_target_band": true
+    }
+  ],
+  "decision": "No general useful cohort qualified: final pool fails two broad checks and loses clinical coverage. Three individually passing, separated candidates remain, two are new local variants. Not a global capacity ceiling or forecast-usefulness proof.",
+  "canonical_final_dataset": "data\\output\\hovorka_hybrid_v8_coupled_capacity_4096_complete\\repeat_confirmation\\joint_calendar_3.parquet",
+  "stages": [
+    {
+      "attempted_prefix": 16,
+      "distance_only": {
+        "selected_indices": [
+          2,
+          9,
+          10
+        ],
+        "count": 3,
+        "upper_bound": 3,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 8,
+        "conflict_edges": 13,
+        "quality_constraints": 0,
+        "optimal": true
+      },
+      "realism_and_variation_constrained": {
+        "selected_indices": [],
+        "count": 0,
+        "upper_bound": 0,
+        "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "eligible": 8,
+        "conflict_edges": 13,
+        "quality_constraints": 40,
+        "optimal": false
+      }
+    },
+    {
+      "attempted_prefix": 64,
+      "distance_only": {
+        "selected_indices": [
+          2,
+          9,
+          46
+        ],
+        "count": 3,
+        "upper_bound": 3,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 13,
+        "conflict_edges": 36,
+        "quality_constraints": 0,
+        "optimal": true
+      },
+      "realism_and_variation_constrained": {
+        "selected_indices": [],
+        "count": 0,
+        "upper_bound": 0,
+        "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "eligible": 13,
+        "conflict_edges": 36,
+        "quality_constraints": 40,
+        "optimal": false
+      }
+    },
+    {
+      "attempted_prefix": 128,
+      "distance_only": {
+        "selected_indices": [
+          2,
+          46,
+          91,
+          117
+        ],
+        "count": 4,
+        "upper_bound": 4,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 19,
+        "conflict_edges": 80,
+        "quality_constraints": 0,
+        "optimal": true
+      },
+      "realism_and_variation_constrained": {
+        "selected_indices": [
+          15,
+          46,
+          79
+        ],
+        "count": 3,
+        "upper_bound": 3,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 19,
+        "conflict_edges": 80,
+        "quality_constraints": 40,
+        "optimal": true
+      }
+    },
+    {
+      "attempted_prefix": 256,
+      "distance_only": {
+        "selected_indices": [
+          8,
+          46,
+          117,
+          121,
+          203,
+          245
+        ],
+        "count": 6,
+        "upper_bound": 6,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 24,
+        "conflict_edges": 137,
+        "quality_constraints": 0,
+        "optimal": true
+      },
+      "realism_and_variation_constrained": {
+        "selected_indices": [
+          9,
+          46,
+          95,
+          121,
+          245
+        ],
+        "count": 5,
+        "upper_bound": 5,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 24,
+        "conflict_edges": 137,
+        "quality_constraints": 40,
+        "optimal": true
+      }
+    },
+    {
+      "attempted_prefix": 512,
+      "distance_only": {
+        "selected_indices": [
+          9,
+          11,
+          121,
+          203,
+          283,
+          288,
+          329,
+          356,
+          462
+        ],
+        "count": 9,
+        "upper_bound": 9,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 46,
+        "conflict_edges": 492,
+        "quality_constraints": 0,
+        "optimal": true
+      },
+      "realism_and_variation_constrained": {
+        "selected_indices": [
+          11,
+          117,
+          121,
+          203,
+          245,
+          283,
+          288,
+          329,
+          356
+        ],
+        "count": 9,
+        "upper_bound": 9,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 46,
+        "conflict_edges": 492,
+        "quality_constraints": 40,
+        "optimal": true
+      }
+    },
+    {
+      "attempted_prefix": 1024,
+      "distance_only": {
+        "selected_indices": [
+          15,
+          41,
+          46,
+          117,
+          203,
+          245,
+          308,
+          553,
+          916,
+          1008,
+          1019
+        ],
+        "count": 11,
+        "upper_bound": 11,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 80,
+        "conflict_edges": 1428,
+        "quality_constraints": 0,
+        "optimal": true
+      },
+      "realism_and_variation_constrained": {
+        "selected_indices": [
+          9,
+          11,
+          46,
+          121,
+          203,
+          245,
+          329,
+          356,
+          779,
+          916,
+          1008
+        ],
+        "count": 11,
+        "upper_bound": 11,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 80,
+        "conflict_edges": 1428,
+        "quality_constraints": 40,
+        "optimal": true
+      }
+    },
+    {
+      "attempted_prefix": 2048,
+      "distance_only": {
+        "selected_indices": [
+          9,
+          41,
+          121,
+          329,
+          462,
+          484,
+          553,
+          916,
+          1028,
+          1269,
+          1725,
+          1844,
+          1892,
+          1930
+        ],
+        "count": 14,
+        "upper_bound": 14,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 153,
+        "conflict_edges": 5025,
+        "quality_constraints": 0,
+        "optimal": true
+      },
+      "realism_and_variation_constrained": {
+        "selected_indices": [
+          9,
+          41,
+          121,
+          329,
+          462,
+          484,
+          553,
+          916,
+          1028,
+          1269,
+          1725,
+          1844,
+          1892,
+          1930
+        ],
+        "count": 14,
+        "upper_bound": 14,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 153,
+        "conflict_edges": 5025,
+        "quality_constraints": 40,
+        "optimal": true
+      }
+    },
+    {
+      "attempted_prefix": 4096,
+      "distance_only": {
+        "selected_indices": [
+          9,
+          41,
+          245,
+          425,
+          553,
+          1239,
+          1269,
+          1648,
+          1844,
+          1892,
+          2078,
+          2217,
+          2649,
+          2907,
+          3022,
+          3252,
+          3449
+        ],
+        "count": 17,
+        "upper_bound": 17,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 303,
+        "conflict_edges": 19484,
+        "quality_constraints": 0,
+        "optimal": true
+      },
+      "realism_and_variation_constrained": {
+        "selected_indices": [
+          9,
+          41,
+          245,
+          425,
+          553,
+          1269,
+          1648,
+          1844,
+          1892,
+          2078,
+          2217,
+          2649,
+          2887,
+          2907,
+          3022,
+          3252,
+          3449
+        ],
+        "count": 17,
+        "upper_bound": 17,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 303,
+        "conflict_edges": 19484,
+        "quality_constraints": 40,
+        "optimal": true
+      }
+    }
+  ]
+}

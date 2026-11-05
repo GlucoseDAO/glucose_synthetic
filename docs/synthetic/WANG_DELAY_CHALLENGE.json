@@ -1,0 +1,20 @@
+{
+  "model": "Wang-Li-Kuang two-delay type-1 glucose/insulin core",
+  "scope": "one artificial 18g direct glucose infusion plus insulin perturbation; no SC absorption, CGM, population or real-person fit",
+  "parameters": {
+    "basal_insulin_amount_mU": 30.0,
+    "decay_per_min": 0.0076,
+    "uptake_delay_min": 5.0,
+    "liver_delay_min": 15.0
+  },
+  "baseline_glucose_mgdl": 236.6209441488669,
+  "glucose_peak_mgdl": 385.84986152680307,
+  "peak_minute": 120.0,
+  "insulin_peak_mU": 54.10927761345699,
+  "minimum_glucose_mgdl": 236.6209441488669,
+  "final_glucose_mgdl": 251.9336811272277,
+  "nonfinite_values": 0,
+  "max_difference_delays_vs_zero_mgdl": 2.921801252576131,
+  "max_difference_halved_step_mgdl": 0.0537947987716052,
+  "limitations": "Published kinetic forms with illustrative infusion units; no directly validated CGM/insulin population or model of meal/SC absorption."
+}

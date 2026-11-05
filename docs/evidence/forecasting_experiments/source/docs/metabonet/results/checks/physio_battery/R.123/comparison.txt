@@ -1,0 +1,125 @@
+Physiological battery on the one-day KronLSTM trained from scratch.
+The four synthetic checkpoints and the two physiological models are read from verdicts already on disk.
+A meal should raise the forecast and a bolus should lower it.
+Each change is mg/dL at 120 minutes, for 60 g or for 6 U.
+The one-day checkpoints have no planned-dose channel. The physiological KronLSTM does.
+
+R119_scratch: data/output/metabonet/physio_battery/R119_scratch/VERDICT.json
+R119_pretrain: data/output/metabonet/physio_battery/R119_pretrain/VERDICT.json
+R120_pretrain: data/output/metabonet/physio_battery/R120_pretrain/VERDICT.json
+R119_finetune: data/output/metabonet/physio_battery/R119_finetune/VERDICT.json
+R120_finetune: data/output/metabonet/physio_battery/R120_finetune/VERDICT.json
+R.80f: data/output/metabonet/physio_battery/R.80f/VERDICT.json
+R.81f: data/output/metabonet/physio_battery/R.81f/VERDICT.json
+
+full corrected iLet
+  R119_scratch: 9 of 14 checks passed
+    announced 60 g: +13.2 mg/dL, sign fail, dose fail
+    logged 60 g at origin: +20.1 mg/dL, sign fail, dose pass
+    logged 60 g 30 min before: +14.0 mg/dL, sign fail, dose pass
+    6 U bolus at origin: -20.3 mg/dL, sign fail, dose pass
+    6 U bolus 30 min before: -23.9 mg/dL, sign pass, dose pass
+    60 g announced 1 h ahead: +14.4 mg/dL, sign pass, dose pass, causal pass
+  R119_pretrain: 10 of 14 checks passed
+    announced 60 g: +16.6 mg/dL, sign fail, dose pass
+    logged 60 g at origin: +23.7 mg/dL, sign fail, dose pass
+    logged 60 g 30 min before: +58.0 mg/dL, sign pass, dose pass
+    6 U bolus at origin: -27.0 mg/dL, sign fail, dose pass
+    6 U bolus 30 min before: -50.9 mg/dL, sign pass, dose pass
+    60 g announced 1 h ahead: +35.2 mg/dL, sign pass, dose pass, causal fail
+  R120_pretrain: 10 of 14 checks passed
+    announced 60 g: -3.3 mg/dL, sign fail, dose fail
+    logged 60 g at origin: +17.9 mg/dL, sign pass, dose fail
+    logged 60 g 30 min before: +35.0 mg/dL, sign pass, dose pass
+    6 U bolus at origin: -30.0 mg/dL, sign pass, dose pass
+    6 U bolus 30 min before: -50.1 mg/dL, sign pass, dose pass
+    60 g announced 1 h ahead: +11.8 mg/dL, sign pass, dose pass, causal fail
+  R119_finetune: 6 of 14 checks passed
+    announced 60 g: +3.8 mg/dL, sign fail, dose fail
+    logged 60 g at origin: +8.5 mg/dL, sign fail, dose fail
+    logged 60 g 30 min before: +12.6 mg/dL, sign fail, dose pass
+    6 U bolus at origin: -24.4 mg/dL, sign pass, dose pass
+    6 U bolus 30 min before: -24.6 mg/dL, sign pass, dose pass
+    60 g announced 1 h ahead: +11.8 mg/dL, sign pass, dose fail, causal fail
+  R120_finetune: 8 of 14 checks passed
+    announced 60 g: +9.2 mg/dL, sign fail, dose fail
+    logged 60 g at origin: +16.0 mg/dL, sign fail, dose pass
+    logged 60 g 30 min before: +11.8 mg/dL, sign fail, dose pass
+    6 U bolus at origin: -15.5 mg/dL, sign fail, dose pass
+    6 U bolus 30 min before: -18.3 mg/dL, sign pass, dose pass
+    60 g announced 1 h ahead: +18.2 mg/dL, sign pass, dose pass, causal fail
+  R.80f: 12 of 16 checks passed
+    announced 60 g: +44.8 mg/dL, sign pass, dose pass
+    logged 60 g at origin: +9.0 mg/dL, sign fail, dose fail
+    logged 60 g 30 min before: +2.3 mg/dL, sign fail, dose fail
+    6 U bolus at origin: -24.1 mg/dL, sign pass, dose pass
+    6 U bolus 30 min before: -27.9 mg/dL, sign pass, dose pass
+    60 g announced 1 h ahead: +38.3 mg/dL, sign pass, dose pass, causal pass
+    planned 6 U: -63.4 mg/dL, sign pass, dose pass
+  R.81f: 11 of 14 checks passed
+    announced 60 g: +53.0 mg/dL, sign pass, dose pass
+    logged 60 g at origin: +22.6 mg/dL, sign pass, dose pass
+    logged 60 g 30 min before: +9.1 mg/dL, sign fail, dose pass
+    6 U bolus at origin: -17.8 mg/dL, sign fail, dose pass
+    6 U bolus 30 min before: -11.7 mg/dL, sign fail, dose pass
+    60 g announced 1 h ahead: +40.0 mg/dL, sign pass, dose pass, causal pass
+
+Livia pump test days
+  R119_scratch: 6 of 14 checks passed
+    announced 60 g: +11.3 mg/dL, sign fail, dose fail
+    logged 60 g at origin: +16.4 mg/dL, sign fail, dose fail
+    logged 60 g 30 min before: +15.2 mg/dL, sign fail, dose fail
+    6 U bolus at origin: -20.8 mg/dL, sign fail, dose pass
+    6 U bolus 30 min before: -25.9 mg/dL, sign pass, dose pass
+    60 g announced 1 h ahead: +10.3 mg/dL, sign fail, dose pass, causal pass
+  R119_pretrain: 9 of 14 checks passed
+    announced 60 g: +21.3 mg/dL, sign fail, dose pass
+    logged 60 g at origin: +23.0 mg/dL, sign fail, dose fail
+    logged 60 g 30 min before: +60.5 mg/dL, sign pass, dose pass
+    6 U bolus at origin: -19.3 mg/dL, sign fail, dose pass
+    6 U bolus 30 min before: -46.9 mg/dL, sign pass, dose pass
+    60 g announced 1 h ahead: +27.3 mg/dL, sign pass, dose pass, causal fail
+  R120_pretrain: 9 of 14 checks passed
+    announced 60 g: -3.3 mg/dL, sign fail, dose fail
+    logged 60 g at origin: +19.0 mg/dL, sign fail, dose fail
+    logged 60 g 30 min before: +37.9 mg/dL, sign pass, dose pass
+    6 U bolus at origin: -31.0 mg/dL, sign pass, dose pass
+    6 U bolus 30 min before: -55.7 mg/dL, sign pass, dose pass
+    60 g announced 1 h ahead: +13.3 mg/dL, sign pass, dose pass, causal fail
+  R119_finetune: 8 of 14 checks passed
+    announced 60 g: +0.3 mg/dL, sign fail, dose fail
+    logged 60 g at origin: +10.4 mg/dL, sign fail, dose fail
+    logged 60 g 30 min before: +17.4 mg/dL, sign pass, dose pass
+    6 U bolus at origin: -29.6 mg/dL, sign pass, dose pass
+    6 U bolus 30 min before: -25.0 mg/dL, sign pass, dose pass
+    60 g announced 1 h ahead: +8.4 mg/dL, sign pass, dose fail, causal pass
+  R120_finetune: 8 of 14 checks passed
+    announced 60 g: +5.6 mg/dL, sign fail, dose fail
+    logged 60 g at origin: +12.6 mg/dL, sign fail, dose pass
+    logged 60 g 30 min before: +9.4 mg/dL, sign fail, dose pass
+    6 U bolus at origin: -19.0 mg/dL, sign fail, dose pass
+    6 U bolus 30 min before: -19.5 mg/dL, sign fail, dose pass
+    60 g announced 1 h ahead: +13.2 mg/dL, sign pass, dose pass, causal pass
+  R.80f: 11 of 16 checks passed
+    announced 60 g: +44.2 mg/dL, sign pass, dose pass
+    logged 60 g at origin: +10.0 mg/dL, sign fail, dose fail
+    logged 60 g 30 min before: +10.8 mg/dL, sign fail, dose pass
+    6 U bolus at origin: -25.7 mg/dL, sign pass, dose pass
+    6 U bolus 30 min before: -16.9 mg/dL, sign fail, dose pass
+    60 g announced 1 h ahead: +35.1 mg/dL, sign pass, dose pass, causal pass
+    planned 6 U: -65.6 mg/dL, sign pass, dose pass
+  R.81f: 12 of 14 checks passed
+    announced 60 g: +48.9 mg/dL, sign pass, dose pass
+    logged 60 g at origin: +18.4 mg/dL, sign pass, dose pass
+    logged 60 g 30 min before: +9.8 mg/dL, sign pass, dose pass
+    6 U bolus at origin: -35.4 mg/dL, sign pass, dose pass
+    6 U bolus 30 min before: -21.3 mg/dL, sign fail, dose pass
+    60 g announced 1 h ahead: +37.7 mg/dL, sign pass, dose pass, causal pass
+
+On full corrected iLet, a checkpoint answers an announced meal when the sign check passes.
+The scratch one-day KronLSTM fails the announced meal.
+R119_pretrain: fails the announced meal, and so does the scratch model.
+R120_pretrain: fails the announced meal, and so does the scratch model.
+R119_finetune: fails the announced meal, and so does the scratch model.
+R120_finetune: fails the announced meal, and so does the scratch model.
+RULE synthetic pretraining helped the announced-meal test only when one of the four synthetic checkpoints passes that sign check on full corrected iLet and this scratch checkpoint does not. A bolus is reported above and does not change the call.

@@ -1,0 +1,212 @@
+{
+  "shape": {
+    "checkpoint": "fixtures\\jepa_zoo\\encoders\\jepa-288\\encoder_best.pt",
+    "trials": [
+      {
+        "seed": 41,
+        "windows_each": 64,
+        "real_groups_disjoint": true,
+        "real_real_median_distance": 0.10017138719558716,
+        "synthetic_to_real_median_distance": 0.13263669610023499,
+        "real_to_synthetic_median_distance": 0.149491548538208,
+        "synthetic_to_real_ratio": 1.3240976272122347,
+        "real_to_synthetic_ratio": 1.4923577752429642,
+        "precision_proxy_at_real_p90_radius": 0.796875,
+        "coverage_proxy_at_real_p90_radius": 0.53125
+      },
+      {
+        "seed": 42,
+        "windows_each": 64,
+        "real_groups_disjoint": true,
+        "real_real_median_distance": 0.09809887409210205,
+        "synthetic_to_real_median_distance": 0.13311639428138733,
+        "real_to_synthetic_median_distance": 0.14663466811180115,
+        "synthetic_to_real_ratio": 1.3569614892461292,
+        "real_to_synthetic_ratio": 1.4947640273030078,
+        "precision_proxy_at_real_p90_radius": 0.71875,
+        "coverage_proxy_at_real_p90_radius": 0.5625
+      },
+      {
+        "seed": 43,
+        "windows_each": 64,
+        "real_groups_disjoint": true,
+        "real_real_median_distance": 0.09890887141227722,
+        "synthetic_to_real_median_distance": 0.13283082842826843,
+        "real_to_synthetic_median_distance": 0.15306797623634338,
+        "synthetic_to_real_ratio": 1.3429617235707392,
+        "real_to_synthetic_ratio": 1.5475656940651694,
+        "precision_proxy_at_real_p90_radius": 0.75,
+        "coverage_proxy_at_real_p90_radius": 0.5625
+      }
+    ],
+    "median_precision_proxy": 0.75,
+    "median_coverage_proxy": 0.5625,
+    "warning": "Global-radius exploratory shape proxies, not formal generative precision/recall, body counts or forecast utility; encoder saw overlapping source families"
+  },
+  "sampling": {
+    "sources": [
+      "data\\output\\hovorka_hybrid_v5_timing_refit\\real_audit.parquet",
+      "data\\output\\hovorka_hybrid_v5_timing_refit\\joint_calendar_1.parquet"
+    ],
+    "people_each": 32,
+    "windows_per_person": 4,
+    "windows_each_source": 128,
+    "eligible_people": [
+      57,
+      64
+    ],
+    "seed": 42,
+    "scope": "Complete CGM days only, no filling; clean-window selection bias; encoder removes absolute glucose level",
+    "encoder_provenance": "Existing JEPA encoder trained on Loop/AI-ready; exploratory, not an independent final realism certificate",
+    "real_ids": [
+      "ReplaceBG:152",
+      "ReplaceBG:101",
+      "ReplaceBG:129",
+      "ReplaceBG:198",
+      "ReplaceBG:30",
+      "ReplaceBG:272",
+      "ReplaceBG:27",
+      "Loop:1137",
+      "Loop:1126",
+      "ReplaceBG:130",
+      "ReplaceBG:128",
+      "ReplaceBG:134",
+      "ReplaceBG:91",
+      "PEDAP:88",
+      "ReplaceBG:188",
+      "ReplaceBG:183",
+      "PEDAP:20",
+      "Loop:312",
+      "ReplaceBG:258",
+      "ReplaceBG:62",
+      "ReplaceBG:38",
+      "ReplaceBG:61",
+      "ReplaceBG:123",
+      "Loop:814",
+      "ReplaceBG:163",
+      "PEDAP:95",
+      "Loop:355",
+      "ReplaceBG:205",
+      "PEDAP:58",
+      "ReplaceBG:54",
+      "Loop:238",
+      "PEDAP:29"
+    ],
+    "synthetic_ids": [
+      "joint_066",
+      "joint_094",
+      "joint_057",
+      "joint_009",
+      "joint_078",
+      "joint_049",
+      "joint_069",
+      "joint_074",
+      "joint_012",
+      "joint_077",
+      "joint_019",
+      "joint_082",
+      "joint_024",
+      "joint_016",
+      "joint_091",
+      "joint_025",
+      "joint_023",
+      "joint_059",
+      "joint_095",
+      "joint_031",
+      "joint_070",
+      "joint_000",
+      "joint_093",
+      "joint_026",
+      "joint_022",
+      "joint_056",
+      "joint_088",
+      "joint_011",
+      "joint_041",
+      "joint_044",
+      "joint_054",
+      "joint_086"
+    ]
+  },
+  "family_classifier": {
+    "representation": [
+      "mean_g",
+      "tbr70",
+      "tar250"
+    ],
+    "fold_auc": [
+      0.7100574430672996,
+      0.7174292774369462,
+      0.7195839037258444
+    ],
+    "mean_auc": 0.7156902080766967,
+    "real_parent_groups": 64,
+    "synthetic_parent_groups": 16,
+    "grouping": "Real person and synthetic originating clinical profile; all derived template variants stay together",
+    "warning": "Daily-summary classifier only; not full-window realism or forecasting utility"
+  },
+  "matched_pair_controls": {
+    "baseline": {
+      "calendars": [
+        {
+          "gate": 8,
+          "variability": {
+            "n_people": 64,
+            "between_sd": 25.865716873332442,
+            "within_sd": 19.431956349176843,
+            "within_tar_sd": 7.371264893803903,
+            "lag1": 0.2574272197193812,
+            "lag7": -0.023921505131869407,
+            "block14": 0.3792257376901855
+          },
+          "numeric_survivors": 54
+        },
+        {
+          "gate": 8,
+          "variability": {
+            "n_people": 64,
+            "between_sd": 26.659371226579864,
+            "within_sd": 19.107927289710446,
+            "within_tar_sd": 7.031746571138751,
+            "lag1": 0.26753027038775434,
+            "lag7": -0.0007515101854659142,
+            "block14": 0.33696719622715143
+          },
+          "numeric_survivors": 53
+        }
+      ],
+      "both_calendar_survivors": 48
+    },
+    "timing": {
+      "calendars": [
+        {
+          "gate": 8,
+          "variability": {
+            "n_people": 64,
+            "between_sd": 25.611533606793447,
+            "within_sd": 19.90197112093491,
+            "within_tar_sd": 7.659907800845428,
+            "lag1": 0.21474741155755853,
+            "lag7": -0.031046945579933465,
+            "block14": 0.34400913011508916
+          },
+          "numeric_survivors": 50
+        },
+        {
+          "gate": 7,
+          "variability": {
+            "n_people": 64,
+            "between_sd": 26.332296043500953,
+            "within_sd": 20.707991718758674,
+            "within_tar_sd": 7.170556367173962,
+            "lag1": 0.21719157727684268,
+            "lag7": -0.017590212971872753,
+            "block14": 0.323238918371338
+          },
+          "numeric_survivors": 46
+        }
+      ],
+      "both_calendar_survivors": 40
+    },
+    "scope": "All arms restricted to the same 64 calibration-selected timing-refit pairings; no survivor filtering"
+  }
+}

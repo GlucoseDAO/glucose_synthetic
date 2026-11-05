@@ -1,0 +1,5 @@
+this fine-tune mode usual
+announced 60 g sign pass  change 42.868
+paired fine-tune announced 60 g sign pass  change 71.782  data/output/runs/metabonet/R.125/finetune/metabonet_kronlstm_h120_20261102_021314/intervention_probe/VERDICT.json
+CALL no effect on the announced-meal sign check: both fine-tunes pass it
+RULE the physiological pretrain helps only when its fine-tune passes the announced-meal sign check on full corrected iLet and the usual pretrain's fine-tune does not. The size of the change and the bolus are reported in the verdict and do not change the call.

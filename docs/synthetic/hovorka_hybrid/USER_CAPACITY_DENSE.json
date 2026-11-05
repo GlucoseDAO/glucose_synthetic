@@ -1,0 +1,3348 @@
+{
+  "main": {
+    "protocol": {
+      "version": 8,
+      "anchors": [
+        {
+          "pair_index": 0,
+          "profile_index": 0,
+          "body_index": 1,
+          "clinical_profile": "ReplaceBG:65",
+          "body_template": "Patient_2",
+          "grid": 24,
+          "axes": [
+            0.5,
+            1.0,
+            0.4
+          ],
+          "feasible_candidates": 11,
+          "objective": 1.309386951625049,
+          "near_ties_within_0_1": 2,
+          "runner_up_gap": 0.006411020199784012
+        },
+        {
+          "pair_index": 17,
+          "profile_index": 1,
+          "body_index": 16,
+          "clinical_profile": "ReplaceBG:288",
+          "body_template": "Patient_17",
+          "grid": 5,
+          "axes": [
+            0.125,
+            0.6,
+            1.0
+          ],
+          "feasible_candidates": 4,
+          "objective": 2.3589528170767173,
+          "near_ties_within_0_1": 1,
+          "runner_up_gap": 0.5426589265043407
+        },
+        {
+          "pair_index": 66,
+          "profile_index": 2,
+          "body_index": 9,
+          "clinical_profile": "ReplaceBG:69",
+          "body_template": "Patient_10",
+          "grid": 33,
+          "axes": [
+            1.0,
+            1.0,
+            0.4
+          ],
+          "feasible_candidates": 9,
+          "objective": 0.36630766652417457,
+          "near_ties_within_0_1": 3,
+          "runner_up_gap": 0.07711132899102047
+        },
+        {
+          "pair_index": 67,
+          "profile_index": 3,
+          "body_index": 12,
+          "clinical_profile": "PEDAP:9",
+          "body_template": "Patient_13",
+          "grid": 8,
+          "axes": [
+            0.125,
+            1.0,
+            1.0
+          ],
+          "feasible_candidates": 20,
+          "objective": 1.6726573740119397,
+          "near_ties_within_0_1": 1,
+          "runner_up_gap": 0.14898314519789047
+        },
+        {
+          "pair_index": 84,
+          "profile_index": 4,
+          "body_index": 5,
+          "clinical_profile": "Loop:666",
+          "body_template": "Patient_6",
+          "grid": 34,
+          "axes": [
+            1.0,
+            1.0,
+            0.6
+          ],
+          "feasible_candidates": 17,
+          "objective": 0.2490146852974121,
+          "near_ties_within_0_1": 4,
+          "runner_up_gap": 0.01259562291843519
+        },
+        {
+          "pair_index": 69,
+          "profile_index": 5,
+          "body_index": 16,
+          "clinical_profile": "ReplaceBG:26",
+          "body_template": "Patient_17",
+          "grid": 24,
+          "axes": [
+            0.5,
+            1.0,
+            0.4
+          ],
+          "feasible_candidates": 18,
+          "objective": 1.5897098581088631,
+          "near_ties_within_0_1": 3,
+          "runner_up_gap": 0.032966394334057014
+        },
+        {
+          "pair_index": 70,
+          "profile_index": 6,
+          "body_index": 2,
+          "clinical_profile": "ReplaceBG:241",
+          "body_template": "Patient_3",
+          "grid": 13,
+          "axes": [
+            0.25,
+            0.6,
+            0.6
+          ],
+          "feasible_candidates": 27,
+          "objective": 0.37462978797250823,
+          "near_ties_within_0_1": 1,
+          "runner_up_gap": 0.1003224313178831
+        },
+        {
+          "pair_index": 71,
+          "profile_index": 7,
+          "body_index": 7,
+          "clinical_profile": "Loop:255",
+          "body_template": "Patient_8",
+          "grid": 24,
+          "axes": [
+            0.5,
+            1.0,
+            0.4
+          ],
+          "feasible_candidates": 18,
+          "objective": 2.2847109624695565,
+          "near_ties_within_0_1": 2,
+          "runner_up_gap": 0.058424154545880125
+        },
+        {
+          "pair_index": 88,
+          "profile_index": 8,
+          "body_index": 11,
+          "clinical_profile": "Loop:76",
+          "body_template": "Patient_12",
+          "grid": 7,
+          "axes": [
+            0.125,
+            1.0,
+            0.6
+          ],
+          "feasible_candidates": 15,
+          "objective": 0.827268654587293,
+          "near_ties_within_0_1": 1,
+          "runner_up_gap": 0.337969502501272
+        },
+        {
+          "pair_index": 25,
+          "profile_index": 9,
+          "body_index": 19,
+          "clinical_profile": "ReplaceBG:156",
+          "body_template": "Patient_20",
+          "grid": 35,
+          "axes": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "feasible_candidates": 19,
+          "objective": 0.23822501616085753,
+          "near_ties_within_0_1": 3,
+          "runner_up_gap": 0.06106488677189556
+        },
+        {
+          "pair_index": 10,
+          "profile_index": 10,
+          "body_index": 11,
+          "clinical_profile": "ReplaceBG:60",
+          "body_template": "Patient_12",
+          "grid": 21,
+          "axes": [
+            0.5,
+            0.6,
+            0.4
+          ],
+          "feasible_candidates": 9,
+          "objective": 0.5878216009325227,
+          "near_ties_within_0_1": 2,
+          "runner_up_gap": 0.03804664355608578
+        },
+        {
+          "pair_index": 91,
+          "profile_index": 11,
+          "body_index": 10,
+          "clinical_profile": "ReplaceBG:274",
+          "body_template": "Patient_11",
+          "grid": 2,
+          "axes": [
+            0.125,
+            0.4,
+            1.0
+          ],
+          "feasible_candidates": 18,
+          "objective": 1.913010825845047,
+          "near_ties_within_0_1": 3,
+          "runner_up_gap": 0.02338894308748163
+        },
+        {
+          "pair_index": 28,
+          "profile_index": 12,
+          "body_index": 18,
+          "clinical_profile": "PEDAP:103",
+          "body_template": "Patient_19",
+          "grid": 14,
+          "axes": [
+            0.25,
+            0.6,
+            1.0
+          ],
+          "feasible_candidates": 26,
+          "objective": 1.169309206746628,
+          "near_ties_within_0_1": 1,
+          "runner_up_gap": 0.1184579526952505
+        },
+        {
+          "pair_index": 45,
+          "profile_index": 13,
+          "body_index": 16,
+          "clinical_profile": "ReplaceBG:3",
+          "body_template": "Patient_17",
+          "grid": 22,
+          "axes": [
+            0.5,
+            0.6,
+            0.6
+          ],
+          "feasible_candidates": 18,
+          "objective": 3.982936955146318,
+          "near_ties_within_0_1": 3,
+          "runner_up_gap": 0.05690717640811194
+        },
+        {
+          "pair_index": 46,
+          "profile_index": 14,
+          "body_index": 2,
+          "clinical_profile": "ReplaceBG:273",
+          "body_template": "Patient_3",
+          "grid": 2,
+          "axes": [
+            0.125,
+            0.4,
+            1.0
+          ],
+          "feasible_candidates": 26,
+          "objective": 0.8089810012277777,
+          "near_ties_within_0_1": 2,
+          "runner_up_gap": 0.07062317899302306
+        },
+        {
+          "pair_index": 31,
+          "profile_index": 15,
+          "body_index": 0,
+          "clinical_profile": "Loop:388",
+          "body_template": "Patient_1",
+          "grid": 32,
+          "axes": [
+            1.0,
+            0.6,
+            1.0
+          ],
+          "feasible_candidates": 9,
+          "objective": 0.5180100470788443,
+          "near_ties_within_0_1": 5,
+          "runner_up_gap": 0.00088762753842897
+        }
+      ],
+      "days": 30,
+      "burn": 7,
+      "features": [
+        "mean_glucose",
+        "tbr_70",
+        "tar_250",
+        "mean_abs_step",
+        "cv",
+        "autocorr_1h",
+        "within_daily_sd",
+        "tdd"
+      ],
+      "feature_scale": [
+        14.638017703269526,
+        1.8924414433903654,
+        5.302799715223789,
+        0.7730462366988107,
+        4.676244425103139,
+        0.09791019928231419,
+        8.109393751328819,
+        23.80226424335488
+      ],
+      "food_null_seeds": [
+        20276100,
+        20276197,
+        20276294,
+        20276391,
+        20276488,
+        20276585,
+        20276682,
+        20276779
+      ],
+      "fixed_noise_seed": 20275013,
+      "selection_seeds": [
+        20275801,
+        20275903
+      ],
+      "confirmation_seed": 20276027,
+      "pilot_log_radii": [
+        0.08,
+        0.16,
+        0.32,
+        0.48,
+        0.72,
+        1.0
+      ],
+      "proposals_per_parent": 256,
+      "stages": [
+        16,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "distance_rule": "Euclidean scaled 30-day fingerprints. Each pair must clear 1.25 times max(parent food-only null p90) on each selection calendar and fresh confirmation. New local variants must lie 1.25..2 times their parent food-null p90 from their parent on both selection calendars.",
+      "radius_rule": "First pilot radius with median min-calendar parent-distance / food-null p90 in 1.25..2, numerical survival >=85%; otherwise radius closest to 1.5, labelled target not met",
+      "packing_rule": "Anchor-first then nested Sobol round-robin; deterministic greedy separated subset, not exact sphere-packing maximum",
+      "individual_rule": "Scored and burn-inclusive numerical criteria; real 30-day observed min/max envelope for mean/CV/TBR/TAR/TDD; daily-mean SD .6..1.5 times real median on both calendars",
+      "confirmation_rule": "No coefficient changes. Drop any numerical/individual failure and both endpoints of any fresh-calendar collision; no winner selection or refill.",
+      "realism_rule": "Population 9/9 broad gate, daily-mean and TAR variation, parent-grouped classifier and shape coverage reported separately; separated/numerical count is not useful-user certification",
+      "fixed": "40% fast gut route, original sensor, no annual trend. Body/profile pairing unchanged; solve equilibrium EGP for each local response perturbation.",
+      "clinical_axes": true,
+      "clinical_axis_rule": "If enabled, reflect basal requirement and habitual intake within 16-profile calibration support. Re-anchor all insulin gains to scaled basal; scale CIR inversely with need, food and corresponding planned doses coherently. No target or noise offset.",
+      "extend_from": "data\\output\\hovorka_hybrid_v8_coupled_capacity",
+      "upstream_commit": "b985f8c2ea385d1b2b8480957b730866e07772f1",
+      "source_sha256": "ed5f337aeac22902d2c92cb3c38a27c734a10766a46b64308ef2dea5e46e8582"
+    },
+    "radius_selection": {
+      "radius": 1.0,
+      "median_parent_gap_ratio": 1.5256745083521026,
+      "individual_pass_fraction": 0.375,
+      "numerical_fraction": 0.625
+    },
+    "radius_target_met": false,
+    "stages": [
+      {
+        "attempted_prefix": 16,
+        "constructed": 16,
+        "individual_and_local_pass": 8,
+        "packed_users": 2,
+        "clinical_profiles": 2,
+        "calendars": [
+          {
+            "gate": 7,
+            "within_sd": 16.26574709030667
+          },
+          {
+            "gate": 7,
+            "within_sd": 16.193492908598003
+          }
+        ]
+      },
+      {
+        "attempted_prefix": 64,
+        "constructed": 64,
+        "individual_and_local_pass": 13,
+        "packed_users": 2,
+        "clinical_profiles": 2,
+        "calendars": [
+          {
+            "gate": 7,
+            "within_sd": 16.26574709030667
+          },
+          {
+            "gate": 7,
+            "within_sd": 16.193492908598003
+          }
+        ]
+      },
+      {
+        "attempted_prefix": 128,
+        "constructed": 128,
+        "individual_and_local_pass": 19,
+        "packed_users": 2,
+        "clinical_profiles": 2,
+        "calendars": [
+          {
+            "gate": 7,
+            "within_sd": 16.26574709030667
+          },
+          {
+            "gate": 7,
+            "within_sd": 16.193492908598003
+          }
+        ]
+      },
+      {
+        "attempted_prefix": 256,
+        "constructed": 256,
+        "individual_and_local_pass": 24,
+        "packed_users": 4,
+        "clinical_profiles": 4,
+        "calendars": [
+          {
+            "gate": 8,
+            "within_sd": 14.490474759522748
+          },
+          {
+            "gate": 9,
+            "within_sd": 17.29761505567009
+          }
+        ]
+      },
+      {
+        "attempted_prefix": 512,
+        "constructed": 512,
+        "individual_and_local_pass": 46,
+        "packed_users": 5,
+        "clinical_profiles": 4,
+        "calendars": [
+          {
+            "gate": 7,
+            "within_sd": 15.04016043791014
+          },
+          {
+            "gate": 9,
+            "within_sd": 19.558195229265717
+          }
+        ]
+      },
+      {
+        "attempted_prefix": 1024,
+        "constructed": 1024,
+        "individual_and_local_pass": 80,
+        "packed_users": 6,
+        "clinical_profiles": 4,
+        "calendars": [
+          {
+            "gate": 8,
+            "within_sd": 16.26574709030667
+          },
+          {
+            "gate": 9,
+            "within_sd": 18.457135655003476
+          }
+        ]
+      },
+      {
+        "attempted_prefix": 2048,
+        "constructed": 2048,
+        "individual_and_local_pass": 153,
+        "packed_users": 6,
+        "clinical_profiles": 4,
+        "calendars": [
+          {
+            "gate": 8,
+            "within_sd": 16.26574709030667
+          },
+          {
+            "gate": 9,
+            "within_sd": 18.457135655003476
+          }
+        ]
+      },
+      {
+        "attempted_prefix": 4096,
+        "constructed": 4096,
+        "individual_and_local_pass": 303,
+        "packed_users": 7,
+        "clinical_profiles": 5,
+        "calendars": [
+          {
+            "gate": 8,
+            "within_sd": 15.437495637712273
+          },
+          {
+            "gate": 9,
+            "within_sd": 17.35607608074124
+          }
+        ]
+      }
+    ],
+    "proposed_users": 4096,
+    "selection_packed": 7,
+    "order_sensitivity_counts": [
+      9,
+      10,
+      11
+    ],
+    "confirmation_individual_pass": 7,
+    "confirmed_distinct_users": 3,
+    "clinical_profiles": 2,
+    "lost_clinical_profiles": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+    ],
+    "population_gate": 7,
+    "population_gate_rows": [
+      {
+        "metric": "carbs_per_day",
+        "key": true,
+        "real_p10": 41.7,
+        "real_median": 135.05,
+        "real_p90": 223.81666666666666,
+        "real_n": 56,
+        "synthetic_p10": 87.28031333370481,
+        "synthetic_median": 116.50622051581803,
+        "synthetic_p90": 158.0514337630063,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": -0.24293876982201856
+      },
+      {
+        "metric": "cv",
+        "key": true,
+        "real_p10": 26.44014771185747,
+        "real_median": 34.4046462426864,
+        "real_p90": 43.69588454886525,
+        "real_n": 64,
+        "synthetic_p10": 36.008843100057355,
+        "synthetic_median": 37.88467259670421,
+        "synthetic_p90": 38.15171773218543,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": 0.4336357179309912
+      },
+      {
+        "metric": "meal_rise",
+        "key": true,
+        "real_p10": 27.0,
+        "real_median": 41.0,
+        "real_p90": 68.2,
+        "real_n": 55,
+        "synthetic_p10": 45.35866095787934,
+        "synthetic_median": 59.08096191732642,
+        "synthetic_p90": 84.31408111119046,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": 0.7776757813903836
+      },
+      {
+        "metric": "mean_abs_step",
+        "key": true,
+        "real_p10": 2.7969138079683606,
+        "real_median": 3.830568041984931,
+        "real_p90": 5.4071519153376615,
+        "real_n": 64,
+        "synthetic_p10": 2.9875578482802485,
+        "synthetic_median": 3.426709459301117,
+        "synthetic_p90": 3.51412724741282,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": -0.3947408205626225
+      },
+      {
+        "metric": "mean_glucose",
+        "key": true,
+        "real_p10": 125.92709621348371,
+        "real_median": 157.04004518757546,
+        "real_p90": 187.93236832092072,
+        "real_n": 64,
+        "synthetic_p10": 121.06281200392762,
+        "synthetic_median": 126.73118597451496,
+        "synthetic_p90": 132.27639773001007,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": -0.8741997556626105
+      },
+      {
+        "metric": "tar_250",
+        "key": true,
+        "real_p10": 0.5227274799411652,
+        "real_median": 7.743475979799376,
+        "real_p90": 21.83176073853414,
+        "real_n": 64,
+        "synthetic_p10": 0.8379629629629629,
+        "synthetic_median": 1.3194444444444444,
+        "synthetic_p90": 2.5324074074074074,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": -0.6312377007867881
+      },
+      {
+        "metric": "tbr_70",
+        "key": true,
+        "real_p10": 0.15733131617410898,
+        "real_median": 2.4758311718934216,
+        "real_p90": 6.76881824328952,
+        "real_n": 64,
+        "synthetic_p10": 3.1064814814814814,
+        "synthetic_median": 7.106481481481482,
+        "synthetic_p90": 8.310185185185185,
+        "synthetic_n": 3,
+        "inside": false,
+        "gap_in_real_iqr": 1.5150398191040386
+      },
+      {
+        "metric": "tdd",
+        "key": true,
+        "real_p10": 15.077416944444433,
+        "real_median": 35.53619305555554,
+        "real_p90": 70.33675638888889,
+        "real_n": 64,
+        "synthetic_p10": 28.74191454356024,
+        "synthetic_median": 92.94017872234281,
+        "synthetic_p90": 100.31251771162225,
+        "synthetic_n": 3,
+        "inside": false,
+        "gap_in_real_iqr": 2.498396654896008
+      },
+      {
+        "metric": "tir_70_180",
+        "key": true,
+        "real_p10": 47.351110504433414,
+        "real_median": 65.12816947417369,
+        "real_p90": 88.62868810183389,
+        "real_n": 64,
+        "synthetic_p10": 78.04166666666667,
+        "synthetic_median": 81.04166666666667,
+        "synthetic_p90": 83.15277777777779,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": 0.7124358530206454
+      },
+      {
+        "metric": "autocorr_1h",
+        "key": false,
+        "real_p10": 0.5436610591564767,
+        "real_median": 0.742970217652787,
+        "real_p90": 0.8376835204894224,
+        "real_n": 64,
+        "synthetic_p10": 0.6933870487902314,
+        "synthetic_median": 0.7031873465874581,
+        "synthetic_p90": 0.7864368363840841,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": -0.2574344800231136
+      },
+      {
+        "metric": "basal_share",
+        "key": false,
+        "real_p10": 35.216537170019464,
+        "real_median": 51.141144547954,
+        "real_p90": 71.33525932542008,
+        "real_n": 64,
+        "synthetic_p10": 30.421649877953723,
+        "synthetic_median": 33.09137032566225,
+        "synthetic_p90": 48.23294293089968,
+        "synthetic_n": 3,
+        "inside": false,
+        "gap_in_real_iqr": -0.8337570566341769
+      },
+      {
+        "metric": "boluses_per_day",
+        "key": false,
+        "real_p10": 4.873333333333333,
+        "real_median": 8.733333333333333,
+        "real_p90": 17.413333333333338,
+        "real_n": 63,
+        "synthetic_p10": 5.046666666666667,
+        "synthetic_median": 8.033333333333333,
+        "synthetic_p90": 8.993333333333332,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": -0.10526315789473673
+      },
+      {
+        "metric": "tar_180",
+        "key": false,
+        "real_p10": 8.156937077384455,
+        "real_median": 31.222898672491162,
+        "real_p90": 47.13434184656746,
+        "real_n": 64,
+        "synthetic_p10": 10.189814814814815,
+        "synthetic_median": 14.097222222222221,
+        "synthetic_p90": 16.300925925925924,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": -0.7019907763463867
+      },
+      {
+        "metric": "tbr_54",
+        "key": false,
+        "real_p10": 0.015385709023067282,
+        "real_median": 0.27657108830782484,
+        "real_p90": 2.0243403141520533,
+        "real_n": 64,
+        "synthetic_p10": 0.5509259259259259,
+        "synthetic_median": 1.4583333333333333,
+        "synthetic_p90": 2.0416666666666665,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": 1.177081624163227
+      },
+      {
+        "metric": "within_daily_sd",
+        "key": false,
+        "real_p10": null,
+        "real_median": null,
+        "real_p90": null,
+        "real_n": 0,
+        "synthetic_p10": 14.227454160991426,
+        "synthetic_median": 14.510140585831083,
+        "synthetic_p90": 16.18215522893991,
+        "synthetic_n": 3,
+        "inside": false,
+        "gap_in_real_iqr": null
+      }
+    ],
+    "variability": {
+      "n_people": 3,
+      "between_sd": 7.008631986550138,
+      "within_sd": 14.51014058583108,
+      "within_tar_sd": 2.673136806712087,
+      "lag1": 0.1514056230617394,
+      "lag7": -0.004454566456763921,
+      "block14": 0.2120578639216903
+    },
+    "nominal_rows": 25920,
+    "train_rows": 132772529,
+    "confirmation": {
+      "z": [
+        [
+          11.86064162837784,
+          0.0,
+          1.1764400431749384,
+          3.793657290757281,
+          4.844633084201846,
+          7.335977539338061,
+          2.0597442804015307,
+          2.1334104806510905
+        ],
+        [
+          8.244547526744517,
+          0.4892758659243384,
+          0.14187124824929684,
+          3.6051168549939248,
+          6.565060658316912,
+          7.8225855920157645,
+          1.635178092757584,
+          1.085692696301319
+        ],
+        [
+          8.173628488272486,
+          3.7551922709692978,
+          0.13532334448394467,
+          3.7226362524111862,
+          7.600091546778327,
+          8.244791806680109,
+          1.7893002893654568,
+          3.9046780496225213
+        ],
+        [
+          8.657674047368344,
+          4.550265553096347,
+          0.24882034308338216,
+          4.432735451807405,
+          8.101516762753185,
+          7.181962162694494,
+          1.7457263747319902,
+          0.5332412231499385
+        ],
+        [
+          9.131202282876673,
+          1.11310259497787,
+          0.5347454741704266,
+          4.5740882324719365,
+          8.17290020403773,
+          7.05684371399018,
+          2.04702834746395,
+          4.291843894114482
+        ],
+        [
+          9.565829868722556,
+          0.08562327653675923,
+          0.6264161268853569,
+          4.24002538314867,
+          7.394345666716612,
+          7.130357206339862,
+          2.1398940631927292,
+          0.5749407760471599
+        ],
+        [
+          8.90341269784819,
+          0.036695689944325385,
+          0.18334130542986055,
+          3.2875679364465373,
+          5.313489224678776,
+          8.303280102687285,
+          2.014306813625835,
+          1.1426926816024685
+        ]
+      ],
+      "numerical": [
+        {
+          "numeric": true,
+          "envelope": true,
+          "variable": true,
+          "repair": 0.0,
+          "invalid": 0.0,
+          "clip": 0.0
+        },
+        {
+          "numeric": true,
+          "envelope": true,
+          "variable": true,
+          "repair": 0.0,
+          "invalid": 0.0,
+          "clip": 0.0
+        },
+        {
+          "numeric": true,
+          "envelope": true,
+          "variable": true,
+          "repair": 0.0,
+          "invalid": 0.0,
+          "clip": 0.004861111111111111
+        },
+        {
+          "numeric": true,
+          "envelope": true,
+          "variable": true,
+          "repair": 0.0,
+          "invalid": 0.0,
+          "clip": 0.004976851851851852
+        },
+        {
+          "numeric": true,
+          "envelope": true,
+          "variable": true,
+          "repair": 0.0,
+          "invalid": 0.0,
+          "clip": 0.002777777777777778
+        },
+        {
+          "numeric": true,
+          "envelope": true,
+          "variable": true,
+          "repair": 0.0,
+          "invalid": 0.0,
+          "clip": 0.0025462962962962965
+        },
+        {
+          "numeric": true,
+          "envelope": true,
+          "variable": true,
+          "repair": 0.0,
+          "invalid": 0.0,
+          "clip": 0.0
+        }
+      ],
+      "kept_selected_indices": [
+        2,
+        3,
+        4
+      ],
+      "seed": 20276027
+    },
+    "decision": "Separated 30-day behavioral archetypes in a bounded local search, not identified independent patients or demonstrated useful training capacity"
+  },
+  "maximum_packing": {
+    "stages": [
+      {
+        "attempted_prefix": 16,
+        "distance_only": {
+          "selected_indices": [
+            2,
+            9,
+            10
+          ],
+          "count": 3,
+          "upper_bound": 3,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "eligible": 8,
+          "conflict_edges": 13,
+          "quality_constraints": 0,
+          "optimal": true
+        },
+        "realism_and_variation_constrained": {
+          "selected_indices": [],
+          "count": 0,
+          "upper_bound": 0,
+          "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "eligible": 8,
+          "conflict_edges": 13,
+          "quality_constraints": 40,
+          "optimal": false
+        }
+      },
+      {
+        "attempted_prefix": 64,
+        "distance_only": {
+          "selected_indices": [
+            2,
+            9,
+            46
+          ],
+          "count": 3,
+          "upper_bound": 3,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "eligible": 13,
+          "conflict_edges": 36,
+          "quality_constraints": 0,
+          "optimal": true
+        },
+        "realism_and_variation_constrained": {
+          "selected_indices": [],
+          "count": 0,
+          "upper_bound": 0,
+          "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+          "eligible": 13,
+          "conflict_edges": 36,
+          "quality_constraints": 40,
+          "optimal": false
+        }
+      },
+      {
+        "attempted_prefix": 128,
+        "distance_only": {
+          "selected_indices": [
+            2,
+            46,
+            91,
+            117
+          ],
+          "count": 4,
+          "upper_bound": 4,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "eligible": 19,
+          "conflict_edges": 80,
+          "quality_constraints": 0,
+          "optimal": true
+        },
+        "realism_and_variation_constrained": {
+          "selected_indices": [
+            15,
+            46,
+            79
+          ],
+          "count": 3,
+          "upper_bound": 3,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "eligible": 19,
+          "conflict_edges": 80,
+          "quality_constraints": 40,
+          "optimal": true
+        }
+      },
+      {
+        "attempted_prefix": 256,
+        "distance_only": {
+          "selected_indices": [
+            8,
+            46,
+            117,
+            121,
+            203,
+            245
+          ],
+          "count": 6,
+          "upper_bound": 6,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "eligible": 24,
+          "conflict_edges": 137,
+          "quality_constraints": 0,
+          "optimal": true
+        },
+        "realism_and_variation_constrained": {
+          "selected_indices": [
+            9,
+            46,
+            95,
+            121,
+            245
+          ],
+          "count": 5,
+          "upper_bound": 5,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "eligible": 24,
+          "conflict_edges": 137,
+          "quality_constraints": 40,
+          "optimal": true
+        }
+      },
+      {
+        "attempted_prefix": 512,
+        "distance_only": {
+          "selected_indices": [
+            9,
+            11,
+            121,
+            203,
+            283,
+            288,
+            329,
+            356,
+            462
+          ],
+          "count": 9,
+          "upper_bound": 9,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "eligible": 46,
+          "conflict_edges": 492,
+          "quality_constraints": 0,
+          "optimal": true
+        },
+        "realism_and_variation_constrained": {
+          "selected_indices": [
+            11,
+            117,
+            121,
+            203,
+            245,
+            283,
+            288,
+            329,
+            356
+          ],
+          "count": 9,
+          "upper_bound": 9,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "eligible": 46,
+          "conflict_edges": 492,
+          "quality_constraints": 40,
+          "optimal": true
+        }
+      },
+      {
+        "attempted_prefix": 1024,
+        "distance_only": {
+          "selected_indices": [
+            15,
+            41,
+            46,
+            117,
+            203,
+            245,
+            308,
+            553,
+            916,
+            1008,
+            1019
+          ],
+          "count": 11,
+          "upper_bound": 11,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "eligible": 80,
+          "conflict_edges": 1428,
+          "quality_constraints": 0,
+          "optimal": true
+        },
+        "realism_and_variation_constrained": {
+          "selected_indices": [
+            9,
+            11,
+            46,
+            121,
+            203,
+            245,
+            329,
+            356,
+            779,
+            916,
+            1008
+          ],
+          "count": 11,
+          "upper_bound": 11,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "eligible": 80,
+          "conflict_edges": 1428,
+          "quality_constraints": 40,
+          "optimal": true
+        }
+      },
+      {
+        "attempted_prefix": 2048,
+        "distance_only": {
+          "selected_indices": [
+            9,
+            41,
+            121,
+            329,
+            462,
+            484,
+            553,
+            916,
+            1028,
+            1269,
+            1725,
+            1844,
+            1892,
+            1930
+          ],
+          "count": 14,
+          "upper_bound": 14,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "eligible": 153,
+          "conflict_edges": 5025,
+          "quality_constraints": 0,
+          "optimal": true
+        },
+        "realism_and_variation_constrained": {
+          "selected_indices": [
+            9,
+            41,
+            121,
+            329,
+            462,
+            484,
+            553,
+            916,
+            1028,
+            1269,
+            1725,
+            1844,
+            1892,
+            1930
+          ],
+          "count": 14,
+          "upper_bound": 14,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "eligible": 153,
+          "conflict_edges": 5025,
+          "quality_constraints": 40,
+          "optimal": true
+        }
+      },
+      {
+        "attempted_prefix": 4096,
+        "distance_only": {
+          "selected_indices": [
+            9,
+            41,
+            245,
+            425,
+            553,
+            1239,
+            1269,
+            1648,
+            1844,
+            1892,
+            2078,
+            2217,
+            2649,
+            2907,
+            3022,
+            3252,
+            3449
+          ],
+          "count": 17,
+          "upper_bound": 17,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "eligible": 303,
+          "conflict_edges": 19484,
+          "quality_constraints": 0,
+          "optimal": true
+        },
+        "realism_and_variation_constrained": {
+          "selected_indices": [
+            9,
+            41,
+            245,
+            425,
+            553,
+            1269,
+            1648,
+            1844,
+            1892,
+            2078,
+            2217,
+            2649,
+            2887,
+            2907,
+            3022,
+            3252,
+            3449
+          ],
+          "count": 17,
+          "upper_bound": 17,
+          "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+          "eligible": 303,
+          "conflict_edges": 19484,
+          "quality_constraints": 40,
+          "optimal": true
+        }
+      }
+    ],
+    "sensitivity": [
+      {
+        "null": "food_median",
+        "multiplier": 1.0,
+        "selected_indices": [
+          8,
+          9,
+          11,
+          13,
+          46,
+          67,
+          248,
+          264,
+          326,
+          395,
+          520,
+          633,
+          636,
+          660,
+          814,
+          914,
+          937,
+          952,
+          973,
+          1181,
+          1252,
+          1381,
+          1437,
+          1464,
+          1550,
+          1578,
+          1630,
+          1704,
+          1724,
+          1753,
+          1764,
+          1773,
+          1816,
+          1835,
+          1864,
+          2007,
+          2028,
+          2043,
+          2077,
+          2091,
+          2211,
+          2403,
+          2485,
+          2607,
+          2675,
+          2723,
+          2734,
+          2741,
+          2744,
+          2919,
+          2957,
+          2988,
+          3068,
+          3080,
+          3189,
+          3288,
+          3327,
+          3388,
+          3429,
+          3476,
+          3516,
+          3626,
+          3732,
+          3788,
+          3961,
+          3963,
+          3972,
+          3979,
+          4056,
+          4076
+        ],
+        "count": 70,
+        "upper_bound": 70,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 366,
+        "conflict_edges": 6050,
+        "quality_constraints": 0,
+        "optimal": true
+      },
+      {
+        "null": "food_median",
+        "multiplier": 1.25,
+        "selected_indices": [
+          4,
+          8,
+          9,
+          11,
+          13,
+          47,
+          52,
+          67,
+          302,
+          360,
+          520,
+          522,
+          559,
+          633,
+          914,
+          937,
+          952,
+          973,
+          1179,
+          1639,
+          1704,
+          1764,
+          1816,
+          1864,
+          2028,
+          2094,
+          2403,
+          2621,
+          2675,
+          2723,
+          2741,
+          2988,
+          3220,
+          3300,
+          3380,
+          3395,
+          3516,
+          3788,
+          3961,
+          3963,
+          4056
+        ],
+        "count": 41,
+        "upper_bound": 41,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 309,
+        "conflict_edges": 8909,
+        "quality_constraints": 0,
+        "optimal": true
+      },
+      {
+        "null": "food_median",
+        "multiplier": 1.5,
+        "selected_indices": [
+          8,
+          11,
+          15,
+          248,
+          952,
+          1252,
+          1288,
+          1464,
+          1764,
+          2040,
+          2091,
+          2094,
+          2100,
+          2187,
+          2371,
+          3166,
+          3189,
+          3300,
+          3327,
+          3476,
+          3516,
+          3941,
+          3963
+        ],
+        "count": 23,
+        "upper_bound": 23,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 211,
+        "conflict_edges": 6914,
+        "quality_constraints": 0,
+        "optimal": true
+      },
+      {
+        "null": "food_p90",
+        "multiplier": 1.0,
+        "selected_indices": [
+          9,
+          11,
+          245,
+          308,
+          553,
+          585,
+          601,
+          949,
+          1028,
+          1239,
+          1269,
+          1451,
+          1550,
+          1631,
+          1865,
+          1892,
+          1924,
+          1930,
+          2371,
+          2403,
+          2452,
+          2661,
+          2907,
+          2985,
+          3401,
+          3675,
+          3940,
+          3963,
+          4080
+        ],
+        "count": 29,
+        "upper_bound": 29,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 477,
+        "conflict_edges": 36768,
+        "quality_constraints": 0,
+        "optimal": true
+      },
+      {
+        "null": "food_p90",
+        "multiplier": 1.25,
+        "selected_indices": [
+          9,
+          41,
+          245,
+          425,
+          553,
+          1239,
+          1269,
+          1648,
+          1844,
+          1892,
+          2078,
+          2217,
+          2649,
+          2907,
+          3022,
+          3252,
+          3449
+        ],
+        "count": 17,
+        "upper_bound": 17,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 303,
+        "conflict_edges": 19484,
+        "quality_constraints": 0,
+        "optimal": true
+      },
+      {
+        "null": "food_p90",
+        "multiplier": 1.5,
+        "selected_indices": [
+          9,
+          457,
+          585,
+          677,
+          1019,
+          1145,
+          1648,
+          2907,
+          3252,
+          3801
+        ],
+        "count": 10,
+        "upper_bound": 10,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eligible": 139,
+        "conflict_edges": 4369,
+        "quality_constraints": 0,
+        "optimal": true
+      }
+    ],
+    "confirm_indices": [
+      9,
+      41,
+      245,
+      425,
+      553,
+      1269,
+      1648,
+      1844,
+      1892,
+      2078,
+      2217,
+      2649,
+      2887,
+      2907,
+      3022,
+      3252,
+      3449
+    ],
+    "selection_type": "realism_constrained",
+    "warning": "Integer maximum/bound only within sampled candidates, fixed distance and sufficient median constraints. Not a global physiological capacity ceiling or forecasting-usefulness proof."
+  },
+  "first_confirmation": {
+    "selection": {
+      "selected": [
+        {
+          "parent": 9,
+          "variant": 0,
+          "axes": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pair_index": 9,
+          "clinical_profile": "ReplaceBG:156",
+          "anchor_pair_index": 25,
+          "need_factor": 0.9999999999999999,
+          "food_factor": 1.0000000000000002
+        },
+        {
+          "parent": 9,
+          "variant": 2,
+          "axes": [
+            0.7273219461939565,
+            0.48027430686747197,
+            0.7495698741540048
+          ],
+          "pair_index": 41,
+          "clinical_profile": "ReplaceBG:156",
+          "anchor_pair_index": 25,
+          "need_factor": 1.176924416330408,
+          "food_factor": 0.9745258293447542
+        },
+        {
+          "parent": 5,
+          "variant": 15,
+          "axes": [
+            0.9751147514188578,
+            0.4756644613869813,
+            0.45030750731949554
+          ],
+          "pair_index": 245,
+          "clinical_profile": "ReplaceBG:26",
+          "anchor_pair_index": 69,
+          "need_factor": 0.51481693994125,
+          "food_factor": 1.5212004885542512
+        },
+        {
+          "parent": 9,
+          "variant": 26,
+          "axes": [
+            0.8962938654259228,
+            0.46168133917159754,
+            0.6937468308271567
+          ],
+          "pair_index": 425,
+          "clinical_profile": "ReplaceBG:156",
+          "anchor_pair_index": 25,
+          "need_factor": 0.5132302523327058,
+          "food_factor": 1.6112319163944526
+        },
+        {
+          "parent": 9,
+          "variant": 34,
+          "axes": [
+            0.7563508752470761,
+            0.8776381364175248,
+            0.985504433722809
+          ],
+          "pair_index": 553,
+          "clinical_profile": "ReplaceBG:156",
+          "anchor_pair_index": 25,
+          "need_factor": 0.6187235262804055,
+          "food_factor": 1.190876876715368
+        },
+        {
+          "parent": 5,
+          "variant": 79,
+          "axes": [
+            0.9730910176959557,
+            0.9666939634352332,
+            0.9242407571425066
+          ],
+          "pair_index": 1269,
+          "clinical_profile": "ReplaceBG:26",
+          "anchor_pair_index": 69,
+          "need_factor": 2.657529325867498,
+          "food_factor": 0.7870001808159808
+        },
+        {
+          "parent": 0,
+          "variant": 103,
+          "axes": [
+            0.23796602152448781,
+            0.48373794275020815,
+            0.6781978879011995
+          ],
+          "pair_index": 1648,
+          "clinical_profile": "ReplaceBG:65",
+          "anchor_pair_index": 0,
+          "need_factor": 1.6216207298357614,
+          "food_factor": 0.8080351304272508
+        },
+        {
+          "parent": 4,
+          "variant": 115,
+          "axes": [
+            0.8324915877545868,
+            0.4873935890576544,
+            0.5695832007116657
+          ],
+          "pair_index": 1844,
+          "clinical_profile": "Loop:666",
+          "anchor_pair_index": 84,
+          "need_factor": 2.692624037952838,
+          "food_factor": 1.135756037333314
+        },
+        {
+          "parent": 4,
+          "variant": 118,
+          "axes": [
+            0.7642119618097671,
+            0.786896580609062,
+            0.4026665998518825
+          ],
+          "pair_index": 1892,
+          "clinical_profile": "Loop:666",
+          "anchor_pair_index": 84,
+          "need_factor": 1.833667938318723,
+          "food_factor": 1.3273864965738102
+        },
+        {
+          "parent": 14,
+          "variant": 129,
+          "axes": [
+            0.14928390659978552,
+            0.7068077553930545,
+            0.47592504424205945
+          ],
+          "pair_index": 2078,
+          "clinical_profile": "ReplaceBG:273",
+          "anchor_pair_index": 46,
+          "need_factor": 0.4715968522574594,
+          "food_factor": 1.131928111965195
+        },
+        {
+          "parent": 9,
+          "variant": 138,
+          "axes": [
+            0.8096854283159305,
+            0.496294314019969,
+            0.9129441803921943
+          ],
+          "pair_index": 2217,
+          "clinical_profile": "ReplaceBG:156",
+          "anchor_pair_index": 25,
+          "need_factor": 1.9136563697429922,
+          "food_factor": 1.8194826630902177
+        },
+        {
+          "parent": 9,
+          "variant": 165,
+          "axes": [
+            0.7468957398313042,
+            0.4275408669603447,
+            0.5516531732064196
+          ],
+          "pair_index": 2649,
+          "clinical_profile": "ReplaceBG:156",
+          "anchor_pair_index": 25,
+          "need_factor": 0.5312806099940801,
+          "food_factor": 1.1956539846948686
+        },
+        {
+          "parent": 7,
+          "variant": 180,
+          "axes": [
+            0.5834815272134282,
+            0.6085607308529499,
+            0.44760202553942396
+          ],
+          "pair_index": 2887,
+          "clinical_profile": "Loop:255",
+          "anchor_pair_index": 71,
+          "need_factor": 0.8497821152596075,
+          "food_factor": 1.0589539031168609
+        },
+        {
+          "parent": 11,
+          "variant": 181,
+          "axes": [
+            0.2546599274124906,
+            0.40287952024839474,
+            0.8680359528037437
+          ],
+          "pair_index": 2907,
+          "clinical_profile": "ReplaceBG:274",
+          "anchor_pair_index": 91,
+          "need_factor": 1.182126279837881,
+          "food_factor": 1.4962775925793717
+        },
+        {
+          "parent": 14,
+          "variant": 188,
+          "axes": [
+            0.3356990133338407,
+            0.9840491889851347,
+            0.40629601532346926
+          ],
+          "pair_index": 3022,
+          "clinical_profile": "ReplaceBG:273",
+          "anchor_pair_index": 46,
+          "need_factor": 1.7296742266095453,
+          "food_factor": 1.418158696026681
+        },
+        {
+          "parent": 4,
+          "variant": 203,
+          "axes": [
+            0.7405475823696906,
+            0.4359618741692691,
+            0.4368647280851013
+          ],
+          "pair_index": 3252,
+          "clinical_profile": "Loop:666",
+          "anchor_pair_index": 84,
+          "need_factor": 1.4667983361736419,
+          "food_factor": 1.1017750115470306
+        },
+        {
+          "parent": 9,
+          "variant": 215,
+          "axes": [
+            0.8671321121081367,
+            0.4327001919035532,
+            0.7741002260941816
+          ],
+          "pair_index": 3449,
+          "clinical_profile": "ReplaceBG:156",
+          "anchor_pair_index": 25,
+          "need_factor": 1.8139805767820052,
+          "food_factor": 1.2373394326692781
+        }
+      ],
+      "seed": 20276719,
+      "selection_type": "realism_constrained",
+      "source_maximum_packing_sha256": "13c0069e10fd964de73811974a0a6f6db868ef9ebb7ba9e2336ecad8307d4724",
+      "source_sha256": "27eede24a2b4cafd8d888a4c2e1de64ca8d55fdaefbd0778c88196cd57cea68f",
+      "rule": "No coefficient changes. Drop any numerical/individual failure and both endpoints of any fresh-calendar collision; no winner selection or refill.",
+      "warning": "New confirmation calendar chosen before observing it; no refilling after failures"
+    },
+    "attempted": 17,
+    "individual_pass": 10,
+    "collision_free": 13,
+    "confirmed_users": 6,
+    "clinical_profiles": 5,
+    "kept_indices": [
+      0,
+      2,
+      6,
+      8,
+      13,
+      16
+    ],
+    "kept": [
+      {
+        "parent": 9,
+        "variant": 0,
+        "axes": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pair_index": 9,
+        "clinical_profile": "ReplaceBG:156",
+        "anchor_pair_index": 25,
+        "need_factor": 0.9999999999999999,
+        "food_factor": 1.0000000000000002
+      },
+      {
+        "parent": 5,
+        "variant": 15,
+        "axes": [
+          0.9751147514188578,
+          0.4756644613869813,
+          0.45030750731949554
+        ],
+        "pair_index": 245,
+        "clinical_profile": "ReplaceBG:26",
+        "anchor_pair_index": 69,
+        "need_factor": 0.51481693994125,
+        "food_factor": 1.5212004885542512
+      },
+      {
+        "parent": 0,
+        "variant": 103,
+        "axes": [
+          0.23796602152448781,
+          0.48373794275020815,
+          0.6781978879011995
+        ],
+        "pair_index": 1648,
+        "clinical_profile": "ReplaceBG:65",
+        "anchor_pair_index": 0,
+        "need_factor": 1.6216207298357614,
+        "food_factor": 0.8080351304272508
+      },
+      {
+        "parent": 4,
+        "variant": 118,
+        "axes": [
+          0.7642119618097671,
+          0.786896580609062,
+          0.4026665998518825
+        ],
+        "pair_index": 1892,
+        "clinical_profile": "Loop:666",
+        "anchor_pair_index": 84,
+        "need_factor": 1.833667938318723,
+        "food_factor": 1.3273864965738102
+      },
+      {
+        "parent": 11,
+        "variant": 181,
+        "axes": [
+          0.2546599274124906,
+          0.40287952024839474,
+          0.8680359528037437
+        ],
+        "pair_index": 2907,
+        "clinical_profile": "ReplaceBG:274",
+        "anchor_pair_index": 91,
+        "need_factor": 1.182126279837881,
+        "food_factor": 1.4962775925793717
+      },
+      {
+        "parent": 9,
+        "variant": 215,
+        "axes": [
+          0.8671321121081367,
+          0.4327001919035532,
+          0.7741002260941816
+        ],
+        "pair_index": 3449,
+        "clinical_profile": "ReplaceBG:156",
+        "anchor_pair_index": 25,
+        "need_factor": 1.8139805767820052,
+        "food_factor": 1.2373394326692781
+      }
+    ],
+    "numerical": [
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.0
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.0
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.0028935185185185184
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.0033564814814814816
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.0
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": false,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.0
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.0019675925925925924
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": false,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.0
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.001388888888888889
+      },
+      {
+        "numeric": false,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.005694444444444445,
+        "invalid": 0.0,
+        "clip": 0.01597222222222222
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": false,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.008680555555555556
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.0
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": false,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.0
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.004976851851851852
+      },
+      {
+        "numeric": false,
+        "envelope": false,
+        "variable": true,
+        "repair": 0.006394675925925926,
+        "invalid": 0.0,
+        "clip": 0.011574074074074073
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": false,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.0
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.0
+      }
+    ],
+    "z": [
+      [
+        8.99195231843171,
+        0.2874495712305489,
+        0.13314070989549395,
+        3.3041234940453172,
+        5.850017162924366,
+        8.586031671049696,
+        2.301925019754294,
+        1.1190532013119812
+      ],
+      [
+        10.17572132305127,
+        0.006115948324054231,
+        0.2291766317873257,
+        3.5203555241913285,
+        5.185542743065527,
+        7.876554384601711,
+        2.706907355799471,
+        1.3538885427792224
+      ],
+      [
+        8.45836133728683,
+        3.865279340802273,
+        0.21389818966817065,
+        4.248097060652047,
+        7.737582804327075,
+        7.059289295702927,
+        1.7410895936575819,
+        0.5027762904688808
+      ],
+      [
+        9.615950994753959,
+        0.15901465642541,
+        0.7464610292501465,
+        4.075834539179873,
+        7.6275148339041365,
+        7.802267283666443,
+        3.3875981945008387,
+        0.6583400545579243
+      ],
+      [
+        10.715373541774776,
+        0.09173922486081346,
+        0.6984430683042305,
+        3.562087742502473,
+        5.971299925562546,
+        8.422572902930098,
+        2.79533799162773,
+        0.7391893942217415
+      ],
+      [
+        7.772099493687699,
+        2.360756053084933,
+        0.0,
+        3.202803898903247,
+        6.151309320746873,
+        8.636434824249575,
+        1.5663802777856608,
+        2.07243989117631
+      ],
+      [
+        13.493081898278021,
+        0.0,
+        2.056041782320579,
+        4.023206830211267,
+        4.290756590275614,
+        6.4206583288547785,
+        1.9583249898597364,
+        3.958251203941189
+      ],
+      [
+        8.986571661131128,
+        0.08562327653675923,
+        0.2510029776718329,
+        4.1254377493821215,
+        6.095561523944061,
+        5.923818657154253,
+        1.5365044197305793,
+        3.6073147536991144
+      ],
+      [
+        10.133956946344451,
+        0.07339137988865077,
+        1.1524310627019805,
+        4.795049772324702,
+        7.863874010643939,
+        6.34238652154471,
+        2.0614523858602087,
+        2.652261882889762
+      ],
+      [
+        10.47573101249883,
+        1.8653642388365401,
+        1.898892091952127,
+        5.727496744145168,
+        9.813683105054682,
+        6.7883596944834474,
+        3.169816579511059,
+        0.8704125702447563
+      ],
+      [
+        10.213620902069717,
+        0.06727543156459655,
+        1.0454819678678953,
+        3.9502808753931102,
+        7.856715160838107,
+        8.360694011848622,
+        3.943244436470789,
+        2.5890192380366375
+      ],
+      [
+        9.990101851466777,
+        0.012231896648108462,
+        0.6067724155893004,
+        3.9756806913252682,
+        6.564148588454466,
+        7.470690971733482,
+        3.1665238647624245,
+        0.6389237891497758
+      ],
+      [
+        12.283988165709832,
+        0.0,
+        0.868688566203387,
+        3.9607439037320336,
+        4.437667699563932,
+        6.516149403201826,
+        1.4827371412296328,
+        0.5291957219975969
+      ],
+      [
+        9.23161768255602,
+        2.7215970042041326,
+        0.09821855648028242,
+        3.8916563668428763,
+        7.107109715927924,
+        7.983241038220804,
+        2.145370406625715,
+        4.1997597781349665
+      ],
+      [
+        9.439813708456041,
+        3.284264250017122,
+        1.5998711533343783,
+        5.347769478259292,
+        11.234469490177778,
+        7.535186701204401,
+        3.4617817797501256,
+        3.4189345510852647
+      ],
+      [
+        10.357311024586284,
+        0.012231896648108462,
+        0.5740328967625395,
+        4.4670894041449865,
+        5.453870150360621,
+        4.748224070914435,
+        1.4443703827366225,
+        2.009191625061755
+      ],
+      [
+        9.29580539481665,
+        0.079507328212705,
+        0.3252125536791574,
+        3.6455144989062536,
+        6.2787697875877395,
+        7.95471853383265,
+        2.6657356494246565,
+        2.1671315012808963
+      ]
+    ],
+    "population_gate": 9,
+    "gate_rows": [
+      {
+        "metric": "carbs_per_day",
+        "key": true,
+        "real_p10": 41.7,
+        "real_median": 135.05,
+        "real_p90": 223.81666666666666,
+        "real_n": 56,
+        "synthetic_p10": 54.18314688085789,
+        "synthetic_median": 120.02749864733036,
+        "synthetic_p90": 155.90878666584783,
+        "synthetic_n": 6,
+        "inside": true,
+        "gap_in_real_iqr": -0.19680712884772347
+      },
+      {
+        "metric": "cv",
+        "key": true,
+        "real_p10": 26.44014771185747,
+        "real_median": 34.4046462426864,
+        "real_p90": 43.69588454886525,
+        "real_n": 64,
+        "synthetic_p10": 23.710368364816823,
+        "synthetic_median": 31.297822201708748,
+        "synthetic_p90": 36.47811272724779,
+        "synthetic_n": 6,
+        "inside": true,
+        "gap_in_real_iqr": -0.3871320893702947
+      },
+      {
+        "metric": "meal_rise",
+        "key": true,
+        "real_p10": 27.0,
+        "real_median": 41.0,
+        "real_p90": 68.2,
+        "real_n": 55,
+        "synthetic_p10": 26.76648003503364,
+        "synthetic_median": 49.58514497372031,
+        "synthetic_p90": 71.84392166769908,
+        "synthetic_n": 5,
+        "inside": true,
+        "gap_in_real_iqr": 0.36925354725678755
+      },
+      {
+        "metric": "mean_abs_step",
+        "key": true,
+        "real_p10": 2.7969138079683606,
+        "real_median": 3.830568041984931,
+        "real_p90": 5.4071519153376615,
+        "real_n": 64,
+        "synthetic_p10": 2.6861957484351437,
+        "synthetic_median": 3.0592776042343113,
+        "synthetic_p90": 3.4953853135737223,
+        "synthetic_n": 6,
+        "inside": true,
+        "gap_in_real_iqr": -0.7538773059285193
+      },
+      {
+        "metric": "mean_glucose",
+        "key": true,
+        "real_p10": 125.92709621348371,
+        "real_median": 157.04004518757546,
+        "real_p90": 187.93236832092072,
+        "real_n": 64,
+        "synthetic_p10": 127.71900011000697,
+        "synthetic_median": 135.60237350127275,
+        "synthetic_p90": 172.92650644171025,
+        "synthetic_n": 6,
+        "inside": true,
+        "gap_in_real_iqr": -0.6183277047281747
+      },
+      {
+        "metric": "tar_250",
+        "key": true,
+        "real_p10": 0.5227274799411652,
+        "real_median": 7.743475979799376,
+        "real_p90": 21.83176073853414,
+        "real_n": 64,
+        "synthetic_p10": 0.6134259259259258,
+        "synthetic_median": 1.4293981481481481,
+        "synthetic_p90": 8.506944444444445,
+        "synthetic_n": 6,
+        "inside": true,
+        "gap_in_real_iqr": -0.6204334382708067
+      },
+      {
+        "metric": "tbr_70",
+        "key": true,
+        "real_p10": 0.15733131617410898,
+        "real_median": 2.4758311718934216,
+        "real_p90": 6.76881824328952,
+        "real_n": 64,
+        "synthetic_p10": 0.06944444444444445,
+        "synthetic_median": 0.3472222222222222,
+        "synthetic_p90": 6.232638888888888,
+        "synthetic_n": 6,
+        "inside": true,
+        "gap_in_real_iqr": -0.6964307607887539
+      },
+      {
+        "metric": "tdd",
+        "key": true,
+        "real_p10": 15.077416944444433,
+        "real_median": 35.53619305555554,
+        "real_p90": 70.33675638888889,
+        "real_n": 64,
+        "synthetic_p10": 19.301607060517014,
+        "synthetic_median": 57.35623741135316,
+        "synthetic_p90": 97.08956654778385,
+        "synthetic_n": 6,
+        "inside": true,
+        "gap_in_real_iqr": 0.9496749257908863
+      },
+      {
+        "metric": "tir_70_180",
+        "key": true,
+        "real_p10": 47.351110504433414,
+        "real_median": 65.12816947417369,
+        "real_p90": 88.62868810183389,
+        "real_n": 64,
+        "synthetic_p10": 59.56597222222223,
+        "synthetic_median": 81.09375,
+        "synthetic_p90": 89.92476851851853,
+        "synthetic_n": 6,
+        "inside": true,
+        "gap_in_real_iqr": 0.7147675864895772
+      },
+      {
+        "metric": "autocorr_1h",
+        "key": false,
+        "real_p10": 0.5436610591564767,
+        "real_median": 0.742970217652787,
+        "real_p90": 0.8376835204894224,
+        "real_n": 64,
+        "synthetic_p10": 0.6248161323758639,
+        "synthetic_median": 0.7350122493080269,
+        "synthetic_p90": 0.8111503964638422,
+        "synthetic_n": 6,
+        "inside": true,
+        "gap_in_real_iqr": -0.051495917414043635
+      },
+      {
+        "metric": "basal_share",
+        "key": false,
+        "real_p10": 35.216537170019464,
+        "real_median": 51.141144547954,
+        "real_p90": 71.33525932542008,
+        "real_n": 64,
+        "synthetic_p10": 34.7832290569972,
+        "synthetic_median": 50.75251821096154,
+        "synthetic_p90": 75.7398026148239,
+        "synthetic_n": 6,
+        "inside": true,
+        "gap_in_real_iqr": -0.017951468360262634
+      },
+      {
+        "metric": "boluses_per_day",
+        "key": false,
+        "real_p10": 4.873333333333333,
+        "real_median": 8.733333333333333,
+        "real_p90": 17.413333333333338,
+        "real_n": 63,
+        "synthetic_p10": 3.8666666666666667,
+        "synthetic_median": 4.583333333333333,
+        "synthetic_p90": 19.016666666666666,
+        "synthetic_n": 6,
+        "inside": false,
+        "gap_in_real_iqr": -0.6240601503759398
+      },
+      {
+        "metric": "tar_180",
+        "key": false,
+        "real_p10": 8.156937077384455,
+        "real_median": 31.222898672491162,
+        "real_p90": 47.13434184656746,
+        "real_n": 64,
+        "synthetic_p10": 9.126157407407408,
+        "synthetic_median": 13.912037037037038,
+        "synthetic_p90": 39.72800925925926,
+        "synthetic_n": 6,
+        "inside": true,
+        "gap_in_real_iqr": -0.7095816176362766
+      },
+      {
+        "metric": "tbr_54",
+        "key": false,
+        "real_p10": 0.015385709023067282,
+        "real_median": 0.27657108830782484,
+        "real_p90": 2.0243403141520533,
+        "real_n": 64,
+        "synthetic_p10": 0.0,
+        "synthetic_median": 0.0,
+        "synthetic_p90": 1.400462962962963,
+        "synthetic_n": 6,
+        "inside": false,
+        "gap_in_real_iqr": -0.2754756696554803
+      },
+      {
+        "metric": "within_daily_sd",
+        "key": false,
+        "real_p10": null,
+        "real_median": null,
+        "real_p90": null,
+        "real_n": 0,
+        "synthetic_p10": 15.000004753575023,
+        "synthetic_median": 17.0573912331665,
+        "synthetic_p90": 20.14235819468086,
+        "synthetic_n": 6,
+        "inside": false,
+        "gap_in_real_iqr": null
+      }
+    ],
+    "variability": {
+      "n_people": 6,
+      "between_sd": 26.730032951564358,
+      "within_sd": 17.0573912331665,
+      "within_tar_sd": 4.708755762304528,
+      "lag1": 0.1616522414106681,
+      "lag7": -0.007111882096196042,
+      "block14": 0.44177828979681905
+    },
+    "nominal_rows": 51840,
+    "warning": "Separated subset of finite candidate search, not independent real patient identities or demonstrated forecast usefulness. Population realism checked again after rejection."
+  },
+  "second_confirmation": {
+    "selection": {
+      "selected": [
+        {
+          "parent": 9,
+          "variant": 0,
+          "axes": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "pair_index": 9,
+          "clinical_profile": "ReplaceBG:156",
+          "anchor_pair_index": 25,
+          "need_factor": 0.9999999999999999,
+          "food_factor": 1.0000000000000002
+        },
+        {
+          "parent": 5,
+          "variant": 15,
+          "axes": [
+            0.9751147514188578,
+            0.4756644613869813,
+            0.45030750731949554
+          ],
+          "pair_index": 245,
+          "clinical_profile": "ReplaceBG:26",
+          "anchor_pair_index": 69,
+          "need_factor": 0.51481693994125,
+          "food_factor": 1.5212004885542512
+        },
+        {
+          "parent": 0,
+          "variant": 103,
+          "axes": [
+            0.23796602152448781,
+            0.48373794275020815,
+            0.6781978879011995
+          ],
+          "pair_index": 1648,
+          "clinical_profile": "ReplaceBG:65",
+          "anchor_pair_index": 0,
+          "need_factor": 1.6216207298357614,
+          "food_factor": 0.8080351304272508
+        },
+        {
+          "parent": 4,
+          "variant": 118,
+          "axes": [
+            0.7642119618097671,
+            0.786896580609062,
+            0.4026665998518825
+          ],
+          "pair_index": 1892,
+          "clinical_profile": "Loop:666",
+          "anchor_pair_index": 84,
+          "need_factor": 1.833667938318723,
+          "food_factor": 1.3273864965738102
+        },
+        {
+          "parent": 11,
+          "variant": 181,
+          "axes": [
+            0.2546599274124906,
+            0.40287952024839474,
+            0.8680359528037437
+          ],
+          "pair_index": 2907,
+          "clinical_profile": "ReplaceBG:274",
+          "anchor_pair_index": 91,
+          "need_factor": 1.182126279837881,
+          "food_factor": 1.4962775925793717
+        },
+        {
+          "parent": 9,
+          "variant": 215,
+          "axes": [
+            0.8671321121081367,
+            0.4327001919035532,
+            0.7741002260941816
+          ],
+          "pair_index": 3449,
+          "clinical_profile": "ReplaceBG:156",
+          "anchor_pair_index": 25,
+          "need_factor": 1.8139805767820052,
+          "food_factor": 1.2373394326692781
+        }
+      ],
+      "seed": 20276993,
+      "selection_type": "prior_confirmed_subset",
+      "source_selection_file": "data\\output\\hovorka_hybrid_v8_coupled_capacity_4096_complete\\optimized_confirmation\\result.json",
+      "source_selection_sha256": "1c49ebe7ddfa043233a1425e0d2bd0b7622153116eb9691258056e6bdc71a9f9",
+      "source_sha256": "35238220befd9ce7d2f0bd0e6a2e2be22db54f44e1df5b1a6298584701a63c1d",
+      "rule": "No coefficient changes. Drop any numerical/individual failure and both endpoints of any fresh-calendar collision; no winner selection or refill.",
+      "warning": "New confirmation calendar chosen before observing it; no refilling after failures"
+    },
+    "attempted": 6,
+    "individual_pass": 3,
+    "collision_free": 6,
+    "confirmed_users": 3,
+    "clinical_profiles": 2,
+    "kept_indices": [
+      0,
+      3,
+      5
+    ],
+    "kept": [
+      {
+        "parent": 9,
+        "variant": 0,
+        "axes": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "pair_index": 9,
+        "clinical_profile": "ReplaceBG:156",
+        "anchor_pair_index": 25,
+        "need_factor": 0.9999999999999999,
+        "food_factor": 1.0000000000000002
+      },
+      {
+        "parent": 4,
+        "variant": 118,
+        "axes": [
+          0.7642119618097671,
+          0.786896580609062,
+          0.4026665998518825
+        ],
+        "pair_index": 1892,
+        "clinical_profile": "Loop:666",
+        "anchor_pair_index": 84,
+        "need_factor": 1.833667938318723,
+        "food_factor": 1.3273864965738102
+      },
+      {
+        "parent": 9,
+        "variant": 215,
+        "axes": [
+          0.8671321121081367,
+          0.4327001919035532,
+          0.7741002260941816
+        ],
+        "pair_index": 3449,
+        "clinical_profile": "ReplaceBG:156",
+        "anchor_pair_index": 25,
+        "need_factor": 1.8139805767820052,
+        "food_factor": 1.2373394326692781
+      }
+    ],
+    "numerical": [
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.0
+      },
+      {
+        "numeric": false,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.00474537037037037
+      },
+      {
+        "numeric": false,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.02210648148148148
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.0016203703703703703
+      },
+      {
+        "numeric": false,
+        "envelope": false,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.011342592592592593
+      },
+      {
+        "numeric": true,
+        "envelope": true,
+        "variable": true,
+        "repair": 0.0,
+        "invalid": 0.0,
+        "clip": 0.0
+      }
+    ],
+    "z": [
+      [
+        8.603920337156927,
+        0.17124655307351846,
+        0.13314070989549395,
+        3.2229316877553726,
+        5.8414817078782715,
+        8.691323791261022,
+        2.196435313051261,
+        1.1055904298223358
+      ],
+      [
+        8.561869808578619,
+        2.9662349371663015,
+        0.16151495954535336,
+        4.096804955453695,
+        7.392757727633562,
+        7.382311454108815,
+        1.9240952357111014,
+        0.4836961879336086
+      ],
+      [
+        13.918740168115141,
+        0.0,
+        2.6497183903791752,
+        4.07796790160953,
+        5.525972748852989,
+        7.8073060410084105,
+        3.503683139760778,
+        3.8845887441261397
+      ],
+      [
+        10.460084849203096,
+        0.018347844972162693,
+        0.7879310864307102,
+        4.380292560734638,
+        6.588632349764243,
+        6.465793912522949,
+        1.9384721656901303,
+        2.3574303269113344
+      ],
+      [
+        9.274474308842091,
+        4.244468136893636,
+        0.17679340166450838,
+        3.9596384374804305,
+        7.93105647506733,
+        8.276204699511698,
+        1.9572806687317745,
+        4.873084755086877
+      ],
+      [
+        9.003632921069418,
+        0.09173922486081346,
+        0.24008980472957928,
+        3.540943528092767,
+        5.810665027127727,
+        7.831713304313077,
+        2.2909598856925535,
+        2.1380142692262005
+      ]
+    ],
+    "population_gate": 7,
+    "gate_rows": [
+      {
+        "metric": "carbs_per_day",
+        "key": true,
+        "real_p10": 41.7,
+        "real_median": 135.05,
+        "real_p90": 223.81666666666666,
+        "real_n": 56,
+        "synthetic_p10": 20.74950295936335,
+        "synthetic_median": 102.14751479681676,
+        "synthetic_p90": 119.42698656218344,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": -0.4310496296705241
+      },
+      {
+        "metric": "cv",
+        "key": true,
+        "real_p10": 26.44014771185747,
+        "real_median": 34.4046462426864,
+        "real_p90": 43.69588454886525,
+        "real_n": 64,
+        "synthetic_p10": 27.200911205559795,
+        "synthetic_median": 27.31619627080773,
+        "synthetic_p90": 30.111283489872935,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": -0.8832706364492616
+      },
+      {
+        "metric": "meal_rise",
+        "key": true,
+        "real_p10": 27.0,
+        "real_median": 41.0,
+        "real_p90": 68.2,
+        "real_n": 55,
+        "synthetic_p10": 44.9543756390381,
+        "synthetic_median": 46.56215427792168,
+        "synthetic_p90": 48.169932916805266,
+        "synthetic_n": 2,
+        "inside": true,
+        "gap_in_real_iqr": 0.23923244206114744
+      },
+      {
+        "metric": "mean_abs_step",
+        "key": true,
+        "real_p10": 2.7969138079683606,
+        "real_median": 3.830568041984931,
+        "real_p90": 5.4071519153376615,
+        "real_n": 64,
+        "synthetic_p10": 2.540642783636334,
+        "synthetic_median": 2.737313068755123,
+        "synthetic_p90": 3.2563975575235915,
+        "synthetic_n": 3,
+        "inside": false,
+        "gap_in_real_iqr": -1.0685729701447748
+      },
+      {
+        "metric": "mean_glucose",
+        "key": true,
+        "real_p10": 125.92709621348371,
+        "real_median": 157.04004518757546,
+        "real_p90": 187.93236832092072,
+        "real_n": 64,
+        "synthetic_p10": 127.11453818872994,
+        "synthetic_median": 131.79533809235446,
+        "synthetic_p90": 148.8509933787399,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": -0.7281341940084163
+      },
+      {
+        "metric": "tar_250",
+        "key": true,
+        "real_p10": 0.5227274799411652,
+        "real_median": 7.743475979799376,
+        "real_p90": 21.83176073853414,
+        "real_n": 64,
+        "synthetic_p10": 0.8194444444444444,
+        "synthetic_median": 1.2731481481481481,
+        "synthetic_p90": 3.5972222222222223,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": -0.6357868639514118
+      },
+      {
+        "metric": "tbr_70",
+        "key": true,
+        "real_p10": 0.15733131617410898,
+        "real_median": 2.4758311718934216,
+        "real_p90": 6.76881824328952,
+        "real_n": 64,
+        "synthetic_p10": 0.0625,
+        "synthetic_median": 0.1736111111111111,
+        "synthetic_p90": 0.2939814814814815,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": -0.7532322311627125
+      },
+      {
+        "metric": "tdd",
+        "key": true,
+        "real_p10": 15.077416944444433,
+        "real_median": 35.53619305555554,
+        "real_p90": 70.33675638888889,
+        "real_n": 64,
+        "synthetic_p10": 31.23036056288149,
+        "synthetic_median": 50.88958059218531,
+        "synthetic_p90": 55.06765977959071,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": 0.6682262845910977
+      },
+      {
+        "metric": "tir_70_180",
+        "key": true,
+        "real_p10": 47.351110504433414,
+        "real_median": 65.12816947417369,
+        "real_p90": 88.62868810183389,
+        "real_n": 64,
+        "synthetic_p10": 80.52314814814815,
+        "synthetic_median": 91.68981481481482,
+        "synthetic_p90": 93.1712962962963,
+        "synthetic_n": 3,
+        "inside": false,
+        "gap_in_real_iqr": 1.1891458066689737
+      },
+      {
+        "metric": "autocorr_1h",
+        "key": false,
+        "real_p10": 0.5436610591564767,
+        "real_median": 0.742970217652787,
+        "real_p90": 0.8376835204894224,
+        "real_n": 64,
+        "synthetic_p10": 0.6598146584642457,
+        "synthetic_median": 0.7668046103472447,
+        "synthetic_p90": 0.834136317613037,
+        "synthetic_n": 3,
+        "inside": true,
+        "gap_in_real_iqr": 0.15423206836652334
+      },
+      {
+        "metric": "basal_share",
+        "key": false,
+        "real_p10": 35.216537170019464,
+        "real_median": 51.141144547954,
+        "real_p90": 71.33525932542008,
+        "real_n": 64,
+        "synthetic_p10": 55.593443782317934,
+        "synthetic_median": 74.35951882193925,
+        "synthetic_p90": 77.8882861322311,
+        "synthetic_n": 3,
+        "inside": false,
+        "gap_in_real_iqr": 1.0725055702137596
+      },
+      {
+        "metric": "boluses_per_day",
+        "key": false,
+        "real_p10": 4.873333333333333,
+        "real_median": 8.733333333333333,
+        "real_p90": 17.413333333333338,
+        "real_n": 63,
+        "synthetic_p10": 3.76,
+        "synthetic_median": 4.133333333333334,
+        "synthetic_p90": 5.066666666666666,
+        "synthetic_n": 3,
+        "inside": false,
+        "gap_in_real_iqr": -0.6917293233082704
+      },
+      {
+        "metric": "tar_180",
+        "key": false,
+        "real_p10": 8.156937077384455,
+        "real_median": 31.222898672491162,
+        "real_p90": 47.13434184656746,
+        "real_n": 64,
+        "synthetic_p10": 6.534722222222222,
+        "synthetic_median": 8.136574074074074,
+        "synthetic_p90": 19.414351851851855,
+        "synthetic_n": 3,
+        "inside": false,
+        "gap_in_real_iqr": -0.9463209803647196
+      },
+      {
+        "metric": "tbr_54",
+        "key": false,
+        "real_p10": 0.015385709023067282,
+        "real_median": 0.27657108830782484,
+        "real_p90": 2.0243403141520533,
+        "real_n": 64,
+        "synthetic_p10": 0.0,
+        "synthetic_median": 0.0,
+        "synthetic_p90": 0.0,
+        "synthetic_n": 3,
+        "inside": false,
+        "gap_in_real_iqr": -0.2754756696554803
+      },
+      {
+        "metric": "within_daily_sd",
+        "key": false,
+        "real_p10": null,
+        "real_median": null,
+        "real_p90": null,
+        "real_n": 0,
+        "synthetic_p10": 16.138219014629076,
+        "synthetic_median": 17.811758802855852,
+        "synthetic_p90": 18.424988385835313,
+        "synthetic_n": 3,
+        "inside": false,
+        "gap_in_real_iqr": null
+      }
+    ],
+    "variability": {
+      "n_people": 3,
+      "between_sd": 14.300338257336493,
+      "within_sd": 17.811758802855856,
+      "within_tar_sd": 4.238223883232776,
+      "lag1": 0.38161413858914656,
+      "lag7": -0.15059200433293835,
+      "block14": 0.15796485801370386
+    },
+    "nominal_rows": 25920,
+    "warning": "Separated subset of finite candidate search, not independent real patient identities or demonstrated forecast usefulness. Population realism checked again after rejection."
+  },
+  "fresh_parent_gaps": {
+    "all_selected_parent_gap_ratio": [
+      0.0,
+      1.4972866820252235,
+      1.9260923593650745,
+      2.330502925990392,
+      1.7816844296675793,
+      1.9225455338297597,
+      1.9578755077301557,
+      1.716674679535389,
+      1.8859432592293748,
+      1.544985274765671,
+      3.1196598465485925,
+      1.9283853792453212,
+      1.316453840362424,
+      1.7817995697766438,
+      2.108652826852027,
+      2.148961355977892,
+      1.3210624333668837
+    ],
+    "kept": [
+      {
+        "id": 9,
+        "variant": 0,
+        "parent": 9,
+        "gap_ratio": 0.0,
+        "inside_selection_target_band": false
+      },
+      {
+        "id": 245,
+        "variant": 15,
+        "parent": 5,
+        "gap_ratio": 1.9260923593650745,
+        "inside_selection_target_band": true
+      },
+      {
+        "id": 1648,
+        "variant": 103,
+        "parent": 0,
+        "gap_ratio": 1.9578755077301557,
+        "inside_selection_target_band": true
+      },
+      {
+        "id": 1892,
+        "variant": 118,
+        "parent": 4,
+        "gap_ratio": 1.8859432592293748,
+        "inside_selection_target_band": true
+      },
+      {
+        "id": 2907,
+        "variant": 181,
+        "parent": 11,
+        "gap_ratio": 1.7817995697766438,
+        "inside_selection_target_band": true
+      },
+      {
+        "id": 3449,
+        "variant": 215,
+        "parent": 9,
+        "gap_ratio": 1.3210624333668837,
+        "inside_selection_target_band": true
+      }
+    ],
+    "rule": "Same fresh calendar for candidate and unchanged parent, no refill"
+  },
+  "second_parent_gaps": {
+    "all_selected_parent_gap_ratio": [
+      0.0,
+      1.5741768698534884,
+      1.8361494050360032,
+      1.694083843515087,
+      2.5996357252535267,
+      1.3182811226763496
+    ],
+    "kept": [
+      {
+        "id": 9,
+        "parent": 9,
+        "variant": 0,
+        "gap_ratio": 0.0,
+        "inside_target_band": false
+      },
+      {
+        "id": 1892,
+        "parent": 4,
+        "variant": 118,
+        "gap_ratio": 1.694083843515087,
+        "inside_target_band": true
+      },
+      {
+        "id": 3449,
+        "parent": 9,
+        "variant": 215,
+        "gap_ratio": 1.3182811226763496,
+        "inside_target_band": true
+      }
+    ]
+  },
+  "selection": {
+    "selected_indices": [
+      2,
+      4,
+      203,
+      245,
+      283,
+      916,
+      3375
+    ],
+    "selected": [
+      {
+        "parent": 2,
+        "variant": 0,
+        "axes": [
+          1.0,
+          1.0,
+          0.4
+        ],
+        "pair_index": 2,
+        "clinical_profile": "ReplaceBG:69",
+        "anchor_pair_index": 66,
+        "need_factor": 1.0000000000000002,
+        "food_factor": 1.0000000000000004
+      },
+      {
+        "parent": 4,
+        "variant": 0,
+        "axes": [
+          1.0,
+          1.0,
+          0.6
+        ],
+        "pair_index": 4,
+        "clinical_profile": "Loop:666",
+        "anchor_pair_index": 84,
+        "need_factor": 1.0,
+        "food_factor": 1.0000000000000004
+      },
+      {
+        "parent": 11,
+        "variant": 12,
+        "axes": [
+          0.2597994485919434,
+          0.9661520750171686,
+          0.9663227691934925
+        ],
+        "pair_index": 203,
+        "clinical_profile": "ReplaceBG:274",
+        "anchor_pair_index": 91,
+        "need_factor": 1.1725564564515134,
+        "food_factor": 1.1818088884028666
+      },
+      {
+        "parent": 5,
+        "variant": 15,
+        "axes": [
+          0.9751147514188578,
+          0.4756644613869813,
+          0.45030750731949554
+        ],
+        "pair_index": 245,
+        "clinical_profile": "ReplaceBG:26",
+        "anchor_pair_index": 69,
+        "need_factor": 0.51481693994125,
+        "food_factor": 1.5212004885542512
+      },
+      {
+        "parent": 11,
+        "variant": 17,
+        "axes": [
+          0.1808712454423807,
+          0.844250786987138,
+          0.5981835073331238
+        ],
+        "pair_index": 283,
+        "clinical_profile": "ReplaceBG:274",
+        "anchor_pair_index": 91,
+        "need_factor": 1.0748936036561063,
+        "food_factor": 1.4984635429637791
+      },
+      {
+        "parent": 4,
+        "variant": 57,
+        "axes": [
+          0.8213841911585741,
+          0.838718240789834,
+          0.4096881407009511
+        ],
+        "pair_index": 916,
+        "clinical_profile": "Loop:666",
+        "anchor_pair_index": 84,
+        "need_factor": 0.4538329135786682,
+        "food_factor": 1.3021054980703075
+      },
+      {
+        "parent": 15,
+        "variant": 210,
+        "axes": [
+          0.9866073828466865,
+          0.48010069791677434,
+          0.968452192014215
+        ],
+        "pair_index": 3375,
+        "clinical_profile": "Loop:388",
+        "anchor_pair_index": 31,
+        "need_factor": 0.44372683045203065,
+        "food_factor": 0.7122610408310512
+      }
+    ],
+    "order_sensitivity_counts": [
+      9,
+      10,
+      11
+    ],
+    "stages": [
+      {
+        "attempted_prefix": 16,
+        "constructed": 16,
+        "individual_and_local_pass": 8,
+        "packed_users": 2,
+        "clinical_profiles": 2,
+        "calendars": [
+          {
+            "gate": 7,
+            "within_sd": 16.26574709030667
+          },
+          {
+            "gate": 7,
+            "within_sd": 16.193492908598003
+          }
+        ]
+      },
+      {
+        "attempted_prefix": 64,
+        "constructed": 64,
+        "individual_and_local_pass": 13,
+        "packed_users": 2,
+        "clinical_profiles": 2,
+        "calendars": [
+          {
+            "gate": 7,
+            "within_sd": 16.26574709030667
+          },
+          {
+            "gate": 7,
+            "within_sd": 16.193492908598003
+          }
+        ]
+      },
+      {
+        "attempted_prefix": 128,
+        "constructed": 128,
+        "individual_and_local_pass": 19,
+        "packed_users": 2,
+        "clinical_profiles": 2,
+        "calendars": [
+          {
+            "gate": 7,
+            "within_sd": 16.26574709030667
+          },
+          {
+            "gate": 7,
+            "within_sd": 16.193492908598003
+          }
+        ]
+      },
+      {
+        "attempted_prefix": 256,
+        "constructed": 256,
+        "individual_and_local_pass": 24,
+        "packed_users": 4,
+        "clinical_profiles": 4,
+        "calendars": [
+          {
+            "gate": 8,
+            "within_sd": 14.490474759522748
+          },
+          {
+            "gate": 9,
+            "within_sd": 17.29761505567009
+          }
+        ]
+      },
+      {
+        "attempted_prefix": 512,
+        "constructed": 512,
+        "individual_and_local_pass": 46,
+        "packed_users": 5,
+        "clinical_profiles": 4,
+        "calendars": [
+          {
+            "gate": 7,
+            "within_sd": 15.04016043791014
+          },
+          {
+            "gate": 9,
+            "within_sd": 19.558195229265717
+          }
+        ]
+      },
+      {
+        "attempted_prefix": 1024,
+        "constructed": 1024,
+        "individual_and_local_pass": 80,
+        "packed_users": 6,
+        "clinical_profiles": 4,
+        "calendars": [
+          {
+            "gate": 8,
+            "within_sd": 16.26574709030667
+          },
+          {
+            "gate": 9,
+            "within_sd": 18.457135655003476
+          }
+        ]
+      },
+      {
+        "attempted_prefix": 2048,
+        "constructed": 2048,
+        "individual_and_local_pass": 153,
+        "packed_users": 6,
+        "clinical_profiles": 4,
+        "calendars": [
+          {
+            "gate": 8,
+            "within_sd": 16.26574709030667
+          },
+          {
+            "gate": 9,
+            "within_sd": 18.457135655003476
+          }
+        ]
+      },
+      {
+        "attempted_prefix": 4096,
+        "constructed": 4096,
+        "individual_and_local_pass": 303,
+        "packed_users": 7,
+        "clinical_profiles": 5,
+        "calendars": [
+          {
+            "gate": 8,
+            "within_sd": 15.437495637712273
+          },
+          {
+            "gate": 9,
+            "within_sd": 17.35607608074124
+          }
+        ]
+      }
+    ],
+    "eligible_counts": {
+      "numerical_calendar1": 2220,
+      "numerical_calendar2": 2168,
+      "individual_both": 980,
+      "local_band": 1141,
+      "all": 303
+    }
+  },
+  "cgm_only": {
+    "selected_indices": [
+      9,
+      41,
+      73,
+      457,
+      727,
+      1892,
+      2519,
+      2606,
+      2985,
+      3014,
+      3252
+    ],
+    "count": 11,
+    "upper_bound": 11,
+    "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "eligible": 262,
+    "conflict_edges": 17048,
+    "quality_constraints": 0,
+    "optimal": true
+  },
+  "shape": {
+    "checkpoint": "fixtures\\jepa_zoo\\encoders\\jepa-288\\encoder_best.pt",
+    "trials": [
+      {
+        "seed": 41,
+        "windows_each": 48,
+        "real_groups_disjoint": true,
+        "real_real_median_distance": 0.10188007354736328,
+        "synthetic_to_real_median_distance": 0.14670675992965698,
+        "real_to_synthetic_median_distance": 0.1290479600429535,
+        "synthetic_to_real_ratio": 1.4399946409682765,
+        "real_to_synthetic_ratio": 1.2666653600614066,
+        "precision_proxy_at_real_p90_radius": 0.4791666666666667,
+        "coverage_proxy_at_real_p90_radius": 0.625
+      },
+      {
+        "seed": 42,
+        "windows_each": 48,
+        "real_groups_disjoint": true,
+        "real_real_median_distance": 0.13270482420921326,
+        "synthetic_to_real_median_distance": 0.15750887989997864,
+        "real_to_synthetic_median_distance": 0.15427166223526,
+        "synthetic_to_real_ratio": 1.186911484481235,
+        "real_to_synthetic_ratio": 1.1625173625342058,
+        "precision_proxy_at_real_p90_radius": 0.6875,
+        "coverage_proxy_at_real_p90_radius": 0.7083333333333334
+      },
+      {
+        "seed": 43,
+        "windows_each": 48,
+        "real_groups_disjoint": true,
+        "real_real_median_distance": 0.09352502226829529,
+        "synthetic_to_real_median_distance": 0.13852643966674805,
+        "real_to_synthetic_median_distance": 0.1394147276878357,
+        "synthetic_to_real_ratio": 1.4811698121745127,
+        "real_to_synthetic_ratio": 1.490667677019061,
+        "precision_proxy_at_real_p90_radius": 0.5833333333333334,
+        "coverage_proxy_at_real_p90_radius": 0.625
+      }
+    ],
+    "median_precision_proxy": 0.5833333333333334,
+    "median_coverage_proxy": 0.625,
+    "warning": "Global-radius exploratory shape proxies, not formal generative precision/recall, body counts or forecast utility; encoder saw overlapping source families"
+  },
+  "window_sampling": {
+    "sources": [
+      "data\\output\\hovorka_hybrid_v8_coupled_capacity_4096_complete\\optimized_confirmation\\real_audit.parquet",
+      "data\\output\\hovorka_hybrid_v8_coupled_capacity_4096_complete\\optimized_confirmation\\joint_calendar_1.parquet"
+    ],
+    "people_each": 6,
+    "windows_per_person": 16,
+    "windows_each_source": 96,
+    "eligible_people": [
+      28,
+      6
+    ],
+    "seed": 42,
+    "scope": "Complete CGM days only, no filling; clean-window selection bias; encoder removes absolute glucose level",
+    "encoder_provenance": "Existing JEPA encoder trained on Loop/AI-ready; exploratory, not an independent final realism certificate",
+    "real_ids": [
+      "ReplaceBG:123",
+      "ReplaceBG:188",
+      "ReplaceBG:78",
+      "ReplaceBG:283",
+      "PEDAP:20",
+      "Loop:238"
+    ],
+    "synthetic_ids": [
+      "joint_245",
+      "joint_009",
+      "joint_1648",
+      "joint_2907",
+      "joint_1892",
+      "joint_3449"
+    ]
+  },
+  "family_classifier": {
+    "representation": [
+      "mean_g",
+      "tbr70",
+      "tar250"
+    ],
+    "fold_auc": [
+      0.4611111111111111,
+      0.3266666666666667,
+      0.35930555555555554
+    ],
+    "mean_auc": 0.3823611111111111,
+    "real_parent_groups": 62,
+    "synthetic_parent_groups": 5,
+    "grouping": "Real person and synthetic originating clinical profile; all derived template variants stay together",
+    "warning": "Daily-summary classifier only; not full-window realism or forecasting utility"
+  }
+}

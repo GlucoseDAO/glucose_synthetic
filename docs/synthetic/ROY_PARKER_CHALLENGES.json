@@ -1,0 +1,45 @@
+{
+  "exercise": {
+    "scope": "45-minute short bouts only; no glycogen-depletion extension",
+    "input": "percentage-point increase in oxygen uptake above basal, not heart rate",
+    "rest_max_glucose_deviation_mgdl": 0.0,
+    "cases": {
+      "22": {
+        "nadir_glucose_mgdl": 78.83311604337958,
+        "end_exercise_glucose_mgdl": 78.86179190335382,
+        "end_exercise_insulin": 9.818577953241121,
+        "end_exercise_production_mg_kg_min": 0.5670127509319635,
+        "end_exercise_uptake_mg_kg_min": 0.7783594739771695,
+        "glucose_at_360_mgdl": 80.00019254643088
+      },
+      "42": {
+        "nadir_glucose_mgdl": 77.74847262681237,
+        "end_exercise_glucose_mgdl": 77.8081130229379,
+        "end_exercise_insulin": 7.653648819825409,
+        "end_exercise_production_mg_kg_min": 1.0824788881429916,
+        "end_exercise_uptake_mg_kg_min": 1.4859589957747221,
+        "glucose_at_360_mgdl": 80.00035223539652
+      },
+      "62": {
+        "nadir_glucose_mgdl": 76.640638775278,
+        "end_exercise_glucose_mgdl": 76.73607591958206,
+        "end_exercise_insulin": 5.488719686405164,
+        "end_exercise_production_mg_kg_min": 1.597945025353588,
+        "end_exercise_uptake_mg_kg_min": 2.193558517571919,
+        "glucose_at_360_mgdl": 80.00049581949395
+      }
+    },
+    "limitations": "Numerical sign/recovery probe, no real exercise events or long free-living cohort"
+  },
+  "ffa": {
+    "source": "APMonitor example attributed to Roy-Parker 2006; nominal parameters, IV inputs",
+    "baseline_max_glucose_deviation_mgdl": 0.0,
+    "pulse_ffa_min": 376.16756002120775,
+    "pulse_ffa_max": 447.39766476779494,
+    "pulse_glucose_peak_dynamic_ffa": 261.5964474878292,
+    "pulse_glucose_peak_ffa_effect_disabled": 210.44554516729488,
+    "max_abs_glucose_difference_mgdl": 51.56945574179633,
+    "min_state": 0.0,
+    "limitations": "Controlled numerical challenge only; no SC insulin, no meal model, no FFA observations or calibrated population"
+  }
+}

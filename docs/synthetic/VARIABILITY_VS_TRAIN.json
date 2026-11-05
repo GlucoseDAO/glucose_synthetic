@@ -1,0 +1,229 @@
+{
+ "train_rows": 132772529,
+ "train_people_with_14_days": 1161,
+ "train_valid_days": 369956,
+ "synthetic_people": 79,
+ "synthetic_days_each": 14,
+ "seconds": 1126.2,
+ "glucose_between_sd_ratio_median": 1.0373041137854395,
+ "glucose_between_sd_ratio_mean": 1.1152208162663937,
+ "glucose_p10_p90_width_ratio_median": 1.1587922802421684,
+ "glucose_within_sd_ratio_median": 0.5200866738771827,
+ "real_daily_mean_lag1_median": 0.28043967669296394,
+ "synth_daily_mean_lag1_median": -0.17990381504357528,
+ "real_block_drift": {
+  "n_people": 1153,
+  "median_block_sd_over_day_sd": 0.41280811782880084,
+  "p90_block_sd_over_day_sd": 0.879873204987412
+ },
+ "synth_block_drift": {
+  "n_people": 0,
+  "median_block_sd_over_day_sd": null,
+  "p90_block_sd_over_day_sd": null
+ },
+ "packing_all_features": {
+  "real": {
+   "rms_0.5": 352,
+   "rms_1.0": 65
+  },
+  "synthetic": {
+   "rms_0.5": 35,
+   "rms_1.0": 8
+  },
+  "scale": "real within-person day SD"
+ },
+ "packing_glucose": {
+  "real": {
+   "rms_0.5": 39,
+   "rms_1.0": 11
+  },
+  "synthetic": {
+   "rms_0.5": 17,
+   "rms_1.0": 6
+  }
+ },
+ "features": {
+  "mean_g": {
+   "real_between_sd": 21.013042901892714,
+   "synth_between_sd": 21.79691584528324,
+   "between_sd_ratio": 1.0373041137854395,
+   "real_within_sd": 20.91056377681894,
+   "synth_within_sd": 8.0170901877399,
+   "within_sd_ratio": 0.3833990452532655,
+   "real_p10": 125.76249730489296,
+   "real_median": 151.65109827138735,
+   "real_p90": 175.4778996534276,
+   "synth_p10": 123.58102404955761,
+   "synth_median": 139.40453065502132,
+   "synth_p90": 181.19084850017293,
+   "p10_p90_width_ratio": 1.1587922802421684
+  },
+  "std_g": {
+   "real_between_sd": 10.989912526476566,
+   "synth_between_sd": 10.521026102155659,
+   "between_sd_ratio": 0.9573348356330152,
+   "real_within_sd": 13.83766525536292,
+   "synth_within_sd": 7.1967852968875565,
+   "within_sd_ratio": 0.5200866738771827,
+   "real_p10": 34.83387519443558,
+   "real_median": 48.7392846174881,
+   "real_p90": 61.620001357742474,
+   "synth_p10": 36.49037712843485,
+   "synth_median": 43.87749302693663,
+   "synth_p90": 60.73953852492376,
+   "p10_p90_width_ratio": 0.9052881050678667
+  },
+  "min_g": {
+   "real_between_sd": 9.66642011316549,
+   "synth_between_sd": 13.000906163784496,
+   "between_sd_ratio": 1.3449556311004418,
+   "real_within_sd": 15.948691957914926,
+   "synth_within_sd": 10.496037137079663,
+   "within_sd_ratio": 0.6581127257819253,
+   "real_p10": 56.03493975903614,
+   "real_median": 65.78350515463917,
+   "real_p90": 79.48706896551724,
+   "synth_p10": 53.508789975153654,
+   "synth_median": 58.79217635438728,
+   "synth_p90": 83.15678036053446,
+   "p10_p90_width_ratio": 1.264191840508343
+  },
+  "max_g": {
+   "real_between_sd": 41.71556322744058,
+   "synth_between_sd": 42.12431837843245,
+   "between_sd_ratio": 1.0097986247665711,
+   "real_within_sd": 47.71760075572184,
+   "synth_within_sd": 21.41465543304794,
+   "within_sd_ratio": 0.4487789640278613,
+   "real_p10": 216.2576923076923,
+   "real_median": 271.6234258064516,
+   "real_p90": 319.85322195704055,
+   "synth_p10": 202.60100969691035,
+   "synth_median": 241.9018373968288,
+   "synth_p90": 307.35209438740515,
+   "p10_p90_width_ratio": 1.0111544875059562
+  },
+  "tbr70": {
+   "real_between_sd": 2.4126222627215643,
+   "synth_between_sd": 2.8964608839321877,
+   "between_sd_ratio": 1.2005447055208833,
+   "real_within_sd": 3.136931144055137,
+   "synth_within_sd": 3.309420751835943,
+   "within_sd_ratio": 1.0549867369922017,
+   "real_p10": 0.7008490302150824,
+   "real_median": 2.468515180727555,
+   "real_p90": 5.931469942897693,
+   "synth_p10": 1.14258711374096,
+   "synth_median": 4.691558441558441,
+   "synth_p90": 8.800414862914863,
+   "p10_p90_width_ratio": 1.4640379941521051
+  },
+  "tar180": {
+   "real_between_sd": 12.282391888110864,
+   "synth_between_sd": 15.831506850534618,
+   "between_sd_ratio": 1.288959593111439,
+   "real_within_sd": 13.812421255692346,
+   "synth_within_sd": 7.716528407872281,
+   "within_sd_ratio": 0.5586658750863222,
+   "real_p10": 10.164944879336819,
+   "real_median": 25.99129419081218,
+   "real_p90": 41.19316817046286,
+   "synth_p10": 8.487233805557835,
+   "synth_median": 20.06324913232782,
+   "synth_p90": 51.35936173563388,
+   "p10_p90_width_ratio": 1.381713916643668
+  },
+  "tar250": {
+   "real_between_sd": 6.178398267262478,
+   "synth_between_sd": 5.978516023655972,
+   "between_sd_ratio": 0.9676482099469658,
+   "real_within_sd": 7.349580725893415,
+   "synth_within_sd": 1.9471808553305423,
+   "within_sd_ratio": 0.264937678481495,
+   "real_p10": 0.9485561895854203,
+   "real_median": 5.7460438550809645,
+   "real_p90": 14.853935713578196,
+   "synth_p10": 0.0,
+   "synth_median": 1.3541666666666665,
+   "synth_p90": 13.942669051532967,
+   "p10_p90_width_ratio": 1.0026816619766366
+  },
+  "carbs": {
+   "real_between_sd": 74.14743240929245,
+   "synth_between_sd": 38.908735086277844,
+   "between_sd_ratio": 0.5247482457855365,
+   "real_within_sd": 58.5689033457325,
+   "synth_within_sd": 65.51200059700682,
+   "within_sd_ratio": 1.118545795714992,
+   "real_p10": 0.0,
+   "real_median": 86.5,
+   "real_p90": 183.57019323671497,
+   "synth_p10": 99.8083916083916,
+   "synth_median": 145.76923076923077,
+   "synth_p90": 192.43076923076924,
+   "p10_p90_width_ratio": 0.504561094528786
+  },
+  "bolus": {
+   "real_between_sd": 15.302087686497748,
+   "synth_between_sd": 11.292775416914628,
+   "between_sd_ratio": 0.7379891978320804,
+   "real_within_sd": 8.596775870840709,
+   "synth_within_sd": 4.492771021467713,
+   "within_sd_ratio": 0.5226111613199879,
+   "real_p10": 6.452813299232737,
+   "real_median": 18.66881702811245,
+   "real_p90": 41.012357952755906,
+   "synth_p10": 13.037851622447283,
+   "synth_median": 21.125424099350393,
+   "synth_p90": 42.77770200316133,
+   "p10_p90_width_ratio": 0.8605394162125403
+  },
+  "basal": {
+   "real_between_sd": 13.567432345320787,
+   "synth_between_sd": 8.271175580644073,
+   "between_sd_ratio": 0.6096345550229836,
+   "real_within_sd": 6.7890717670466945,
+   "synth_within_sd": 1.8824125214364489,
+   "within_sd_ratio": 0.27727097105873055,
+   "real_p10": 8.553942878338269,
+   "real_median": 20.3501683070866,
+   "real_p90": 38.92632162534434,
+   "synth_p10": 15.50967758068515,
+   "synth_median": 26.159786548108205,
+   "synth_p90": 34.883619642602675,
+   "p10_p90_width_ratio": 0.637880299837473
+  },
+  "n_bolus": {
+   "real_between_sd": 21.04549264036458,
+   "synth_between_sd": 3.1999306246739336,
+   "between_sd_ratio": 0.15204826417494116,
+   "real_within_sd": 6.4480716196942645,
+   "synth_within_sd": 1.1677484162422844,
+   "within_sd_ratio": 0.18110041034216262,
+   "real_p10": 3.3902439024390243,
+   "real_median": 9.154838709677419,
+   "real_p90": 53.31868131868132,
+   "synth_p10": 3.8266666666666667,
+   "synth_median": 6.166666666666667,
+   "synth_p90": 8.647552447552448,
+   "p10_p90_width_ratio": 0.09655591142769254
+  },
+  "n_meals": {
+   "real_between_sd": 2.036763665503521,
+   "synth_between_sd": 0.7574055127882774,
+   "between_sd_ratio": 0.3718671565171674,
+   "real_within_sd": 1.7046514529004122,
+   "synth_within_sd": 1.325296290046213,
+   "within_sd_ratio": 0.7774588100055657,
+   "real_p10": 0.0,
+   "real_median": 2.6347607052896724,
+   "real_p90": 5.146268656716418,
+   "synth_p10": 2.2,
+   "synth_median": 3.076923076923077,
+   "synth_p90": 4.119658119658119,
+   "p10_p90_width_ratio": 0.37301941420270873
+  }
+ },
+ "useful_synthetic_rows_14d_180users": 725760,
+ "useful_synthetic_rows_as_percent_of_train": 0.5466190976900048
+}

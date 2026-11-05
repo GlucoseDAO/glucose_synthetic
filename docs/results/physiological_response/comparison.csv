@@ -1,0 +1,9 @@
+model,route,sign,dose,correct_sign_percent,change_120min_mgdl
+Default KronLSTM,carbs_at_origin,False,True,78.06173249253237,21.812742303543775
+Default KronLSTM,carbs_30min_before,True,True,80.58413541320942,15.656615338608786
+Default KronLSTM,bolus_at_origin,False,True,75.34019249917027,-21.088104801323578
+Default KronLSTM,bolus_30min_before,True,True,87.7198805177564,-23.481856488247786
+Synthetic pretrained KronLSTM,carbs_at_origin,True,False,83.10653833388649,18.150160626482023
+Synthetic pretrained KronLSTM,carbs_30min_before,True,True,94.62329903750415,33.62212583894473
+Synthetic pretrained KronLSTM,bolus_at_origin,True,True,89.64487222037836,-32.53679684709561
+Synthetic pretrained KronLSTM,bolus_30min_before,True,True,97.77630268835048,-53.51211573932798

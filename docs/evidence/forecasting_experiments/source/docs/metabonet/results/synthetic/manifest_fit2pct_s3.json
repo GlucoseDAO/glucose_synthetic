@@ -1,0 +1,3282 @@
+{
+  "schema": "manifest_v1",
+  "source": "data/input/metabonet/train.parquet",
+  "split_seed": 20260913,
+  "fractions": {
+    "tune_new": 0.12,
+    "confirm_new": 0.1,
+    "fit": 0.7,
+    "tune_known": 0.15
+  },
+  "totals": {
+    "subjects": 396,
+    "fit": 27,
+    "tune_new": 201,
+    "confirm_new": 168
+  },
+  "cohorts": {
+    "AZT1D": {
+      "subjects": 21,
+      "tune_new": 2,
+      "confirm_new": 2,
+      "fit": 17
+    },
+    "BrisT1D": {
+      "subjects": 18,
+      "tune_new": 2,
+      "confirm_new": 1,
+      "fit": 15
+    },
+    "CTR3": {
+      "subjects": 30,
+      "tune_new": 3,
+      "confirm_new": 3,
+      "fit": 24
+    },
+    "DCLP3": {
+      "subjects": 101,
+      "tune_new": 12,
+      "confirm_new": 10,
+      "fit": 79
+    },
+    "DCLP5": {
+      "subjects": 90,
+      "tune_new": 10,
+      "confirm_new": 9,
+      "fit": 71
+    },
+    "Flair": {
+      "subjects": 102,
+      "tune_new": 12,
+      "confirm_new": 10,
+      "fit": 80
+    },
+    "HUPA-UCM": {
+      "subjects": 20,
+      "tune_new": 2,
+      "confirm_new": 2,
+      "fit": 16
+    },
+    "IOBP2": {
+      "subjects": 299,
+      "tune_new": 35,
+      "confirm_new": 29,
+      "fit": 235
+    },
+    "Loop": {
+      "subjects": 761,
+      "tune_new": 91,
+      "confirm_new": 76,
+      "fit": 594
+    },
+    "OhioT1DM": {
+      "subjects": 12,
+      "tune_new": 1,
+      "confirm_new": 1,
+      "fit": 10
+    },
+    "PEDAP": {
+      "subjects": 59,
+      "tune_new": 7,
+      "confirm_new": 5,
+      "fit": 47
+    },
+    "ReplaceBG": {
+      "subjects": 188,
+      "tune_new": 22,
+      "confirm_new": 18,
+      "fit": 148
+    },
+    "ShanghaiT1DM": {
+      "subjects": 11,
+      "tune_new": 1,
+      "confirm_new": 1,
+      "fit": 9
+    },
+    "T1D-UOM": {
+      "subjects": 13,
+      "tune_new": 1,
+      "confirm_new": 1,
+      "fit": 11
+    }
+  },
+  "subjects": [
+    {
+      "subject_id": "AZT1D:14",
+      "cohort": "AZT1D",
+      "role": "tune_new",
+      "n_rows": 12960,
+      "ts_min": "2024-01-13T00:05:00",
+      "ts_max": "2024-02-27T00:00:00"
+    },
+    {
+      "subject_id": "AZT1D:18",
+      "cohort": "AZT1D",
+      "role": "confirm_new",
+      "n_rows": 5328,
+      "ts_min": "2024-02-08T00:05:00",
+      "ts_max": "2024-02-26T12:00:00"
+    },
+    {
+      "subject_id": "AZT1D:21",
+      "cohort": "AZT1D",
+      "role": "tune_new",
+      "n_rows": 13535,
+      "ts_min": "2024-02-01T00:05:00",
+      "ts_max": "2024-03-18T23:55:00"
+    },
+    {
+      "subject_id": "AZT1D:24",
+      "cohort": "AZT1D",
+      "role": "confirm_new",
+      "n_rows": 10080,
+      "ts_min": "2024-03-01T00:05:00",
+      "ts_max": "2024-04-05T00:00:00"
+    },
+    {
+      "subject_id": "BrisT1D:P02",
+      "cohort": "BrisT1D",
+      "role": "tune_new",
+      "n_rows": 60305,
+      "ts_min": "2023-06-01T00:00:00",
+      "ts_max": "2023-12-27T09:20:00"
+    },
+    {
+      "subject_id": "BrisT1D:P06",
+      "cohort": "BrisT1D",
+      "role": "tune_new",
+      "n_rows": 57727,
+      "ts_min": "2023-06-01T00:05:00",
+      "ts_max": "2023-12-18T10:35:00"
+    },
+    {
+      "subject_id": "BrisT1D:P21",
+      "cohort": "BrisT1D",
+      "role": "confirm_new",
+      "n_rows": 60942,
+      "ts_min": "2023-06-01T00:00:00",
+      "ts_max": "2023-12-29T14:25:00"
+    },
+    {
+      "subject_id": "CTR3:13",
+      "cohort": "CTR3",
+      "role": "confirm_new",
+      "n_rows": 33385,
+      "ts_min": "2012-02-03T07:50:00",
+      "ts_max": "2013-01-28T14:30:00"
+    },
+    {
+      "subject_id": "CTR3:14",
+      "cohort": "CTR3",
+      "role": "confirm_new",
+      "n_rows": 107923,
+      "ts_min": "2013-07-15T07:05:00",
+      "ts_max": "2014-07-25T00:35:00"
+    },
+    {
+      "subject_id": "CTR3:21",
+      "cohort": "CTR3",
+      "role": "tune_new",
+      "n_rows": 24409,
+      "ts_min": "2014-04-26T23:30:00",
+      "ts_max": "2014-07-20T17:30:00"
+    },
+    {
+      "subject_id": "CTR3:23",
+      "cohort": "CTR3",
+      "role": "fit",
+      "n_rows": 24406,
+      "ts_min": "2014-10-26T23:50:00",
+      "ts_max": "2015-01-19T17:35:00"
+    },
+    {
+      "subject_id": "CTR3:26",
+      "cohort": "CTR3",
+      "role": "tune_new",
+      "n_rows": 28880,
+      "ts_min": "2013-09-16T21:50:00",
+      "ts_max": "2013-12-26T04:25:00"
+    },
+    {
+      "subject_id": "CTR3:29",
+      "cohort": "CTR3",
+      "role": "confirm_new",
+      "n_rows": 40757,
+      "ts_min": "2013-07-27T17:10:00",
+      "ts_max": "2013-12-16T05:30:00"
+    },
+    {
+      "subject_id": "CTR3:5",
+      "cohort": "CTR3",
+      "role": "tune_new",
+      "n_rows": 81652,
+      "ts_min": "2013-12-12T22:25:00",
+      "ts_max": "2015-01-04T20:30:00"
+    },
+    {
+      "subject_id": "CTR3:6",
+      "cohort": "CTR3",
+      "role": "fit",
+      "n_rows": 84032,
+      "ts_min": "2014-02-23T19:35:00",
+      "ts_max": "2014-12-12T14:10:00"
+    },
+    {
+      "subject_id": "DCLP3:111",
+      "cohort": "DCLP3",
+      "role": "tune_new",
+      "n_rows": 54387,
+      "ts_min": "2017-12-01T11:10:00",
+      "ts_max": "2018-06-08T07:20:00"
+    },
+    {
+      "subject_id": "DCLP3:115",
+      "cohort": "DCLP3",
+      "role": "tune_new",
+      "n_rows": 54044,
+      "ts_min": "2017-12-16T08:25:00",
+      "ts_max": "2018-06-22T00:00:00"
+    },
+    {
+      "subject_id": "DCLP3:126",
+      "cohort": "DCLP3",
+      "role": "confirm_new",
+      "n_rows": 52633,
+      "ts_min": "2017-10-03T16:05:00",
+      "ts_max": "2018-04-04T10:05:00"
+    },
+    {
+      "subject_id": "DCLP3:133",
+      "cohort": "DCLP3",
+      "role": "tune_new",
+      "n_rows": 57463,
+      "ts_min": "2018-02-03T11:30:00",
+      "ts_max": "2018-08-22T00:00:00"
+    },
+    {
+      "subject_id": "DCLP3:141",
+      "cohort": "DCLP3",
+      "role": "tune_new",
+      "n_rows": 52545,
+      "ts_min": "2018-08-18T12:45:00",
+      "ts_max": "2019-02-16T23:25:00"
+    },
+    {
+      "subject_id": "DCLP3:157",
+      "cohort": "DCLP3",
+      "role": "tune_new",
+      "n_rows": 52421,
+      "ts_min": "2017-11-29T12:20:00",
+      "ts_max": "2018-05-30T12:40:00"
+    },
+    {
+      "subject_id": "DCLP3:168",
+      "cohort": "DCLP3",
+      "role": "tune_new",
+      "n_rows": 53991,
+      "ts_min": "2018-05-12T12:25:00",
+      "ts_max": "2018-11-15T23:35:00"
+    },
+    {
+      "subject_id": "DCLP3:171",
+      "cohort": "DCLP3",
+      "role": "confirm_new",
+      "n_rows": 53749,
+      "ts_min": "2018-04-20T18:15:00",
+      "ts_max": "2018-10-24T09:15:00"
+    },
+    {
+      "subject_id": "DCLP3:20",
+      "cohort": "DCLP3",
+      "role": "confirm_new",
+      "n_rows": 32103,
+      "ts_min": "2017-12-06T10:10:00",
+      "ts_max": "2018-03-27T21:20:00"
+    },
+    {
+      "subject_id": "DCLP3:29",
+      "cohort": "DCLP3",
+      "role": "tune_new",
+      "n_rows": 52902,
+      "ts_min": "2017-10-05T07:35:00",
+      "ts_max": "2018-04-07T00:00:00"
+    },
+    {
+      "subject_id": "DCLP3:3",
+      "cohort": "DCLP3",
+      "role": "tune_new",
+      "n_rows": 55961,
+      "ts_min": "2018-01-05T12:50:00",
+      "ts_max": "2018-07-18T20:10:00"
+    },
+    {
+      "subject_id": "DCLP3:39",
+      "cohort": "DCLP3",
+      "role": "confirm_new",
+      "n_rows": 52936,
+      "ts_min": "2018-01-31T13:35:00",
+      "ts_max": "2018-08-03T08:50:00"
+    },
+    {
+      "subject_id": "DCLP3:43",
+      "cohort": "DCLP3",
+      "role": "confirm_new",
+      "n_rows": 54001,
+      "ts_min": "2018-01-23T05:50:00",
+      "ts_max": "2018-07-29T17:50:00"
+    },
+    {
+      "subject_id": "DCLP3:46",
+      "cohort": "DCLP3",
+      "role": "confirm_new",
+      "n_rows": 25511,
+      "ts_min": "2017-10-29T04:40:00",
+      "ts_max": "2018-01-25T18:30:00"
+    },
+    {
+      "subject_id": "DCLP3:51",
+      "cohort": "DCLP3",
+      "role": "tune_new",
+      "n_rows": 51853,
+      "ts_min": "2018-01-19T13:15:00",
+      "ts_max": "2018-07-18T14:15:00"
+    },
+    {
+      "subject_id": "DCLP3:56",
+      "cohort": "DCLP3",
+      "role": "fit",
+      "n_rows": 58149,
+      "ts_min": "2018-05-07T14:10:00",
+      "ts_max": "2018-11-25T11:50:00"
+    },
+    {
+      "subject_id": "DCLP3:57",
+      "cohort": "DCLP3",
+      "role": "tune_new",
+      "n_rows": 27299,
+      "ts_min": "2018-06-25T10:10:00",
+      "ts_max": "2018-09-28T05:00:00"
+    },
+    {
+      "subject_id": "DCLP3:6",
+      "cohort": "DCLP3",
+      "role": "tune_new",
+      "n_rows": 56618,
+      "ts_min": "2018-01-03T09:55:00",
+      "ts_max": "2018-07-19T00:00:00"
+    },
+    {
+      "subject_id": "DCLP3:63",
+      "cohort": "DCLP3",
+      "role": "confirm_new",
+      "n_rows": 52501,
+      "ts_min": "2018-08-01T17:00:00",
+      "ts_max": "2019-01-31T00:00:00"
+    },
+    {
+      "subject_id": "DCLP3:71",
+      "cohort": "DCLP3",
+      "role": "confirm_new",
+      "n_rows": 53510,
+      "ts_min": "2017-09-10T14:15:00",
+      "ts_max": "2018-03-15T09:20:00"
+    },
+    {
+      "subject_id": "DCLP3:8",
+      "cohort": "DCLP3",
+      "role": "confirm_new",
+      "n_rows": 49323,
+      "ts_min": "2018-03-21T09:10:00",
+      "ts_max": "2018-09-08T15:20:00"
+    },
+    {
+      "subject_id": "DCLP3:80",
+      "cohort": "DCLP3",
+      "role": "confirm_new",
+      "n_rows": 53986,
+      "ts_min": "2018-04-13T13:15:00",
+      "ts_max": "2018-10-18T00:00:00"
+    },
+    {
+      "subject_id": "DCLP3:86",
+      "cohort": "DCLP3",
+      "role": "fit",
+      "n_rows": 51435,
+      "ts_min": "2018-08-26T09:50:00",
+      "ts_max": "2019-02-21T00:00:00"
+    },
+    {
+      "subject_id": "DCLP3:88",
+      "cohort": "DCLP3",
+      "role": "tune_new",
+      "n_rows": 52473,
+      "ts_min": "2018-03-01T10:00:00",
+      "ts_max": "2018-08-30T14:40:00"
+    },
+    {
+      "subject_id": "DCLP5:10",
+      "cohort": "DCLP5",
+      "role": "tune_new",
+      "n_rows": 58473,
+      "ts_min": "2018-11-29T12:20:00",
+      "ts_max": "2019-06-20T13:00:00"
+    },
+    {
+      "subject_id": "DCLP5:11",
+      "cohort": "DCLP5",
+      "role": "tune_new",
+      "n_rows": 12520,
+      "ts_min": "2019-07-31T10:05:00",
+      "ts_max": "2019-09-12T21:20:00"
+    },
+    {
+      "subject_id": "DCLP5:18",
+      "cohort": "DCLP5",
+      "role": "confirm_new",
+      "n_rows": 58198,
+      "ts_min": "2019-01-11T11:35:00",
+      "ts_max": "2019-08-01T13:20:00"
+    },
+    {
+      "subject_id": "DCLP5:28",
+      "cohort": "DCLP5",
+      "role": "confirm_new",
+      "n_rows": 28120,
+      "ts_min": "2018-11-01T09:30:00",
+      "ts_max": "2019-02-07T00:45:00"
+    },
+    {
+      "subject_id": "DCLP5:31",
+      "cohort": "DCLP5",
+      "role": "confirm_new",
+      "n_rows": 56197,
+      "ts_min": "2018-08-23T15:45:00",
+      "ts_max": "2019-03-06T18:45:00"
+    },
+    {
+      "subject_id": "DCLP5:32",
+      "cohort": "DCLP5",
+      "role": "tune_new",
+      "n_rows": 58539,
+      "ts_min": "2018-07-22T08:55:00",
+      "ts_max": "2019-02-10T15:05:00"
+    },
+    {
+      "subject_id": "DCLP5:34",
+      "cohort": "DCLP5",
+      "role": "confirm_new",
+      "n_rows": 58453,
+      "ts_min": "2018-09-10T16:35:00",
+      "ts_max": "2019-04-01T15:35:00"
+    },
+    {
+      "subject_id": "DCLP5:38",
+      "cohort": "DCLP5",
+      "role": "fit",
+      "n_rows": 60456,
+      "ts_min": "2019-01-13T18:10:00",
+      "ts_max": "2019-08-11T16:05:00"
+    },
+    {
+      "subject_id": "DCLP5:44",
+      "cohort": "DCLP5",
+      "role": "tune_new",
+      "n_rows": 63311,
+      "ts_min": "2019-04-26T12:15:00",
+      "ts_max": "2019-12-02T08:05:00"
+    },
+    {
+      "subject_id": "DCLP5:46",
+      "cohort": "DCLP5",
+      "role": "tune_new",
+      "n_rows": 58155,
+      "ts_min": "2019-07-26T17:35:00",
+      "ts_max": "2020-02-13T15:45:00"
+    },
+    {
+      "subject_id": "DCLP5:51",
+      "cohort": "DCLP5",
+      "role": "confirm_new",
+      "n_rows": 57069,
+      "ts_min": "2019-03-02T11:55:00",
+      "ts_max": "2019-09-16T15:35:00"
+    },
+    {
+      "subject_id": "DCLP5:53",
+      "cohort": "DCLP5",
+      "role": "tune_new",
+      "n_rows": 64536,
+      "ts_min": "2018-10-15T12:30:00",
+      "ts_max": "2019-05-27T14:25:00"
+    },
+    {
+      "subject_id": "DCLP5:56",
+      "cohort": "DCLP5",
+      "role": "tune_new",
+      "n_rows": 28650,
+      "ts_min": "2018-09-16T16:20:00",
+      "ts_max": "2018-12-25T03:45:00"
+    },
+    {
+      "subject_id": "DCLP5:58",
+      "cohort": "DCLP5",
+      "role": "confirm_new",
+      "n_rows": 56723,
+      "ts_min": "2018-12-27T11:15:00",
+      "ts_max": "2019-07-12T10:05:00"
+    },
+    {
+      "subject_id": "DCLP5:59",
+      "cohort": "DCLP5",
+      "role": "tune_new",
+      "n_rows": 58425,
+      "ts_min": "2019-04-05T16:20:00",
+      "ts_max": "2019-10-25T13:00:00"
+    },
+    {
+      "subject_id": "DCLP5:75",
+      "cohort": "DCLP5",
+      "role": "confirm_new",
+      "n_rows": 61891,
+      "ts_min": "2018-09-15T13:25:00",
+      "ts_max": "2019-04-18T10:55:00"
+    },
+    {
+      "subject_id": "DCLP5:77",
+      "cohort": "DCLP5",
+      "role": "confirm_new",
+      "n_rows": 28178,
+      "ts_min": "2019-06-05T19:25:00",
+      "ts_max": "2019-09-11T15:30:00"
+    },
+    {
+      "subject_id": "DCLP5:83",
+      "cohort": "DCLP5",
+      "role": "tune_new",
+      "n_rows": 58380,
+      "ts_min": "2018-09-06T15:30:00",
+      "ts_max": "2019-03-28T08:25:00"
+    },
+    {
+      "subject_id": "DCLP5:96",
+      "cohort": "DCLP5",
+      "role": "tune_new",
+      "n_rows": 60460,
+      "ts_min": "2018-09-01T14:35:00",
+      "ts_max": "2019-03-30T12:50:00"
+    },
+    {
+      "subject_id": "DCLP5:97",
+      "cohort": "DCLP5",
+      "role": "confirm_new",
+      "n_rows": 58420,
+      "ts_min": "2018-07-13T13:45:00",
+      "ts_max": "2019-02-01T10:00:00"
+    },
+    {
+      "subject_id": "Flair:10",
+      "cohort": "Flair",
+      "role": "confirm_new",
+      "n_rows": 58680,
+      "ts_min": "2018-10-11T14:30:00",
+      "ts_max": "2019-05-03T08:25:00"
+    },
+    {
+      "subject_id": "Flair:109",
+      "cohort": "Flair",
+      "role": "fit",
+      "n_rows": 56565,
+      "ts_min": "2019-06-14T00:05:00",
+      "ts_max": "2019-12-27T09:45:00"
+    },
+    {
+      "subject_id": "Flair:115",
+      "cohort": "Flair",
+      "role": "tune_new",
+      "n_rows": 66562,
+      "ts_min": "2018-12-31T09:30:00",
+      "ts_max": "2019-08-19T12:15:00"
+    },
+    {
+      "subject_id": "Flair:12",
+      "cohort": "Flair",
+      "role": "tune_new",
+      "n_rows": 60438,
+      "ts_min": "2018-09-22T11:40:00",
+      "ts_max": "2019-04-20T08:05:00"
+    },
+    {
+      "subject_id": "Flair:120",
+      "cohort": "Flair",
+      "role": "confirm_new",
+      "n_rows": 31236,
+      "ts_min": "2019-05-19T12:30:00",
+      "ts_max": "2019-09-04T23:25:00"
+    },
+    {
+      "subject_id": "Flair:126",
+      "cohort": "Flair",
+      "role": "tune_new",
+      "n_rows": 71081,
+      "ts_min": "2018-09-23T14:45:00",
+      "ts_max": "2019-05-28T10:05:00"
+    },
+    {
+      "subject_id": "Flair:22",
+      "cohort": "Flair",
+      "role": "tune_new",
+      "n_rows": 62713,
+      "ts_min": "2018-12-18T15:15:00",
+      "ts_max": "2019-07-24T09:15:00"
+    },
+    {
+      "subject_id": "Flair:3",
+      "cohort": "Flair",
+      "role": "confirm_new",
+      "n_rows": 60176,
+      "ts_min": "2018-11-05T10:35:00",
+      "ts_max": "2019-06-02T09:10:00"
+    },
+    {
+      "subject_id": "Flair:30",
+      "cohort": "Flair",
+      "role": "fit",
+      "n_rows": 63115,
+      "ts_min": "2018-09-01T10:45:00",
+      "ts_max": "2019-04-08T14:15:00"
+    },
+    {
+      "subject_id": "Flair:33",
+      "cohort": "Flair",
+      "role": "confirm_new",
+      "n_rows": 23610,
+      "ts_min": "2019-03-30T13:45:00",
+      "ts_max": "2019-06-20T13:10:00"
+    },
+    {
+      "subject_id": "Flair:35",
+      "cohort": "Flair",
+      "role": "fit",
+      "n_rows": 61893,
+      "ts_min": "2019-05-05T15:20:00",
+      "ts_max": "2019-12-06T13:00:00"
+    },
+    {
+      "subject_id": "Flair:5",
+      "cohort": "Flair",
+      "role": "confirm_new",
+      "n_rows": 62745,
+      "ts_min": "2019-05-15T16:10:00",
+      "ts_max": "2019-12-19T12:50:00"
+    },
+    {
+      "subject_id": "Flair:50",
+      "cohort": "Flair",
+      "role": "confirm_new",
+      "n_rows": 62492,
+      "ts_min": "2018-11-26T14:55:00",
+      "ts_max": "2019-07-01T14:30:00"
+    },
+    {
+      "subject_id": "Flair:55",
+      "cohort": "Flair",
+      "role": "confirm_new",
+      "n_rows": 68431,
+      "ts_min": "2018-10-13T00:05:00",
+      "ts_max": "2019-06-07T14:35:00"
+    },
+    {
+      "subject_id": "Flair:60",
+      "cohort": "Flair",
+      "role": "tune_new",
+      "n_rows": 54434,
+      "ts_min": "2018-12-19T15:20:00",
+      "ts_max": "2019-06-26T15:25:00"
+    },
+    {
+      "subject_id": "Flair:61",
+      "cohort": "Flair",
+      "role": "tune_new",
+      "n_rows": 60746,
+      "ts_min": "2018-10-20T09:55:00",
+      "ts_max": "2019-05-19T08:00:00"
+    },
+    {
+      "subject_id": "Flair:62",
+      "cohort": "Flair",
+      "role": "tune_new",
+      "n_rows": 58723,
+      "ts_min": "2019-09-01T16:05:00",
+      "ts_max": "2020-03-23T13:35:00"
+    },
+    {
+      "subject_id": "Flair:63",
+      "cohort": "Flair",
+      "role": "confirm_new",
+      "n_rows": 61296,
+      "ts_min": "2018-09-16T11:20:00",
+      "ts_max": "2019-04-17T07:15:00"
+    },
+    {
+      "subject_id": "Flair:64",
+      "cohort": "Flair",
+      "role": "tune_new",
+      "n_rows": 58742,
+      "ts_min": "2019-06-27T10:15:00",
+      "ts_max": "2020-01-17T09:20:00"
+    },
+    {
+      "subject_id": "Flair:67",
+      "cohort": "Flair",
+      "role": "tune_new",
+      "n_rows": 61325,
+      "ts_min": "2018-12-17T09:40:00",
+      "ts_max": "2019-07-18T08:00:00"
+    },
+    {
+      "subject_id": "Flair:71",
+      "cohort": "Flair",
+      "role": "confirm_new",
+      "n_rows": 28364,
+      "ts_min": "2018-10-25T10:50:00",
+      "ts_max": "2019-01-31T22:25:00"
+    },
+    {
+      "subject_id": "Flair:75",
+      "cohort": "Flair",
+      "role": "tune_new",
+      "n_rows": 31809,
+      "ts_min": "2019-07-25T13:05:00",
+      "ts_max": "2019-11-12T23:45:00"
+    },
+    {
+      "subject_id": "Flair:77",
+      "cohort": "Flair",
+      "role": "confirm_new",
+      "n_rows": 57263,
+      "ts_min": "2018-11-23T09:50:00",
+      "ts_max": "2019-06-10T05:40:00"
+    },
+    {
+      "subject_id": "Flair:86",
+      "cohort": "Flair",
+      "role": "tune_new",
+      "n_rows": 65647,
+      "ts_min": "2019-05-02T13:35:00",
+      "ts_max": "2019-12-16T12:05:00"
+    },
+    {
+      "subject_id": "Flair:91",
+      "cohort": "Flair",
+      "role": "tune_new",
+      "n_rows": 63987,
+      "ts_min": "2018-10-07T11:00:00",
+      "ts_max": "2019-05-17T15:10:00"
+    },
+    {
+      "subject_id": "HUPA-UCM:16",
+      "cohort": "HUPA-UCM",
+      "role": "confirm_new",
+      "n_rows": 3835,
+      "ts_min": "2019-03-27T16:15:00",
+      "ts_max": "2019-04-09T23:45:00"
+    },
+    {
+      "subject_id": "HUPA-UCM:28",
+      "cohort": "HUPA-UCM",
+      "role": "tune_new",
+      "n_rows": 25902,
+      "ts_min": "2022-02-17T13:50:00",
+      "ts_max": "2022-05-18T12:15:00"
+    },
+    {
+      "subject_id": "HUPA-UCM:6",
+      "cohort": "HUPA-UCM",
+      "role": "confirm_new",
+      "n_rows": 2290,
+      "ts_min": "2018-07-09T15:45:00",
+      "ts_max": "2018-07-17T14:30:00"
+    },
+    {
+      "subject_id": "HUPA-UCM:7",
+      "cohort": "HUPA-UCM",
+      "role": "tune_new",
+      "n_rows": 1928,
+      "ts_min": "2018-09-19T14:25:00",
+      "ts_max": "2018-09-26T07:00:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-105",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 27720,
+      "ts_min": "2020-09-08T12:05:00",
+      "ts_max": "2020-12-13T18:00:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-116",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 13806,
+      "ts_min": "2021-01-29T13:05:00",
+      "ts_max": "2021-03-18T11:30:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-125",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 27595,
+      "ts_min": "2020-08-27T13:20:00",
+      "ts_max": "2020-12-01T08:50:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-126",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 26223,
+      "ts_min": "2020-10-14T13:10:00",
+      "ts_max": "2021-01-13T14:20:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-133",
+      "cohort": "IOBP2",
+      "role": "fit",
+      "n_rows": 28204,
+      "ts_min": "2020-11-26T12:15:00",
+      "ts_max": "2021-03-04T10:30:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-137",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 26230,
+      "ts_min": "2020-09-26T12:30:00",
+      "ts_max": "2020-12-26T14:15:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-141",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 26786,
+      "ts_min": "2020-11-22T15:05:00",
+      "ts_max": "2021-02-23T15:10:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-167",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 68771,
+      "ts_min": "2020-02-16T00:05:00",
+      "ts_max": "2020-10-11T18:55:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-17",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 15876,
+      "ts_min": "2020-07-01T13:30:00",
+      "ts_max": "2020-08-25T16:25:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-173",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 27122,
+      "ts_min": "2021-02-09T13:55:00",
+      "ts_max": "2021-05-14T18:00:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-184",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 27601,
+      "ts_min": "2020-12-22T15:45:00",
+      "ts_max": "2021-03-28T11:45:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-194",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 26822,
+      "ts_min": "2020-09-04T13:35:00",
+      "ts_max": "2020-12-06T16:40:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-198",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 13981,
+      "ts_min": "2020-12-26T14:05:00",
+      "ts_max": "2021-02-13T03:05:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-202",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 28204,
+      "ts_min": "2020-10-11T15:25:00",
+      "ts_max": "2021-01-17T13:40:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-209",
+      "cohort": "IOBP2",
+      "role": "fit",
+      "n_rows": 27040,
+      "ts_min": "2020-12-30T12:50:00",
+      "ts_max": "2021-04-03T10:05:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-223",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 65813,
+      "ts_min": "2020-02-24T00:05:00",
+      "ts_max": "2020-10-09T12:25:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-226",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 27907,
+      "ts_min": "2020-06-28T11:45:00",
+      "ts_max": "2020-10-03T09:15:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-252",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 68720,
+      "ts_min": "2020-06-01T00:05:00",
+      "ts_max": "2021-01-25T14:40:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-260",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 27385,
+      "ts_min": "2021-03-31T16:50:00",
+      "ts_max": "2021-07-04T18:50:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-283",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 27829,
+      "ts_min": "2020-08-20T17:00:00",
+      "ts_max": "2020-11-25T08:00:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-289",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 27912,
+      "ts_min": "2020-07-25T14:40:00",
+      "ts_max": "2020-10-30T12:35:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-295",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 26195,
+      "ts_min": "2020-10-14T11:50:00",
+      "ts_max": "2021-01-13T10:40:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-297",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 26215,
+      "ts_min": "2020-10-27T09:05:00",
+      "ts_max": "2021-01-26T09:35:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-300",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 28247,
+      "ts_min": "2020-08-22T16:05:00",
+      "ts_max": "2020-11-28T17:55:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-301",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 27949,
+      "ts_min": "2020-10-31T14:30:00",
+      "ts_max": "2021-02-05T15:30:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-304",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 26763,
+      "ts_min": "2020-09-02T15:05:00",
+      "ts_max": "2020-12-04T13:15:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-31",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 26183,
+      "ts_min": "2020-05-07T14:00:00",
+      "ts_max": "2020-08-06T11:50:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-312",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 28787,
+      "ts_min": "2021-01-26T13:25:00",
+      "ts_max": "2021-05-06T12:15:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-315",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 26231,
+      "ts_min": "2020-08-03T13:45:00",
+      "ts_max": "2020-11-02T15:35:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-317",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 5545,
+      "ts_min": "2020-10-21T11:10:00",
+      "ts_max": "2020-11-09T17:10:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-322",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 31723,
+      "ts_min": "2020-05-17T11:45:00",
+      "ts_max": "2020-09-04T15:15:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-323",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 28194,
+      "ts_min": "2020-04-29T18:15:00",
+      "ts_max": "2020-08-05T15:40:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-324",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 27305,
+      "ts_min": "2020-10-11T15:55:00",
+      "ts_max": "2021-01-14T11:15:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-34",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 26139,
+      "ts_min": "2020-11-22T17:55:00",
+      "ts_max": "2021-02-21T12:05:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-364",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 27303,
+      "ts_min": "2021-03-02T16:55:00",
+      "ts_max": "2021-06-05T12:05:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-376",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 26238,
+      "ts_min": "2020-06-03T15:25:00",
+      "ts_max": "2020-09-02T17:50:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-387",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 28168,
+      "ts_min": "2021-03-23T17:30:00",
+      "ts_max": "2021-06-29T12:45:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-4",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 27918,
+      "ts_min": "2020-11-22T11:35:00",
+      "ts_max": "2021-02-27T10:00:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-410",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 27910,
+      "ts_min": "2021-05-03T13:30:00",
+      "ts_max": "2021-08-08T11:15:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-413",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 90812,
+      "ts_min": "2019-11-10T00:05:00",
+      "ts_max": "2020-09-20T07:40:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-417",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 26785,
+      "ts_min": "2020-01-21T17:40:00",
+      "ts_max": "2020-04-23T17:40:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-423",
+      "cohort": "IOBP2",
+      "role": "fit",
+      "n_rows": 27916,
+      "ts_min": "2020-05-15T11:05:00",
+      "ts_max": "2020-08-20T09:20:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-426",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 26180,
+      "ts_min": "2020-11-28T12:00:00",
+      "ts_max": "2021-02-27T09:35:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-432",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 26183,
+      "ts_min": "2020-11-22T10:35:00",
+      "ts_max": "2021-02-21T08:25:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-441",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 26515,
+      "ts_min": "2021-01-05T12:15:00",
+      "ts_max": "2021-04-07T13:45:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-464",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 29669,
+      "ts_min": "2020-08-30T11:05:00",
+      "ts_max": "2020-12-11T11:25:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-468",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 13077,
+      "ts_min": "2021-01-01T15:05:00",
+      "ts_max": "2021-02-16T00:45:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-472",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 26476,
+      "ts_min": "2020-10-19T12:25:00",
+      "ts_max": "2021-01-19T10:40:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-48",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 26186,
+      "ts_min": "2020-10-01T13:45:00",
+      "ts_max": "2020-12-31T11:50:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-503",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 13252,
+      "ts_min": "2021-01-11T11:20:00",
+      "ts_max": "2021-02-26T11:35:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-507",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 4056,
+      "ts_min": "2020-12-25T11:25:00",
+      "ts_max": "2021-01-08T13:20:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-51",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 28014,
+      "ts_min": "2021-01-12T10:45:00",
+      "ts_max": "2021-04-19T17:10:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-516",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 27412,
+      "ts_min": "2020-09-18T11:10:00",
+      "ts_max": "2020-12-22T15:25:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-560",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 26193,
+      "ts_min": "2020-11-22T16:20:00",
+      "ts_max": "2021-02-21T15:00:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-567",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 28187,
+      "ts_min": "2020-01-29T14:30:00",
+      "ts_max": "2020-05-06T11:20:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-570",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 27335,
+      "ts_min": "2020-09-03T20:30:00",
+      "ts_max": "2020-12-07T18:20:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-573",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 26142,
+      "ts_min": "2020-10-15T16:30:00",
+      "ts_max": "2021-01-14T10:55:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-577",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 48849,
+      "ts_min": "2020-09-23T00:05:00",
+      "ts_max": "2021-03-11T14:45:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-588",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 14384,
+      "ts_min": "2021-03-13T13:25:00",
+      "ts_max": "2021-05-02T12:00:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-597",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 26442,
+      "ts_min": "2020-10-05T16:25:00",
+      "ts_max": "2021-01-05T11:50:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-62",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 28494,
+      "ts_min": "2021-05-11T10:35:00",
+      "ts_max": "2021-08-18T09:00:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-63",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 26771,
+      "ts_min": "2020-02-23T15:20:00",
+      "ts_max": "2020-05-26T14:10:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-65",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 26169,
+      "ts_min": "2020-06-14T15:50:00",
+      "ts_max": "2020-09-13T12:30:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-69",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 28529,
+      "ts_min": "2020-08-24T14:35:00",
+      "ts_max": "2020-12-01T15:55:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-72",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 27954,
+      "ts_min": "2020-03-06T13:45:00",
+      "ts_max": "2020-06-11T15:10:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-78",
+      "cohort": "IOBP2",
+      "role": "fit",
+      "n_rows": 26481,
+      "ts_min": "2021-01-13T12:15:00",
+      "ts_max": "2021-04-15T10:55:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-79",
+      "cohort": "IOBP2",
+      "role": "confirm_new",
+      "n_rows": 27041,
+      "ts_min": "2021-01-05T12:15:00",
+      "ts_max": "2021-04-09T09:35:00"
+    },
+    {
+      "subject_id": "IOBP2:IOBP2-97",
+      "cohort": "IOBP2",
+      "role": "tune_new",
+      "n_rows": 28202,
+      "ts_min": "2020-06-29T11:55:00",
+      "ts_max": "2020-10-05T10:00:00"
+    },
+    {
+      "subject_id": "Loop:102",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 152934,
+      "ts_min": "2017-10-31T19:05:00",
+      "ts_max": "2019-04-15T19:30:00"
+    },
+    {
+      "subject_id": "Loop:1037",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 118973,
+      "ts_min": "2018-02-19T18:40:00",
+      "ts_max": "2019-04-08T21:00:00"
+    },
+    {
+      "subject_id": "Loop:1042",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 88819,
+      "ts_min": "2018-07-04T12:35:00",
+      "ts_max": "2019-05-08T22:05:00"
+    },
+    {
+      "subject_id": "Loop:1045",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 79560,
+      "ts_min": "2019-01-30T15:50:00",
+      "ts_max": "2019-11-02T21:45:00"
+    },
+    {
+      "subject_id": "Loop:1047",
+      "cohort": "Loop",
+      "role": "fit",
+      "n_rows": 92346,
+      "ts_min": "2018-09-07T05:55:00",
+      "ts_max": "2019-07-24T21:20:00"
+    },
+    {
+      "subject_id": "Loop:1058",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 115552,
+      "ts_min": "2018-07-29T19:05:00",
+      "ts_max": "2019-09-04T00:20:00"
+    },
+    {
+      "subject_id": "Loop:1061",
+      "cohort": "Loop",
+      "role": "fit",
+      "n_rows": 135770,
+      "ts_min": "2018-08-01T11:20:00",
+      "ts_max": "2019-11-15T21:25:00"
+    },
+    {
+      "subject_id": "Loop:1064",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 123896,
+      "ts_min": "2018-02-22T19:05:00",
+      "ts_max": "2019-04-28T23:40:00"
+    },
+    {
+      "subject_id": "Loop:1065",
+      "cohort": "Loop",
+      "role": "fit",
+      "n_rows": 95602,
+      "ts_min": "2018-11-16T09:55:00",
+      "ts_max": "2019-10-14T08:40:00"
+    },
+    {
+      "subject_id": "Loop:1075",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 100000,
+      "ts_min": "2018-07-24T16:05:00",
+      "ts_max": "2019-07-06T21:20:00"
+    },
+    {
+      "subject_id": "Loop:1079",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 76205,
+      "ts_min": "2018-02-13T17:05:00",
+      "ts_max": "2018-11-05T07:25:00"
+    },
+    {
+      "subject_id": "Loop:1083",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 34857,
+      "ts_min": "2018-09-01T19:30:00",
+      "ts_max": "2018-12-31T20:10:00"
+    },
+    {
+      "subject_id": "Loop:1085",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 121619,
+      "ts_min": "2018-03-21T20:15:00",
+      "ts_max": "2019-05-18T03:05:00"
+    },
+    {
+      "subject_id": "Loop:1087",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 49444,
+      "ts_min": "2018-11-24T15:05:00",
+      "ts_max": "2019-05-15T07:20:00"
+    },
+    {
+      "subject_id": "Loop:1089",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 121316,
+      "ts_min": "2018-03-18T14:50:00",
+      "ts_max": "2019-05-13T20:25:00"
+    },
+    {
+      "subject_id": "Loop:1090",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 119907,
+      "ts_min": "2018-05-22T19:05:00",
+      "ts_max": "2019-07-13T03:15:00"
+    },
+    {
+      "subject_id": "Loop:1091",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 114691,
+      "ts_min": "2018-06-10T17:05:00",
+      "ts_max": "2019-07-13T22:35:00"
+    },
+    {
+      "subject_id": "Loop:1093",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 151061,
+      "ts_min": "2018-03-15T10:20:00",
+      "ts_max": "2019-08-21T22:40:00"
+    },
+    {
+      "subject_id": "Loop:1108",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 127649,
+      "ts_min": "2018-02-27T19:05:00",
+      "ts_max": "2019-05-17T00:25:00"
+    },
+    {
+      "subject_id": "Loop:1114",
+      "cohort": "Loop",
+      "role": "fit",
+      "n_rows": 125627,
+      "ts_min": "2018-05-17T16:05:00",
+      "ts_max": "2019-07-27T20:55:00"
+    },
+    {
+      "subject_id": "Loop:112",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 91627,
+      "ts_min": "2018-11-11T18:00:00",
+      "ts_max": "2019-09-25T21:30:00"
+    },
+    {
+      "subject_id": "Loop:1121",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 69018,
+      "ts_min": "2019-05-02T19:05:00",
+      "ts_max": "2019-12-28T10:30:00"
+    },
+    {
+      "subject_id": "Loop:1122",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 113280,
+      "ts_min": "2018-05-19T12:10:00",
+      "ts_max": "2019-06-16T20:05:00"
+    },
+    {
+      "subject_id": "Loop:1138",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 152124,
+      "ts_min": "2018-03-01T17:05:00",
+      "ts_max": "2019-08-11T22:00:00"
+    },
+    {
+      "subject_id": "Loop:1143",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 132241,
+      "ts_min": "2018-04-23T20:15:00",
+      "ts_max": "2019-07-27T00:15:00"
+    },
+    {
+      "subject_id": "Loop:116",
+      "cohort": "Loop",
+      "role": "fit",
+      "n_rows": 136324,
+      "ts_min": "2018-08-03T12:50:00",
+      "ts_max": "2019-11-19T21:05:00"
+    },
+    {
+      "subject_id": "Loop:1163",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 138874,
+      "ts_min": "2018-08-15T19:05:00",
+      "ts_max": "2019-12-10T23:50:00"
+    },
+    {
+      "subject_id": "Loop:1167",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 123853,
+      "ts_min": "2018-12-01T18:05:00",
+      "ts_max": "2020-02-04T19:05:00"
+    },
+    {
+      "subject_id": "Loop:1183",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 86401,
+      "ts_min": "2019-01-26T20:40:00",
+      "ts_max": "2019-11-22T20:40:00"
+    },
+    {
+      "subject_id": "Loop:1199",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 151797,
+      "ts_min": "2018-01-30T16:05:00",
+      "ts_max": "2019-07-11T17:45:00"
+    },
+    {
+      "subject_id": "Loop:1200",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 70996,
+      "ts_min": "2018-10-24T08:15:00",
+      "ts_max": "2019-06-27T20:30:00"
+    },
+    {
+      "subject_id": "Loop:1203",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 29096,
+      "ts_min": "2018-06-18T15:35:00",
+      "ts_max": "2018-09-27T16:10:00"
+    },
+    {
+      "subject_id": "Loop:1207",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 93987,
+      "ts_min": "2018-05-16T15:05:00",
+      "ts_max": "2019-04-07T23:15:00"
+    },
+    {
+      "subject_id": "Loop:1208",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 96260,
+      "ts_min": "2018-11-22T17:05:00",
+      "ts_max": "2019-10-22T22:40:00"
+    },
+    {
+      "subject_id": "Loop:124",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 32831,
+      "ts_min": "2019-04-12T22:40:00",
+      "ts_max": "2019-08-04T22:30:00"
+    },
+    {
+      "subject_id": "Loop:129",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 34029,
+      "ts_min": "2018-08-11T18:05:00",
+      "ts_max": "2018-12-07T21:45:00"
+    },
+    {
+      "subject_id": "Loop:133",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 119914,
+      "ts_min": "2018-08-06T10:55:00",
+      "ts_max": "2019-09-26T19:40:00"
+    },
+    {
+      "subject_id": "Loop:134",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 113204,
+      "ts_min": "2019-02-11T18:05:00",
+      "ts_max": "2020-03-10T19:40:00"
+    },
+    {
+      "subject_id": "Loop:137",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 119293,
+      "ts_min": "2018-11-28T16:05:00",
+      "ts_max": "2020-01-16T21:05:00"
+    },
+    {
+      "subject_id": "Loop:15",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 27984,
+      "ts_min": "2018-10-17T12:15:00",
+      "ts_max": "2019-01-22T16:10:00"
+    },
+    {
+      "subject_id": "Loop:16",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 34035,
+      "ts_min": "2018-09-01T10:30:00",
+      "ts_max": "2018-12-28T14:40:00"
+    },
+    {
+      "subject_id": "Loop:164",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 152372,
+      "ts_min": "2018-05-24T18:05:00",
+      "ts_max": "2019-11-04T19:40:00"
+    },
+    {
+      "subject_id": "Loop:169",
+      "cohort": "Loop",
+      "role": "fit",
+      "n_rows": 57045,
+      "ts_min": "2018-09-27T17:40:00",
+      "ts_max": "2019-04-13T19:20:00"
+    },
+    {
+      "subject_id": "Loop:171",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 91513,
+      "ts_min": "2018-07-07T18:00:00",
+      "ts_max": "2019-05-21T12:00:00"
+    },
+    {
+      "subject_id": "Loop:176",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 123568,
+      "ts_min": "2018-11-18T19:05:00",
+      "ts_max": "2020-01-21T20:20:00"
+    },
+    {
+      "subject_id": "Loop:179",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 120960,
+      "ts_min": "2018-05-20T16:05:00",
+      "ts_max": "2019-07-14T16:00:00"
+    },
+    {
+      "subject_id": "Loop:183",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 114101,
+      "ts_min": "2018-11-13T17:05:00",
+      "ts_max": "2019-12-14T21:25:00"
+    },
+    {
+      "subject_id": "Loop:185",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 119580,
+      "ts_min": "2018-08-16T16:05:00",
+      "ts_max": "2019-10-05T21:00:00"
+    },
+    {
+      "subject_id": "Loop:194",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 103732,
+      "ts_min": "2018-12-28T16:05:00",
+      "ts_max": "2019-12-23T20:20:00"
+    },
+    {
+      "subject_id": "Loop:198",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 111812,
+      "ts_min": "2018-12-09T17:05:00",
+      "ts_max": "2020-01-01T22:40:00"
+    },
+    {
+      "subject_id": "Loop:213",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 152361,
+      "ts_min": "2017-12-14T20:05:00",
+      "ts_max": "2019-05-27T20:45:00"
+    },
+    {
+      "subject_id": "Loop:237",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 124759,
+      "ts_min": "2018-03-22T19:05:00",
+      "ts_max": "2019-05-29T23:35:00"
+    },
+    {
+      "subject_id": "Loop:239",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 113820,
+      "ts_min": "2019-02-04T19:05:00",
+      "ts_max": "2020-03-06T00:00:00"
+    },
+    {
+      "subject_id": "Loop:242",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 152944,
+      "ts_min": "2018-09-25T20:45:00",
+      "ts_max": "2020-03-09T22:00:00"
+    },
+    {
+      "subject_id": "Loop:244",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 78190,
+      "ts_min": "2019-03-13T05:45:00",
+      "ts_max": "2019-12-09T17:30:00"
+    },
+    {
+      "subject_id": "Loop:246",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 48887,
+      "ts_min": "2018-08-24T19:15:00",
+      "ts_max": "2019-02-10T13:05:00"
+    },
+    {
+      "subject_id": "Loop:25",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 121883,
+      "ts_min": "2018-04-03T16:05:00",
+      "ts_max": "2019-05-31T20:55:00"
+    },
+    {
+      "subject_id": "Loop:252",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 41371,
+      "ts_min": "2019-02-25T14:45:00",
+      "ts_max": "2019-07-19T06:15:00"
+    },
+    {
+      "subject_id": "Loop:254",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 84167,
+      "ts_min": "2019-04-28T18:15:00",
+      "ts_max": "2020-02-15T00:05:00"
+    },
+    {
+      "subject_id": "Loop:256",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 46578,
+      "ts_min": "2018-06-12T10:50:00",
+      "ts_max": "2018-11-21T04:15:00"
+    },
+    {
+      "subject_id": "Loop:258",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 56941,
+      "ts_min": "2018-08-05T17:05:00",
+      "ts_max": "2019-02-19T10:05:00"
+    },
+    {
+      "subject_id": "Loop:260",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 94080,
+      "ts_min": "2019-03-17T14:25:00",
+      "ts_max": "2020-02-07T06:20:00"
+    },
+    {
+      "subject_id": "Loop:278",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 98579,
+      "ts_min": "2018-09-22T14:40:00",
+      "ts_max": "2019-08-30T21:30:00"
+    },
+    {
+      "subject_id": "Loop:293",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 26327,
+      "ts_min": "2018-06-15T18:05:00",
+      "ts_max": "2018-09-15T03:55:00"
+    },
+    {
+      "subject_id": "Loop:296",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 152982,
+      "ts_min": "2018-04-11T16:05:00",
+      "ts_max": "2019-09-24T20:30:00"
+    },
+    {
+      "subject_id": "Loop:299",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 84686,
+      "ts_min": "2019-04-19T08:30:00",
+      "ts_max": "2020-02-07T09:35:00"
+    },
+    {
+      "subject_id": "Loop:30",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 120722,
+      "ts_min": "2018-06-03T18:05:00",
+      "ts_max": "2019-07-27T22:10:00"
+    },
+    {
+      "subject_id": "Loop:300",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 98767,
+      "ts_min": "2019-01-01T20:00:00",
+      "ts_max": "2019-12-10T18:30:00"
+    },
+    {
+      "subject_id": "Loop:304",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 45663,
+      "ts_min": "2018-11-01T19:05:00",
+      "ts_max": "2019-04-09T08:15:00"
+    },
+    {
+      "subject_id": "Loop:311",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 77808,
+      "ts_min": "2019-03-18T21:10:00",
+      "ts_max": "2019-12-14T01:05:00"
+    },
+    {
+      "subject_id": "Loop:32",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 60768,
+      "ts_min": "2018-01-31T16:05:00",
+      "ts_max": "2018-08-30T16:00:00"
+    },
+    {
+      "subject_id": "Loop:326",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 105139,
+      "ts_min": "2018-12-13T19:05:00",
+      "ts_max": "2019-12-13T20:35:00"
+    },
+    {
+      "subject_id": "Loop:329",
+      "cohort": "Loop",
+      "role": "fit",
+      "n_rows": 61960,
+      "ts_min": "2018-12-20T18:35:00",
+      "ts_max": "2019-07-23T21:50:00"
+    },
+    {
+      "subject_id": "Loop:34",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 144927,
+      "ts_min": "2017-11-21T18:05:00",
+      "ts_max": "2019-04-08T23:15:00"
+    },
+    {
+      "subject_id": "Loop:341",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 74304,
+      "ts_min": "2018-08-18T19:05:00",
+      "ts_max": "2019-05-03T19:00:00"
+    },
+    {
+      "subject_id": "Loop:342",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 121281,
+      "ts_min": "2018-06-15T18:05:00",
+      "ts_max": "2019-08-10T20:45:00"
+    },
+    {
+      "subject_id": "Loop:356",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 90325,
+      "ts_min": "2018-11-28T19:30:00",
+      "ts_max": "2019-10-08T10:30:00"
+    },
+    {
+      "subject_id": "Loop:358",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 61948,
+      "ts_min": "2018-03-11T19:05:00",
+      "ts_max": "2018-10-12T21:20:00"
+    },
+    {
+      "subject_id": "Loop:359",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 100572,
+      "ts_min": "2018-12-11T19:05:00",
+      "ts_max": "2019-11-26T00:00:00"
+    },
+    {
+      "subject_id": "Loop:379",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 96262,
+      "ts_min": "2019-01-08T14:05:00",
+      "ts_max": "2019-12-08T19:50:00"
+    },
+    {
+      "subject_id": "Loop:380",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 124297,
+      "ts_min": "2018-04-09T09:15:00",
+      "ts_max": "2019-06-14T23:15:00"
+    },
+    {
+      "subject_id": "Loop:381",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 47604,
+      "ts_min": "2018-05-04T12:50:00",
+      "ts_max": "2018-10-16T19:45:00"
+    },
+    {
+      "subject_id": "Loop:386",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 95145,
+      "ts_min": "2018-06-05T11:50:00",
+      "ts_max": "2019-05-01T20:30:00"
+    },
+    {
+      "subject_id": "Loop:405",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 72439,
+      "ts_min": "2018-06-22T16:05:00",
+      "ts_max": "2019-03-01T04:35:00"
+    },
+    {
+      "subject_id": "Loop:413",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 72580,
+      "ts_min": "2018-07-18T15:30:00",
+      "ts_max": "2019-03-27T15:45:00"
+    },
+    {
+      "subject_id": "Loop:423",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 97994,
+      "ts_min": "2018-08-22T16:05:00",
+      "ts_max": "2019-07-28T22:10:00"
+    },
+    {
+      "subject_id": "Loop:427",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 59484,
+      "ts_min": "2018-04-16T19:05:00",
+      "ts_max": "2018-11-09T08:00:00"
+    },
+    {
+      "subject_id": "Loop:430",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 20216,
+      "ts_min": "2018-06-13T09:50:00",
+      "ts_max": "2018-08-22T14:25:00"
+    },
+    {
+      "subject_id": "Loop:431",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 119442,
+      "ts_min": "2018-10-20T19:05:00",
+      "ts_max": "2019-12-09T12:30:00"
+    },
+    {
+      "subject_id": "Loop:433",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 88515,
+      "ts_min": "2019-05-09T15:40:00",
+      "ts_max": "2020-03-11T23:50:00"
+    },
+    {
+      "subject_id": "Loop:436",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 71459,
+      "ts_min": "2019-02-17T22:25:00",
+      "ts_max": "2019-10-24T01:15:00"
+    },
+    {
+      "subject_id": "Loop:438",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 151726,
+      "ts_min": "2018-06-02T00:50:00",
+      "ts_max": "2019-11-10T20:35:00"
+    },
+    {
+      "subject_id": "Loop:439",
+      "cohort": "Loop",
+      "role": "fit",
+      "n_rows": 49033,
+      "ts_min": "2019-01-23T13:00:00",
+      "ts_max": "2019-07-12T19:00:00"
+    },
+    {
+      "subject_id": "Loop:446",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 124470,
+      "ts_min": "2018-12-03T18:05:00",
+      "ts_max": "2020-02-08T22:30:00"
+    },
+    {
+      "subject_id": "Loop:448",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 114043,
+      "ts_min": "2018-09-28T21:40:00",
+      "ts_max": "2019-10-29T21:10:00"
+    },
+    {
+      "subject_id": "Loop:505",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 121004,
+      "ts_min": "2018-06-12T19:05:00",
+      "ts_max": "2019-08-06T22:40:00"
+    },
+    {
+      "subject_id": "Loop:511",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 152383,
+      "ts_min": "2018-10-11T19:05:00",
+      "ts_max": "2020-03-23T21:35:00"
+    },
+    {
+      "subject_id": "Loop:513",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 119277,
+      "ts_min": "2018-05-15T19:05:00",
+      "ts_max": "2019-07-03T22:45:00"
+    },
+    {
+      "subject_id": "Loop:52",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 61293,
+      "ts_min": "2019-02-20T23:25:00",
+      "ts_max": "2019-09-21T19:05:00"
+    },
+    {
+      "subject_id": "Loop:53",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 8587,
+      "ts_min": "2018-06-23T14:45:00",
+      "ts_max": "2018-07-23T10:15:00"
+    },
+    {
+      "subject_id": "Loop:542",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 24859,
+      "ts_min": "2018-05-08T10:30:00",
+      "ts_max": "2018-08-02T18:00:00"
+    },
+    {
+      "subject_id": "Loop:551",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 119879,
+      "ts_min": "2018-03-24T20:05:00",
+      "ts_max": "2019-05-15T01:55:00"
+    },
+    {
+      "subject_id": "Loop:556",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 42066,
+      "ts_min": "2019-04-15T06:35:00",
+      "ts_max": "2019-09-08T08:00:00"
+    },
+    {
+      "subject_id": "Loop:568",
+      "cohort": "Loop",
+      "role": "fit",
+      "n_rows": 89605,
+      "ts_min": "2019-01-01T15:55:00",
+      "ts_max": "2019-11-08T18:55:00"
+    },
+    {
+      "subject_id": "Loop:570",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 152596,
+      "ts_min": "2018-08-24T16:05:00",
+      "ts_max": "2020-02-05T12:20:00"
+    },
+    {
+      "subject_id": "Loop:574",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 102875,
+      "ts_min": "2018-12-28T18:05:00",
+      "ts_max": "2019-12-20T22:55:00"
+    },
+    {
+      "subject_id": "Loop:577",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 93556,
+      "ts_min": "2019-02-03T00:10:00",
+      "ts_max": "2019-12-24T20:25:00"
+    },
+    {
+      "subject_id": "Loop:580",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 37892,
+      "ts_min": "2018-12-28T18:30:00",
+      "ts_max": "2019-05-09T08:05:00"
+    },
+    {
+      "subject_id": "Loop:585",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 121449,
+      "ts_min": "2018-11-09T22:50:00",
+      "ts_max": "2020-01-05T15:30:00"
+    },
+    {
+      "subject_id": "Loop:590",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 136856,
+      "ts_min": "2018-09-01T19:05:00",
+      "ts_max": "2019-12-20T23:40:00"
+    },
+    {
+      "subject_id": "Loop:60",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 142911,
+      "ts_min": "2018-07-08T18:05:00",
+      "ts_max": "2019-11-16T23:15:00"
+    },
+    {
+      "subject_id": "Loop:611",
+      "cohort": "Loop",
+      "role": "fit",
+      "n_rows": 109032,
+      "ts_min": "2018-06-13T10:30:00",
+      "ts_max": "2019-06-27T00:25:00"
+    },
+    {
+      "subject_id": "Loop:613",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 93378,
+      "ts_min": "2018-06-30T16:25:00",
+      "ts_max": "2019-05-20T21:50:00"
+    },
+    {
+      "subject_id": "Loop:617",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 76320,
+      "ts_min": "2018-08-06T17:05:00",
+      "ts_max": "2019-04-28T17:00:00"
+    },
+    {
+      "subject_id": "Loop:62",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 57902,
+      "ts_min": "2018-04-27T20:10:00",
+      "ts_max": "2018-11-14T21:15:00"
+    },
+    {
+      "subject_id": "Loop:627",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 151261,
+      "ts_min": "2018-06-28T16:05:00",
+      "ts_max": "2019-12-05T21:05:00"
+    },
+    {
+      "subject_id": "Loop:629",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 93390,
+      "ts_min": "2018-11-09T14:15:00",
+      "ts_max": "2019-09-29T20:40:00"
+    },
+    {
+      "subject_id": "Loop:63",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 136850,
+      "ts_min": "2018-10-30T18:05:00",
+      "ts_max": "2020-02-17T22:10:00"
+    },
+    {
+      "subject_id": "Loop:632",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 116416,
+      "ts_min": "2018-06-25T16:05:00",
+      "ts_max": "2019-08-03T21:20:00"
+    },
+    {
+      "subject_id": "Loop:657",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 124484,
+      "ts_min": "2018-02-02T18:05:00",
+      "ts_max": "2019-04-10T23:40:00"
+    },
+    {
+      "subject_id": "Loop:66",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 136554,
+      "ts_min": "2018-10-27T20:25:00",
+      "ts_max": "2020-02-13T23:50:00"
+    },
+    {
+      "subject_id": "Loop:663",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 41447,
+      "ts_min": "2018-06-18T22:10:00",
+      "ts_max": "2018-11-09T20:00:00"
+    },
+    {
+      "subject_id": "Loop:664",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 106985,
+      "ts_min": "2018-05-03T10:15:00",
+      "ts_max": "2019-05-09T21:35:00"
+    },
+    {
+      "subject_id": "Loop:668",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 119279,
+      "ts_min": "2019-02-03T19:05:00",
+      "ts_max": "2020-03-23T22:55:00"
+    },
+    {
+      "subject_id": "Loop:67",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 152397,
+      "ts_min": "2018-08-28T18:05:00",
+      "ts_max": "2020-02-08T21:45:00"
+    },
+    {
+      "subject_id": "Loop:672",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 119576,
+      "ts_min": "2019-02-05T16:05:00",
+      "ts_max": "2020-03-26T20:40:00"
+    },
+    {
+      "subject_id": "Loop:677",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 102531,
+      "ts_min": "2018-12-05T21:25:00",
+      "ts_max": "2019-11-26T21:35:00"
+    },
+    {
+      "subject_id": "Loop:681",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 66344,
+      "ts_min": "2019-01-04T13:25:00",
+      "ts_max": "2019-08-22T22:00:00"
+    },
+    {
+      "subject_id": "Loop:682",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 101695,
+      "ts_min": "2018-10-27T17:05:00",
+      "ts_max": "2019-10-15T19:35:00"
+    },
+    {
+      "subject_id": "Loop:683",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 134684,
+      "ts_min": "2018-09-21T19:05:00",
+      "ts_max": "2020-01-02T10:40:00"
+    },
+    {
+      "subject_id": "Loop:685",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 42240,
+      "ts_min": "2018-09-23T20:35:00",
+      "ts_max": "2019-02-17T12:30:00"
+    },
+    {
+      "subject_id": "Loop:699",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 148194,
+      "ts_min": "2018-02-26T09:10:00",
+      "ts_max": "2019-07-25T22:35:00"
+    },
+    {
+      "subject_id": "Loop:70",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 44981,
+      "ts_min": "2018-07-14T13:25:00",
+      "ts_max": "2018-12-17T17:45:00"
+    },
+    {
+      "subject_id": "Loop:71",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 126489,
+      "ts_min": "2018-01-21T16:05:00",
+      "ts_max": "2019-04-05T20:45:00"
+    },
+    {
+      "subject_id": "Loop:711",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 130495,
+      "ts_min": "2018-01-19T19:05:00",
+      "ts_max": "2019-04-17T21:35:00"
+    },
+    {
+      "subject_id": "Loop:712",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 86739,
+      "ts_min": "2019-02-27T20:30:00",
+      "ts_max": "2019-12-26T00:40:00"
+    },
+    {
+      "subject_id": "Loop:713",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 78324,
+      "ts_min": "2019-05-19T23:20:00",
+      "ts_max": "2020-02-15T22:15:00"
+    },
+    {
+      "subject_id": "Loop:727",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 124760,
+      "ts_min": "2018-05-15T19:05:00",
+      "ts_max": "2019-07-22T23:40:00"
+    },
+    {
+      "subject_id": "Loop:728",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 103992,
+      "ts_min": "2018-12-29T16:05:00",
+      "ts_max": "2019-12-25T18:00:00"
+    },
+    {
+      "subject_id": "Loop:730",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 19276,
+      "ts_min": "2018-11-01T17:25:00",
+      "ts_max": "2019-01-07T15:40:00"
+    },
+    {
+      "subject_id": "Loop:732",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 54093,
+      "ts_min": "2018-08-25T01:25:00",
+      "ts_max": "2019-02-28T21:05:00"
+    },
+    {
+      "subject_id": "Loop:738",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 152250,
+      "ts_min": "2017-12-02T17:50:00",
+      "ts_max": "2019-05-15T09:15:00"
+    },
+    {
+      "subject_id": "Loop:742",
+      "cohort": "Loop",
+      "role": "fit",
+      "n_rows": 98374,
+      "ts_min": "2018-10-04T09:10:00",
+      "ts_max": "2019-09-10T22:55:00"
+    },
+    {
+      "subject_id": "Loop:751",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 137083,
+      "ts_min": "2018-05-19T19:30:00",
+      "ts_max": "2019-09-07T19:00:00"
+    },
+    {
+      "subject_id": "Loop:758",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 120361,
+      "ts_min": "2018-11-18T23:30:00",
+      "ts_max": "2020-01-10T21:30:00"
+    },
+    {
+      "subject_id": "Loop:759",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 146013,
+      "ts_min": "2018-01-21T21:10:00",
+      "ts_max": "2019-06-12T20:50:00"
+    },
+    {
+      "subject_id": "Loop:76",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 58855,
+      "ts_min": "2018-02-09T19:05:00",
+      "ts_max": "2018-09-02T03:35:00"
+    },
+    {
+      "subject_id": "Loop:766",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 152124,
+      "ts_min": "2018-05-31T17:05:00",
+      "ts_max": "2019-11-10T22:00:00"
+    },
+    {
+      "subject_id": "Loop:769",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 123321,
+      "ts_min": "2018-11-25T16:05:00",
+      "ts_max": "2020-01-27T20:45:00"
+    },
+    {
+      "subject_id": "Loop:799",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 111958,
+      "ts_min": "2018-05-12T16:05:00",
+      "ts_max": "2019-06-05T09:50:00"
+    },
+    {
+      "subject_id": "Loop:814",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 58045,
+      "ts_min": "2018-03-24T19:05:00",
+      "ts_max": "2018-10-12T08:05:00"
+    },
+    {
+      "subject_id": "Loop:821",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 125606,
+      "ts_min": "2018-07-08T20:00:00",
+      "ts_max": "2019-09-17T23:05:00"
+    },
+    {
+      "subject_id": "Loop:824",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 119005,
+      "ts_min": "2018-08-31T16:05:00",
+      "ts_max": "2019-10-18T21:05:00"
+    },
+    {
+      "subject_id": "Loop:834",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 152950,
+      "ts_min": "2017-12-22T17:45:00",
+      "ts_max": "2019-06-06T19:30:00"
+    },
+    {
+      "subject_id": "Loop:841",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 110315,
+      "ts_min": "2018-07-02T17:00:00",
+      "ts_max": "2019-07-20T17:50:00"
+    },
+    {
+      "subject_id": "Loop:843",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 111597,
+      "ts_min": "2018-11-06T12:00:00",
+      "ts_max": "2019-11-28T23:40:00"
+    },
+    {
+      "subject_id": "Loop:850",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 83893,
+      "ts_min": "2018-12-11T16:05:00",
+      "ts_max": "2019-09-28T23:05:00"
+    },
+    {
+      "subject_id": "Loop:858",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 118465,
+      "ts_min": "2018-09-13T12:10:00",
+      "ts_max": "2019-10-29T20:10:00"
+    },
+    {
+      "subject_id": "Loop:867",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 152930,
+      "ts_min": "2017-12-27T20:20:00",
+      "ts_max": "2019-06-11T20:25:00"
+    },
+    {
+      "subject_id": "Loop:870",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 151547,
+      "ts_min": "2018-10-16T16:05:00",
+      "ts_max": "2020-03-25T20:55:00"
+    },
+    {
+      "subject_id": "Loop:889",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 110932,
+      "ts_min": "2019-01-09T19:05:00",
+      "ts_max": "2020-01-29T23:20:00"
+    },
+    {
+      "subject_id": "Loop:891",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 123608,
+      "ts_min": "2019-01-15T18:05:00",
+      "ts_max": "2020-03-19T22:40:00"
+    },
+    {
+      "subject_id": "Loop:9",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 151532,
+      "ts_min": "2017-12-30T16:05:00",
+      "ts_max": "2019-06-09T19:40:00"
+    },
+    {
+      "subject_id": "Loop:903",
+      "cohort": "Loop",
+      "role": "fit",
+      "n_rows": 145187,
+      "ts_min": "2017-11-24T19:25:00",
+      "ts_max": "2019-04-12T22:15:00"
+    },
+    {
+      "subject_id": "Loop:905",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 102488,
+      "ts_min": "2018-09-16T22:10:00",
+      "ts_max": "2019-09-07T18:45:00"
+    },
+    {
+      "subject_id": "Loop:908",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 152401,
+      "ts_min": "2018-03-19T18:05:00",
+      "ts_max": "2019-08-30T22:05:00"
+    },
+    {
+      "subject_id": "Loop:91",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 121553,
+      "ts_min": "2018-07-25T07:30:00",
+      "ts_max": "2019-09-20T08:50:00"
+    },
+    {
+      "subject_id": "Loop:919",
+      "cohort": "Loop",
+      "role": "fit",
+      "n_rows": 106496,
+      "ts_min": "2018-08-12T18:55:00",
+      "ts_max": "2019-08-17T13:30:00"
+    },
+    {
+      "subject_id": "Loop:923",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 135099,
+      "ts_min": "2018-03-06T20:15:00",
+      "ts_max": "2019-06-18T22:25:00"
+    },
+    {
+      "subject_id": "Loop:925",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 96553,
+      "ts_min": "2018-07-15T03:35:00",
+      "ts_max": "2019-06-15T09:35:00"
+    },
+    {
+      "subject_id": "Loop:930",
+      "cohort": "Loop",
+      "role": "tune_new",
+      "n_rows": 71759,
+      "ts_min": "2018-11-15T17:30:00",
+      "ts_max": "2019-07-22T21:20:00"
+    },
+    {
+      "subject_id": "Loop:932",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 152409,
+      "ts_min": "2017-12-08T16:05:00",
+      "ts_max": "2019-05-21T20:45:00"
+    },
+    {
+      "subject_id": "Loop:934",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 104903,
+      "ts_min": "2018-10-18T18:05:00",
+      "ts_max": "2019-10-17T23:55:00"
+    },
+    {
+      "subject_id": "Loop:935",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 69045,
+      "ts_min": "2018-11-20T07:30:00",
+      "ts_max": "2019-07-18T01:10:00"
+    },
+    {
+      "subject_id": "Loop:937",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 110335,
+      "ts_min": "2018-11-22T18:05:00",
+      "ts_max": "2019-12-10T20:35:00"
+    },
+    {
+      "subject_id": "Loop:943",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 47750,
+      "ts_min": "2018-08-20T19:10:00",
+      "ts_max": "2019-02-02T14:15:00"
+    },
+    {
+      "subject_id": "Loop:953",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 113976,
+      "ts_min": "2018-03-09T20:20:00",
+      "ts_max": "2019-04-09T14:15:00"
+    },
+    {
+      "subject_id": "Loop:976",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 29581,
+      "ts_min": "2018-07-02T16:05:00",
+      "ts_max": "2018-10-13T09:05:00"
+    },
+    {
+      "subject_id": "Loop:979",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 124184,
+      "ts_min": "2019-01-16T18:05:00",
+      "ts_max": "2020-03-22T22:40:00"
+    },
+    {
+      "subject_id": "Loop:997",
+      "cohort": "Loop",
+      "role": "confirm_new",
+      "n_rows": 73667,
+      "ts_min": "2019-04-05T17:00:00",
+      "ts_max": "2019-12-17T11:50:00"
+    },
+    {
+      "subject_id": "OhioT1DM:567",
+      "cohort": "OhioT1DM",
+      "role": "confirm_new",
+      "n_rows": 16515,
+      "ts_min": "2026-12-28T00:05:00",
+      "ts_max": "2027-02-23T08:15:00"
+    },
+    {
+      "subject_id": "OhioT1DM:596",
+      "cohort": "OhioT1DM",
+      "role": "tune_new",
+      "n_rows": 17324,
+      "ts_min": "2027-04-07T09:20:00",
+      "ts_max": "2027-06-06T12:55:00"
+    },
+    {
+      "subject_id": "PEDAP:11",
+      "cohort": "PEDAP",
+      "role": "confirm_new",
+      "n_rows": 79072,
+      "ts_min": "2021-07-27T10:45:00",
+      "ts_max": "2022-04-28T00:00:00"
+    },
+    {
+      "subject_id": "PEDAP:14",
+      "cohort": "PEDAP",
+      "role": "tune_new",
+      "n_rows": 52386,
+      "ts_min": "2021-02-10T11:00:00",
+      "ts_max": "2021-08-11T08:25:00"
+    },
+    {
+      "subject_id": "PEDAP:23",
+      "cohort": "PEDAP",
+      "role": "confirm_new",
+      "n_rows": 88071,
+      "ts_min": "2021-07-10T12:40:00",
+      "ts_max": "2022-05-12T07:50:00"
+    },
+    {
+      "subject_id": "PEDAP:29",
+      "cohort": "PEDAP",
+      "role": "tune_new",
+      "n_rows": 76673,
+      "ts_min": "2021-06-27T13:50:00",
+      "ts_max": "2022-03-20T19:10:00"
+    },
+    {
+      "subject_id": "PEDAP:31",
+      "cohort": "PEDAP",
+      "role": "tune_new",
+      "n_rows": 51405,
+      "ts_min": "2021-04-15T10:55:00",
+      "ts_max": "2021-10-10T22:35:00"
+    },
+    {
+      "subject_id": "PEDAP:38",
+      "cohort": "PEDAP",
+      "role": "tune_new",
+      "n_rows": 108530,
+      "ts_min": "2021-06-13T14:40:00",
+      "ts_max": "2022-06-25T10:45:00"
+    },
+    {
+      "subject_id": "PEDAP:44",
+      "cohort": "PEDAP",
+      "role": "fit",
+      "n_rows": 55376,
+      "ts_min": "2021-01-10T03:45:00",
+      "ts_max": "2021-07-21T10:20:00"
+    },
+    {
+      "subject_id": "PEDAP:59",
+      "cohort": "PEDAP",
+      "role": "tune_new",
+      "n_rows": 27115,
+      "ts_min": "2021-02-10T12:45:00",
+      "ts_max": "2021-05-15T16:15:00"
+    },
+    {
+      "subject_id": "PEDAP:66",
+      "cohort": "PEDAP",
+      "role": "confirm_new",
+      "n_rows": 103696,
+      "ts_min": "2020-10-18T08:50:00",
+      "ts_max": "2021-10-13T10:05:00"
+    },
+    {
+      "subject_id": "PEDAP:68",
+      "cohort": "PEDAP",
+      "role": "tune_new",
+      "n_rows": 78697,
+      "ts_min": "2021-05-21T08:55:00",
+      "ts_max": "2022-02-18T14:55:00"
+    },
+    {
+      "subject_id": "PEDAP:8",
+      "cohort": "PEDAP",
+      "role": "tune_new",
+      "n_rows": 126717,
+      "ts_min": "2020-12-19T14:00:00",
+      "ts_max": "2022-03-04T13:40:00"
+    },
+    {
+      "subject_id": "PEDAP:83",
+      "cohort": "PEDAP",
+      "role": "confirm_new",
+      "n_rows": 104982,
+      "ts_min": "2020-08-17T11:35:00",
+      "ts_max": "2021-08-17T00:00:00"
+    },
+    {
+      "subject_id": "PEDAP:9",
+      "cohort": "PEDAP",
+      "role": "confirm_new",
+      "n_rows": 112813,
+      "ts_min": "2020-10-25T14:30:00",
+      "ts_max": "2021-11-21T07:30:00"
+    },
+    {
+      "subject_id": "ReplaceBG:10",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 194741,
+      "ts_min": "2013-09-28T03:35:00",
+      "ts_max": "2015-08-05T07:55:00"
+    },
+    {
+      "subject_id": "ReplaceBG:105",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 49493,
+      "ts_min": "2014-12-10T16:45:00",
+      "ts_max": "2015-05-31T13:05:00"
+    },
+    {
+      "subject_id": "ReplaceBG:111",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 98766,
+      "ts_min": "2014-09-19T08:50:00",
+      "ts_max": "2015-08-28T07:15:00"
+    },
+    {
+      "subject_id": "ReplaceBG:116",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 87126,
+      "ts_min": "2014-11-08T20:30:00",
+      "ts_max": "2015-09-07T08:55:00"
+    },
+    {
+      "subject_id": "ReplaceBG:121",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 101949,
+      "ts_min": "2014-11-23T15:35:00",
+      "ts_max": "2015-11-12T15:15:00"
+    },
+    {
+      "subject_id": "ReplaceBG:127",
+      "cohort": "ReplaceBG",
+      "role": "fit",
+      "n_rows": 77206,
+      "ts_min": "2014-11-26T08:45:00",
+      "ts_max": "2015-08-21T10:30:00"
+    },
+    {
+      "subject_id": "ReplaceBG:155",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 121182,
+      "ts_min": "2014-07-23T14:10:00",
+      "ts_max": "2015-09-17T08:35:00"
+    },
+    {
+      "subject_id": "ReplaceBG:16",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 150050,
+      "ts_min": "2014-04-02T13:25:00",
+      "ts_max": "2015-09-05T13:30:00"
+    },
+    {
+      "subject_id": "ReplaceBG:174",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 121061,
+      "ts_min": "2014-05-19T05:30:00",
+      "ts_max": "2015-07-13T13:50:00"
+    },
+    {
+      "subject_id": "ReplaceBG:175",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 73900,
+      "ts_min": "2014-12-25T23:15:00",
+      "ts_max": "2015-09-08T13:30:00"
+    },
+    {
+      "subject_id": "ReplaceBG:176",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 169179,
+      "ts_min": "2014-02-14T22:10:00",
+      "ts_max": "2015-09-25T08:20:00"
+    },
+    {
+      "subject_id": "ReplaceBG:205",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 120191,
+      "ts_min": "2014-07-27T00:05:00",
+      "ts_max": "2015-09-17T07:55:00"
+    },
+    {
+      "subject_id": "ReplaceBG:206",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 93911,
+      "ts_min": "2014-10-21T12:10:00",
+      "ts_max": "2015-09-12T14:00:00"
+    },
+    {
+      "subject_id": "ReplaceBG:21",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 34659,
+      "ts_min": "2014-12-08T21:05:00",
+      "ts_max": "2015-04-08T05:15:00"
+    },
+    {
+      "subject_id": "ReplaceBG:219",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 87378,
+      "ts_min": "2014-11-03T22:15:00",
+      "ts_max": "2015-09-03T07:40:00"
+    },
+    {
+      "subject_id": "ReplaceBG:221",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 82130,
+      "ts_min": "2014-11-30T02:00:00",
+      "ts_max": "2015-09-11T06:05:00"
+    },
+    {
+      "subject_id": "ReplaceBG:231",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 75476,
+      "ts_min": "2014-11-09T09:00:00",
+      "ts_max": "2015-07-29T10:35:00"
+    },
+    {
+      "subject_id": "ReplaceBG:235",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 104375,
+      "ts_min": "2014-08-04T00:05:00",
+      "ts_max": "2015-08-01T09:55:00"
+    },
+    {
+      "subject_id": "ReplaceBG:240",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 106324,
+      "ts_min": "2014-11-22T10:25:00",
+      "ts_max": "2015-11-26T14:40:00"
+    },
+    {
+      "subject_id": "ReplaceBG:241",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 83506,
+      "ts_min": "2014-11-06T12:30:00",
+      "ts_max": "2015-08-23T11:15:00"
+    },
+    {
+      "subject_id": "ReplaceBG:245",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 120425,
+      "ts_min": "2014-07-18T08:25:00",
+      "ts_max": "2015-09-09T11:45:00"
+    },
+    {
+      "subject_id": "ReplaceBG:249",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 92883,
+      "ts_min": "2014-07-05T00:10:00",
+      "ts_max": "2015-05-23T12:20:00"
+    },
+    {
+      "subject_id": "ReplaceBG:256",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 99304,
+      "ts_min": "2014-08-12T17:05:00",
+      "ts_max": "2015-07-23T12:20:00"
+    },
+    {
+      "subject_id": "ReplaceBG:269",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 83199,
+      "ts_min": "2014-10-09T14:05:00",
+      "ts_max": "2015-07-25T11:15:00"
+    },
+    {
+      "subject_id": "ReplaceBG:273",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 120689,
+      "ts_min": "2014-07-28T08:25:00",
+      "ts_max": "2015-09-20T09:45:00"
+    },
+    {
+      "subject_id": "ReplaceBG:276",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 45084,
+      "ts_min": "2014-10-20T06:05:00",
+      "ts_max": "2015-03-25T19:00:00"
+    },
+    {
+      "subject_id": "ReplaceBG:293",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 83610,
+      "ts_min": "2014-09-25T02:35:00",
+      "ts_max": "2015-07-12T10:00:00"
+    },
+    {
+      "subject_id": "ReplaceBG:30",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 115549,
+      "ts_min": "2014-06-10T10:30:00",
+      "ts_max": "2015-07-16T15:30:00"
+    },
+    {
+      "subject_id": "ReplaceBG:46",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 87652,
+      "ts_min": "2014-10-04T01:25:00",
+      "ts_max": "2015-08-04T09:40:00"
+    },
+    {
+      "subject_id": "ReplaceBG:49",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 87146,
+      "ts_min": "2014-11-16T21:40:00",
+      "ts_max": "2015-09-15T11:45:00"
+    },
+    {
+      "subject_id": "ReplaceBG:52",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 41122,
+      "ts_min": "2014-11-18T14:15:00",
+      "ts_max": "2015-04-10T09:00:00"
+    },
+    {
+      "subject_id": "ReplaceBG:61",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 74646,
+      "ts_min": "2014-12-24T10:30:00",
+      "ts_max": "2015-09-09T14:55:00"
+    },
+    {
+      "subject_id": "ReplaceBG:62",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 55789,
+      "ts_min": "2014-08-21T03:05:00",
+      "ts_max": "2015-03-02T20:05:00"
+    },
+    {
+      "subject_id": "ReplaceBG:64",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 74335,
+      "ts_min": "2014-12-31T06:05:00",
+      "ts_max": "2015-09-15T08:35:00"
+    },
+    {
+      "subject_id": "ReplaceBG:7",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 118028,
+      "ts_min": "2014-08-17T14:35:00",
+      "ts_max": "2015-10-01T10:10:00"
+    },
+    {
+      "subject_id": "ReplaceBG:70",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 105404,
+      "ts_min": "2014-10-21T11:05:00",
+      "ts_max": "2015-10-22T10:40:00"
+    },
+    {
+      "subject_id": "ReplaceBG:76",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 76329,
+      "ts_min": "2015-01-01T14:15:00",
+      "ts_max": "2015-09-23T14:55:00"
+    },
+    {
+      "subject_id": "ReplaceBG:82",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 69597,
+      "ts_min": "2014-11-18T16:20:00",
+      "ts_max": "2015-07-18T08:00:00"
+    },
+    {
+      "subject_id": "ReplaceBG:86",
+      "cohort": "ReplaceBG",
+      "role": "tune_new",
+      "n_rows": 86210,
+      "ts_min": "2014-09-13T00:00:00",
+      "ts_max": "2015-07-09T08:05:00"
+    },
+    {
+      "subject_id": "ReplaceBG:91",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 105225,
+      "ts_min": "2014-07-21T05:55:00",
+      "ts_max": "2015-07-21T14:35:00"
+    },
+    {
+      "subject_id": "ReplaceBG:98",
+      "cohort": "ReplaceBG",
+      "role": "confirm_new",
+      "n_rows": 64471,
+      "ts_min": "2015-02-06T15:55:00",
+      "ts_max": "2015-09-18T12:25:00"
+    },
+    {
+      "subject_id": "ShanghaiT1DM:1004",
+      "cohort": "ShanghaiT1DM",
+      "role": "confirm_new",
+      "n_rows": 1374,
+      "ts_min": "2021-04-25T17:30:00",
+      "ts_max": "2021-04-30T11:55:00"
+    },
+    {
+      "subject_id": "ShanghaiT1DM:1005",
+      "cohort": "ShanghaiT1DM",
+      "role": "tune_new",
+      "n_rows": 3766,
+      "ts_min": "2021-05-22T12:00:00",
+      "ts_max": "2021-06-04T13:45:00"
+    },
+    {
+      "subject_id": "T1D-UOM:2306",
+      "cohort": "T1D-UOM",
+      "role": "tune_new",
+      "n_rows": 29527,
+      "ts_min": "2023-10-01T00:30:00",
+      "ts_max": "2024-01-11T13:00:00"
+    },
+    {
+      "subject_id": "T1D-UOM:2313",
+      "cohort": "T1D-UOM",
+      "role": "confirm_new",
+      "n_rows": 20182,
+      "ts_min": "2023-10-10T20:25:00",
+      "ts_max": "2023-12-19T22:10:00"
+    }
+  ],
+  "content_hash": "aa052a83dbe02a6b",
+  "low_data": {
+    "derived_from_content_hash": "a9f1c6b53bf8cae1",
+    "fit_fraction": 0.02,
+    "fit_people_kept": 27,
+    "of": 1356,
+    "subset_seed": 3,
+    "note": "per-cohort counts under `cohorts` are those of the full manifest"
+  }
+}

@@ -1,0 +1,512 @@
+{
+  "model": "py-mgipsim T1DM.ExtHovorka",
+  "upstream_repository": "https://github.com/illinoistech-itm/py-mgipsim",
+  "upstream_commit": "b985f8c2ea385d1b2b8480957b730866e07772f1",
+  "upstream_license": "GPL-3.0",
+  "probe_scope": "deterministic Stage-0 parameter and controlled-response screen",
+  "population": {
+    "bundled_patients": 20,
+    "patient_names": [
+      "Patient_1",
+      "Patient_2",
+      "Patient_3",
+      "Patient_4",
+      "Patient_5",
+      "Patient_6",
+      "Patient_7",
+      "Patient_8",
+      "Patient_9",
+      "Patient_10",
+      "Patient_11",
+      "Patient_12",
+      "Patient_13",
+      "Patient_14",
+      "Patient_15",
+      "Patient_16",
+      "Patient_17",
+      "Patient_18",
+      "Patient_19",
+      "Patient_20"
+    ],
+    "nominal_rows_at_30_days_5_minutes": 172800,
+    "parameter_geometry": {
+      "rows": 20,
+      "columns": 35,
+      "varying_columns": 17,
+      "constant_columns": [
+        "ke",
+        "AG",
+        "tmaxG",
+        "k12",
+        "ka1",
+        "ka2",
+        "ka3",
+        "aSI",
+        "b",
+        "c",
+        "dSI",
+        "tsub",
+        "p1",
+        "p2",
+        "p6",
+        "p7",
+        "p8",
+        "tmaxGFast"
+      ],
+      "matrix_rank": 12,
+      "participation_ratio": 5.853238136174344,
+      "components_for_90_percent_variance": 6,
+      "components_for_95_percent_variance": 8,
+      "nearest_neighbor_distance": {
+        "min": 3.0529678593886196,
+        "p10": 3.172120776458554,
+        "median": 3.5579229770439516,
+        "p90": 4.046719807254731,
+        "max": 5.189491873903523
+      }
+    }
+  },
+  "challenge": {
+    "duration_minutes": 480,
+    "meal_grams": 60.0,
+    "meal_duration_minutes": 15,
+    "meal_bolus": "patient carb-insulin ratio, 15 minutes before meal",
+    "insulin_challenge_units": 2.0,
+    "exercise": "45 minutes at 50% heart-rate reserve",
+    "response_geometry": {
+      "fingerprint_names": [
+        "fasting_end_mgdl",
+        "meal_peak_rise_mgdl",
+        "meal_auc_above_fasting_mgdl_min",
+        "meal_minutes_to_peak",
+        "insulin_nadir_change_mgdl",
+        "insulin_auc_below_fasting_mgdl_min",
+        "exercise_nadir_change_mgdl",
+        "exercise_auc_below_fasting_mgdl_min"
+      ],
+      "varying_fingerprints": [
+        "meal_peak_rise_mgdl",
+        "meal_auc_above_fasting_mgdl_min",
+        "meal_minutes_to_peak",
+        "insulin_nadir_change_mgdl",
+        "insulin_auc_below_fasting_mgdl_min",
+        "exercise_nadir_change_mgdl",
+        "exercise_auc_below_fasting_mgdl_min"
+      ],
+      "constant_fingerprints": [
+        "fasting_end_mgdl"
+      ],
+      "fingerprints": [
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 32.7881394685585,
+          "meal_auc_above_fasting_mgdl_min": 5845.099713724201,
+          "meal_minutes_to_peak": 114.0,
+          "insulin_nadir_change_mgdl": -32.95830894237564,
+          "insulin_auc_below_fasting_mgdl_min": 6719.570732533857,
+          "exercise_nadir_change_mgdl": -5.977319350265958,
+          "exercise_auc_below_fasting_mgdl_min": 1582.446084553391
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 40.23761811832311,
+          "meal_auc_above_fasting_mgdl_min": 8316.352090775483,
+          "meal_minutes_to_peak": 125.0,
+          "insulin_nadir_change_mgdl": -23.93056800675714,
+          "insulin_auc_below_fasting_mgdl_min": 4664.623226287996,
+          "exercise_nadir_change_mgdl": 0.0,
+          "exercise_auc_below_fasting_mgdl_min": 0.0
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 28.407569029331725,
+          "meal_auc_above_fasting_mgdl_min": 4364.861162219038,
+          "meal_minutes_to_peak": 105.0,
+          "insulin_nadir_change_mgdl": -74.53177946964425,
+          "insulin_auc_below_fasting_mgdl_min": 12515.739351138925,
+          "exercise_nadir_change_mgdl": -59.69781667173009,
+          "exercise_auc_below_fasting_mgdl_min": 9518.116002136594
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 69.63198756248936,
+          "meal_auc_above_fasting_mgdl_min": 15601.00794954801,
+          "meal_minutes_to_peak": 131.0,
+          "insulin_nadir_change_mgdl": -81.1505919340975,
+          "insulin_auc_below_fasting_mgdl_min": 13214.268946457734,
+          "exercise_nadir_change_mgdl": -64.3991074234525,
+          "exercise_auc_below_fasting_mgdl_min": 10773.346304254681
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 68.05473601215583,
+          "meal_auc_above_fasting_mgdl_min": 13947.314295761458,
+          "meal_minutes_to_peak": 119.0,
+          "insulin_nadir_change_mgdl": -81.38238672418535,
+          "insulin_auc_below_fasting_mgdl_min": 13532.635906615118,
+          "exercise_nadir_change_mgdl": -78.50047819981775,
+          "exercise_auc_below_fasting_mgdl_min": 11243.803299212634
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 68.89733598586018,
+          "meal_auc_above_fasting_mgdl_min": 13483.971684287786,
+          "meal_minutes_to_peak": 119.0,
+          "insulin_nadir_change_mgdl": -67.5445918379462,
+          "insulin_auc_below_fasting_mgdl_min": 10750.335637615657,
+          "exercise_nadir_change_mgdl": -82.23366065634326,
+          "exercise_auc_below_fasting_mgdl_min": 10005.82365191962
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 46.467515372551205,
+          "meal_auc_above_fasting_mgdl_min": 10238.983011257325,
+          "meal_minutes_to_peak": 130.0,
+          "insulin_nadir_change_mgdl": -23.09779650366933,
+          "insulin_auc_below_fasting_mgdl_min": 4587.248781095575,
+          "exercise_nadir_change_mgdl": -19.018214269870782,
+          "exercise_auc_below_fasting_mgdl_min": 784.8975159774812
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 38.435046710847686,
+          "meal_auc_above_fasting_mgdl_min": 7022.431763735158,
+          "meal_minutes_to_peak": 113.0,
+          "insulin_nadir_change_mgdl": -31.304351139638,
+          "insulin_auc_below_fasting_mgdl_min": 6523.292769520267,
+          "exercise_nadir_change_mgdl": -34.682774054649585,
+          "exercise_auc_below_fasting_mgdl_min": 1661.786391432774
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 27.76075867108726,
+          "meal_auc_above_fasting_mgdl_min": 3963.200628518753,
+          "meal_minutes_to_peak": 98.0,
+          "insulin_nadir_change_mgdl": -36.13500602448289,
+          "insulin_auc_below_fasting_mgdl_min": 8660.809820934974,
+          "exercise_nadir_change_mgdl": -6.282564428828351,
+          "exercise_auc_below_fasting_mgdl_min": 276.2008382538463
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 79.13923340161783,
+          "meal_auc_above_fasting_mgdl_min": 17014.51462639273,
+          "meal_minutes_to_peak": 120.0,
+          "insulin_nadir_change_mgdl": -42.293341330350614,
+          "insulin_auc_below_fasting_mgdl_min": 9201.141201935257,
+          "exercise_nadir_change_mgdl": -27.943763827435106,
+          "exercise_auc_below_fasting_mgdl_min": 8648.790550597636
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 12.381629590385188,
+          "meal_auc_above_fasting_mgdl_min": 1346.641531817872,
+          "meal_minutes_to_peak": 89.0,
+          "insulin_nadir_change_mgdl": -33.93304696843458,
+          "insulin_auc_below_fasting_mgdl_min": 8102.027549356549,
+          "exercise_nadir_change_mgdl": -0.871748322320272,
+          "exercise_auc_below_fasting_mgdl_min": 16.242468491581562
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 3.829490487698365,
+          "meal_auc_above_fasting_mgdl_min": 197.47496919026156,
+          "meal_minutes_to_peak": 66.0,
+          "insulin_nadir_change_mgdl": -39.53855841674077,
+          "insulin_auc_below_fasting_mgdl_min": 10077.411813148137,
+          "exercise_nadir_change_mgdl": -13.76425835652691,
+          "exercise_auc_below_fasting_mgdl_min": 629.6908879296236
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 106.00658769852713,
+          "meal_auc_above_fasting_mgdl_min": 24729.96014433619,
+          "meal_minutes_to_peak": 139.0,
+          "insulin_nadir_change_mgdl": -34.96412396977186,
+          "insulin_auc_below_fasting_mgdl_min": 6855.731668147084,
+          "exercise_nadir_change_mgdl": -82.00267894210971,
+          "exercise_auc_below_fasting_mgdl_min": 7951.411797059189
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 13.642279305182583,
+          "meal_auc_above_fasting_mgdl_min": 1122.1371142471316,
+          "meal_minutes_to_peak": 78.0,
+          "insulin_nadir_change_mgdl": -74.06622737784883,
+          "insulin_auc_below_fasting_mgdl_min": 16101.549497870408,
+          "exercise_nadir_change_mgdl": -47.43479198757631,
+          "exercise_auc_below_fasting_mgdl_min": 9473.282802070042
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 40.95280076742593,
+          "meal_auc_above_fasting_mgdl_min": 8520.256426084852,
+          "meal_minutes_to_peak": 123.0,
+          "insulin_nadir_change_mgdl": -29.32617816637088,
+          "insulin_auc_below_fasting_mgdl_min": 5986.393740763211,
+          "exercise_nadir_change_mgdl": -43.21762155452805,
+          "exercise_auc_below_fasting_mgdl_min": 1983.1269522349896
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 49.18646400973576,
+          "meal_auc_above_fasting_mgdl_min": 7491.243870718116,
+          "meal_minutes_to_peak": 102.0,
+          "insulin_nadir_change_mgdl": -67.98292025064418,
+          "insulin_auc_below_fasting_mgdl_min": 12969.15344712864,
+          "exercise_nadir_change_mgdl": -32.58406792543417,
+          "exercise_auc_below_fasting_mgdl_min": 9803.183933181632
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 46.034483150191946,
+          "meal_auc_above_fasting_mgdl_min": 9261.80654371874,
+          "meal_minutes_to_peak": 123.0,
+          "insulin_nadir_change_mgdl": -74.08998963523558,
+          "insulin_auc_below_fasting_mgdl_min": 11115.295299870486,
+          "exercise_nadir_change_mgdl": -8.083155039860628,
+          "exercise_auc_below_fasting_mgdl_min": 1754.6950318853224
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 32.15576197154296,
+          "meal_auc_above_fasting_mgdl_min": 6013.51046659591,
+          "meal_minutes_to_peak": 118.0,
+          "insulin_nadir_change_mgdl": -70.5734439193169,
+          "insulin_auc_below_fasting_mgdl_min": 10825.619367955189,
+          "exercise_nadir_change_mgdl": -11.320622498638102,
+          "exercise_auc_below_fasting_mgdl_min": 3536.638450004031
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 87.78242558573022,
+          "meal_auc_above_fasting_mgdl_min": 20824.62640740854,
+          "meal_minutes_to_peak": 140.0,
+          "insulin_nadir_change_mgdl": -40.31093468722605,
+          "insulin_auc_below_fasting_mgdl_min": 8020.127916066716,
+          "exercise_nadir_change_mgdl": -16.270906133179494,
+          "exercise_auc_below_fasting_mgdl_min": 5124.239357104767
+        },
+        {
+          "fasting_end_mgdl": 108.1092,
+          "meal_peak_rise_mgdl": 67.47642822645146,
+          "meal_auc_above_fasting_mgdl_min": 14779.758258624928,
+          "meal_minutes_to_peak": 127.0,
+          "insulin_nadir_change_mgdl": -75.57254399971332,
+          "insulin_auc_below_fasting_mgdl_min": 12212.786145130684,
+          "exercise_nadir_change_mgdl": -26.81320690338329,
+          "exercise_auc_below_fasting_mgdl_min": 2719.1772707968457
+        }
+      ],
+      "matrix_rank": 7,
+      "participation_ratio": 2.5379314133378106,
+      "components_for_90_percent_variance": 3,
+      "nearest_neighbor_distance": {
+        "min": 0.6996321417797623,
+        "p10": 0.851675361437778,
+        "median": 1.0148763100258997,
+        "p90": 1.6689109193822549,
+        "max": 2.7388966532294257
+      }
+    },
+    "qualification": {
+      "patients_passing_all_exploratory_rules": 17,
+      "patients_total": 20,
+      "pass_by_rule": {
+        "finite": 20,
+        "glucose_within_20_600_mgdl": 20,
+        "fasting_stable_within_10_mgdl": 20,
+        "meal_rise_at_least_10_mgdl": 19,
+        "insulin_lowers_at_least_5_mgdl": 20,
+        "moderate_exercise_lowers_at_least_5_mgdl": 18
+      },
+      "per_patient": [
+        {
+          "patient": "Patient_1",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_2",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": false
+        },
+        {
+          "patient": "Patient_3",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_4",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_5",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_6",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_7",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_8",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_9",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_10",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_11",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": false
+        },
+        {
+          "patient": "Patient_12",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": false,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_13",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_14",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_15",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_16",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_17",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_18",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_19",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        },
+        {
+          "patient": "Patient_20",
+          "finite": true,
+          "glucose_within_20_600_mgdl": true,
+          "fasting_stable_within_10_mgdl": true,
+          "meal_rise_at_least_10_mgdl": true,
+          "insulin_lowers_at_least_5_mgdl": true,
+          "moderate_exercise_lowers_at_least_5_mgdl": true
+        }
+      ]
+    }
+  },
+  "decision": {
+    "ready_for_large_corpus": false,
+    "reason": "The upstream release supplies only 20 fixed patients. This probe has no calibrated posterior population, same-person stochastic floor, free-living realism audit, long-stay saturation test, or forecast-utility result.",
+    "next_gate": "Build and validate a joint posterior over identifiable patient axes, screen at least 500 draws, and require at least 80% physiological acceptance plus at least 100 response profiles separated above a repeated-calendar floor."
+  }
+}

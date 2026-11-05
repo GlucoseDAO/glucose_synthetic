@@ -1,0 +1,7 @@
+stage pretrain
+run data/output/runs/metabonet/R.120/pretrain/metabonet_kronlstm_h24_20261101_023720
+epoch 1
+weights_sha256 29912d05ac5571ec826e2d52bb94eae94fb859468ef77c722b734454f502013d
+tuning-selected best on validation MARD at 60 minutes
+strict equal-mean MARD 22.9425  30=13.2300 60=22.3000 90=27.2600 120=28.9800
+announced carbs equal-mean MARD 22.9550  30=13.2300 60=22.2900 90=27.3500 120=28.9500

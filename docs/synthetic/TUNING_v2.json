@@ -1,0 +1,592 @@
+{
+ "best_distance": 0.4171780997934965,
+ "trials": [
+  {
+   "trial": 0,
+   "moved": [
+    "start"
+   ],
+   "distance": 0.5882635451483533,
+   "passed": false,
+   "kept": true,
+   "failing": [
+    "carbs_per_day",
+    "mean_glucose",
+    "tar_250",
+    "tbr_70"
+   ]
+  },
+  {
+   "trial": 1,
+   "moved": [
+    "autobolus_fraction"
+   ],
+   "distance": 0.6366487807403955,
+   "passed": false,
+   "kept": false,
+   "failing": [
+    "carbs_per_day",
+    "mean_glucose",
+    "tar_250",
+    "tbr_70"
+   ]
+  },
+  {
+   "trial": 2,
+   "moved": [
+    "autobolus_fraction",
+    "basal_factor"
+   ],
+   "distance": 0.5466036296728237,
+   "passed": true,
+   "kept": true,
+   "failing": []
+  },
+  {
+   "trial": 3,
+   "moved": [
+    "autobolus_fraction",
+    "log_prob",
+    "snack_prob"
+   ],
+   "distance": 0.5428360118100257,
+   "passed": false,
+   "kept": true,
+   "failing": [
+    "carbs_per_day"
+   ]
+  },
+  {
+   "trial": 4,
+   "moved": [
+    "autobolus_share",
+    "jitter_sigma",
+    "correction_threshold"
+   ],
+   "distance": 0.5550206891870776,
+   "passed": false,
+   "kept": false,
+   "failing": [
+    "carbs_per_day",
+    "tar_250"
+   ]
+  },
+  {
+   "trial": 5,
+   "moved": [
+    "log_prob",
+    "bolus_delay_minutes",
+    "dose_factor"
+   ],
+   "distance": 0.5179929214324088,
+   "passed": false,
+   "kept": true,
+   "failing": [
+    "tbr_70"
+   ]
+  },
+  {
+   "trial": 6,
+   "moved": [
+    "miss_bolus_prob",
+    "log_prob",
+    "dose_factor"
+   ],
+   "distance": 0.544981804762499,
+   "passed": false,
+   "kept": false,
+   "failing": [
+    "carbs_per_day",
+    "tbr_70"
+   ]
+  },
+  {
+   "trial": 7,
+   "moved": [
+    "meal_size_sigma",
+    "log_prob",
+    "meal_scale"
+   ],
+   "distance": 0.6741930332328003,
+   "passed": false,
+   "kept": false,
+   "failing": [
+    "carbs_per_day",
+    "meal_rise",
+    "tbr_70"
+   ]
+  },
+  {
+   "trial": 8,
+   "moved": [
+    "log_prob",
+    "basal_factor"
+   ],
+   "distance": 0.5470264672386587,
+   "passed": false,
+   "kept": false,
+   "failing": [
+    "tbr_70"
+   ]
+  },
+  {
+   "trial": 9,
+   "moved": [
+    "correction_threshold",
+    "autobolus_share",
+    "carb_count_sigma"
+   ],
+   "distance": 0.5068274317100824,
+   "passed": true,
+   "kept": true,
+   "failing": []
+  },
+  {
+   "trial": 10,
+   "moved": [
+    "bolus_delay_minutes",
+    "autobolus_share",
+    "meal_scale"
+   ],
+   "distance": 0.5200304844454543,
+   "passed": true,
+   "kept": false,
+   "failing": []
+  },
+  {
+   "trial": 11,
+   "moved": [
+    "dose_factor",
+    "log_prob",
+    "snack_prob"
+   ],
+   "distance": 0.500985236536922,
+   "passed": true,
+   "kept": true,
+   "failing": []
+  },
+  {
+   "trial": 12,
+   "moved": [
+    "carb_count_sigma"
+   ],
+   "distance": 0.5032614954829221,
+   "passed": true,
+   "kept": false,
+   "failing": []
+  },
+  {
+   "trial": 13,
+   "moved": [
+    "meal_size_sigma",
+    "log_prob"
+   ],
+   "distance": 0.49635080837401957,
+   "passed": true,
+   "kept": true,
+   "failing": []
+  },
+  {
+   "trial": 14,
+   "moved": [
+    "jitter_sigma",
+    "meal_size_sigma"
+   ],
+   "distance": 0.5219391264547171,
+   "passed": true,
+   "kept": false,
+   "failing": []
+  },
+  {
+   "trial": 15,
+   "moved": [
+    "meal_scale",
+    "loop_fraction"
+   ],
+   "distance": 0.5074207501878567,
+   "passed": false,
+   "kept": false,
+   "failing": [
+    "carbs_per_day"
+   ]
+  },
+  {
+   "trial": 16,
+   "moved": [
+    "loop_fraction",
+    "dose_factor",
+    "miss_bolus_prob"
+   ],
+   "distance": 0.5127052954978618,
+   "passed": true,
+   "kept": false,
+   "failing": []
+  },
+  {
+   "trial": 17,
+   "moved": [
+    "loop_max_basal_multiple"
+   ],
+   "distance": 0.5022201834787677,
+   "passed": true,
+   "kept": false,
+   "failing": []
+  },
+  {
+   "trial": 18,
+   "moved": [
+    "jitter_sigma",
+    "meal_size_sigma",
+    "correction_threshold"
+   ],
+   "distance": 0.4951119191221582,
+   "passed": false,
+   "kept": true,
+   "failing": [
+    "tar_250"
+   ]
+  },
+  {
+   "trial": 19,
+   "moved": [
+    "snack_prob",
+    "log_prob",
+    "loop_target"
+   ],
+   "distance": 0.4981638898740627,
+   "passed": false,
+   "kept": false,
+   "failing": [
+    "meal_rise"
+   ]
+  },
+  {
+   "trial": 20,
+   "moved": [
+    "carb_count_sigma",
+    "correction_threshold"
+   ],
+   "distance": 0.49861282388254635,
+   "passed": false,
+   "kept": false,
+   "failing": [
+    "tar_250"
+   ]
+  },
+  {
+   "trial": 21,
+   "moved": [
+    "meal_size_sigma",
+    "meal_scale"
+   ],
+   "distance": 0.5037729769337376,
+   "passed": false,
+   "kept": false,
+   "failing": [
+    "tar_250"
+   ]
+  },
+  {
+   "trial": 22,
+   "moved": [
+    "autobolus_share",
+    "loop_target"
+   ],
+   "distance": 0.4716064530109857,
+   "passed": false,
+   "kept": true,
+   "failing": [
+    "meal_rise"
+   ]
+  },
+  {
+   "trial": 23,
+   "moved": [
+    "autobolus_fraction"
+   ],
+   "distance": 0.465277228357956,
+   "passed": true,
+   "kept": true,
+   "failing": []
+  },
+  {
+   "trial": 24,
+   "moved": [
+    "dose_factor",
+    "bolus_delay_minutes",
+    "correction_threshold"
+   ],
+   "distance": 0.4959928941829532,
+   "passed": false,
+   "kept": false,
+   "failing": [
+    "meal_rise"
+   ]
+  },
+  {
+   "trial": 25,
+   "moved": [
+    "jitter_sigma",
+    "bolus_delay_minutes",
+    "autobolus_fraction"
+   ],
+   "distance": 0.446316352661798,
+   "passed": false,
+   "kept": true,
+   "failing": [
+    "meal_rise"
+   ]
+  },
+  {
+   "trial": 26,
+   "moved": [
+    "correction_threshold",
+    "bolus_delay_minutes"
+   ],
+   "distance": 0.44434518286585717,
+   "passed": false,
+   "kept": true,
+   "failing": [
+    "meal_rise"
+   ]
+  },
+  {
+   "trial": 27,
+   "moved": [
+    "autobolus_fraction",
+    "basal_factor"
+   ],
+   "distance": 0.472974283150803,
+   "passed": true,
+   "kept": false,
+   "failing": []
+  },
+  {
+   "trial": 28,
+   "moved": [
+    "meal_scale"
+   ],
+   "distance": 0.4480305057992633,
+   "passed": false,
+   "kept": false,
+   "failing": [
+    "meal_rise"
+   ]
+  },
+  {
+   "trial": 29,
+   "moved": [
+    "carb_count_sigma",
+    "basal_factor",
+    "jitter_sigma"
+   ],
+   "distance": 0.4171780997934965,
+   "passed": true,
+   "kept": true,
+   "failing": []
+  }
+ ],
+ "rows": [
+  {
+   "metric": "carbs_per_day",
+   "key": true,
+   "real_p10": 36.59391514720547,
+   "real_median": 119.19514489321074,
+   "real_p90": 184.9145445016437,
+   "real_n": 103,
+   "synthetic_p10": 100.42125813449024,
+   "synthetic_median": 156.8,
+   "synthetic_p90": 251.64,
+   "synthetic_n": 30,
+   "inside": true,
+   "gap_in_real_iqr": 0.5266191494482518
+  },
+  {
+   "metric": "cv",
+   "key": true,
+   "real_p10": 30.21124306885011,
+   "real_median": 35.708774064162405,
+   "real_p90": 42.951796386604634,
+   "real_n": 149,
+   "synthetic_p10": 23.367578077804588,
+   "synthetic_median": 33.29012708056666,
+   "synthetic_p90": 44.084578377357836,
+   "synthetic_n": 30,
+   "inside": true,
+   "gap_in_real_iqr": -0.33552320992410445
+  },
+  {
+   "metric": "meal_rise",
+   "key": true,
+   "real_p10": 28.0,
+   "real_median": 45.0,
+   "real_p90": 63.0,
+   "real_n": 98,
+   "synthetic_p10": 39.9136962890625,
+   "synthetic_median": 61.145015716552734,
+   "synthetic_p90": 109.65602264404298,
+   "synthetic_n": 30,
+   "inside": true,
+   "gap_in_real_iqr": 0.8332911337575605
+  },
+  {
+   "metric": "mean_abs_step",
+   "key": true,
+   "real_p10": 2.9289383946272074,
+   "real_median": 4.09569794279308,
+   "real_p90": 5.4415554164415285,
+   "real_n": 148,
+   "synthetic_p10": 3.1570085375637826,
+   "synthetic_median": 3.7095084107295975,
+   "synthetic_p90": 4.781984830645843,
+   "synthetic_n": 30,
+   "inside": true,
+   "gap_in_real_iqr": -0.2722169305599142
+  },
+  {
+   "metric": "mean_glucose",
+   "key": true,
+   "real_p10": 123.23253438066835,
+   "real_median": 152.57134345928563,
+   "real_p90": 176.61459990406436,
+   "real_n": 149,
+   "synthetic_p10": 121.70986867739666,
+   "synthetic_median": 132.37083961111335,
+   "synthetic_p90": 183.29284862999856,
+   "synthetic_n": 30,
+   "inside": true,
+   "gap_in_real_iqr": -0.7828325428745933
+  },
+  {
+   "metric": "tar_250",
+   "key": true,
+   "real_p10": 1.0672344677803194,
+   "real_median": 5.701928898884179,
+   "real_p90": 15.567007960254603,
+   "real_n": 149,
+   "synthetic_p10": 0.0,
+   "synthetic_median": 1.6463354744927023,
+   "synthetic_p90": 13.379311557347197,
+   "synthetic_n": 30,
+   "inside": true,
+   "gap_in_real_iqr": -0.5275088732668303
+  },
+  {
+   "metric": "tbr_70",
+   "key": true,
+   "real_p10": 0.7263232068458452,
+   "real_median": 2.290911316107516,
+   "real_p90": 6.3591555526316546,
+   "real_n": 149,
+   "synthetic_p10": 0.2736872611349599,
+   "synthetic_median": 3.9483785145857504,
+   "synthetic_p90": 14.24182100476877,
+   "synthetic_n": 30,
+   "inside": true,
+   "gap_in_real_iqr": 0.5778877721292055
+  },
+  {
+   "metric": "tdd",
+   "key": true,
+   "real_p10": 15.88029804903255,
+   "real_median": 37.136604419641344,
+   "real_p90": 77.28841810680112,
+   "real_n": 149,
+   "synthetic_p10": 29.43126437708036,
+   "synthetic_median": 44.80710030497803,
+   "synthetic_p90": 72.33516304858959,
+   "synthetic_n": 30,
+   "inside": true,
+   "gap_in_real_iqr": 0.26016415129304493
+  },
+  {
+   "metric": "tir_70_180",
+   "key": true,
+   "real_p10": 56.94937616217403,
+   "real_median": 69.74512696071434,
+   "real_p90": 84.81260533581404,
+   "real_n": 149,
+   "synthetic_p10": 50.9134870770978,
+   "synthetic_median": 71.18055555555556,
+   "synthetic_p90": 93.62562233285918,
+   "synthetic_n": 30,
+   "inside": true,
+   "gap_in_real_iqr": 0.0861519811425191
+  },
+  {
+   "metric": "autocorr_1h",
+   "key": false,
+   "real_p10": 0.5802889915649029,
+   "real_median": 0.6886943753938404,
+   "real_p90": 0.806395857052839,
+   "real_n": 149,
+   "synthetic_p10": 0.37882568694855984,
+   "synthetic_median": 0.5664581263797173,
+   "synthetic_p90": 0.8057565455959549,
+   "synthetic_n": 30,
+   "inside": false,
+   "gap_in_real_iqr": -0.9521651939503968
+  },
+  {
+   "metric": "basal_share",
+   "key": false,
+   "real_p10": 32.44985184766023,
+   "real_median": 53.54130529448151,
+   "real_p90": 75.85965745968285,
+   "real_n": 149,
+   "synthetic_p10": 30.380636535546905,
+   "synthetic_median": 60.91606203456626,
+   "synthetic_p90": 83.24343542232846,
+   "synthetic_n": 30,
+   "inside": true,
+   "gap_in_real_iqr": 0.27328154293296086
+  },
+  {
+   "metric": "boluses_per_day",
+   "key": false,
+   "real_p10": 3.1909124265543483,
+   "real_median": 7.825707457310104,
+   "real_p90": 61.973578781732115,
+   "real_n": 149,
+   "synthetic_p10": 3.393188720173536,
+   "synthetic_median": 3.7396025550035485,
+   "synthetic_p90": 6.510010464534329,
+   "synthetic_n": 30,
+   "inside": true,
+   "gap_in_real_iqr": -0.4004326194401451
+  },
+  {
+   "metric": "tar_180",
+   "key": false,
+   "real_p10": 10.043127720144412,
+   "real_median": 27.140108477500043,
+   "real_p90": 40.80348390780801,
+   "real_n": 149,
+   "synthetic_p10": 5.42674253200569,
+   "synthetic_median": 17.432321836376644,
+   "synthetic_p90": 48.782196969696976,
+   "synthetic_n": 30,
+   "inside": true,
+   "gap_in_real_iqr": -0.5602766076271646
+  },
+  {
+   "metric": "tbr_54",
+   "key": false,
+   "real_p10": 0.08835677742320326,
+   "real_median": 0.36731695371806383,
+   "real_p90": 1.5801842747519923,
+   "real_n": 149,
+   "synthetic_p10": 0.0,
+   "synthetic_median": 0.3491191444163645,
+   "synthetic_p90": 3.7798379465341863,
+   "synthetic_n": 30,
+   "inside": true,
+   "gap_in_real_iqr": -0.025889042203138424
+  }
+ ],
+ "cohort": {
+  "people": 30,
+  "days": 5
+ },
+ "real_people": 149
+}

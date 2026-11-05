@@ -1,0 +1,4 @@
+this fine-tune strict equal-mean MARD 19.6350  data/output/runs/metabonet/R.120/finetune/metabonet_kronlstm_h24_20261101_043922
+R.119 fine-tune strict equal-mean MARD 19.3000  this minus that +0.3350  worse
+R.119 scratch strict equal-mean MARD 19.2650  this minus that +0.3700  worse
+RULE the registered comparison is this fine-tune against R.119's fine-tune: it helps only when its strict full corrected-iLet MARD is more than 0.03 below that run. R.119's scratch half is the no-pretrain baseline and is not retrained here.

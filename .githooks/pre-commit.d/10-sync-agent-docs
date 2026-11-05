@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# AGENTS.md and CLAUDE.md are one document under two names: some harnesses read the first,
+# Claude Code reads the second, and on 2026-09-21 they had drifted apart in 37 paragraphs
+# because every edit landed in whichever file the editor's tool happened to load. This hook
+# keeps them byte-identical at every commit.
+#
+#   exactly one of them is staged  -> its staged content is copied over the other, in the
+#                                     work tree and the index, and the copy is announced;
+#   both are staged and identical  -> nothing to do;
+#   both are staged and differ     -> refused: pick one and `cp` it over the other;
+#   the counterpart has unstaged   -> refused rather than overwriting work that was not
+#   edits of its own                  committed yet.
+#
+# Neither staged but already different in HEAD is drift from a bypassed commit; it is warned
+# about here and failed by tests/test_agent_docs_in_sync.py, so it cannot stall the automated
+# refresh chain on the server the way a hard refusal would.
+set -uo pipefail
+top=$(git rev-parse --show-toplevel 2>/dev/null) || exit 1
+cd "$top" || exit 1
+A=AGENTS.md; C=CLAUDE.md
+[ -f "$A" ] && [ -f "$C" ] || exit 0
+
+staged() { ! git diff --cached --quiet -- "$1"; }
+unstaged() { ! git diff --quiet -- "$1"; }
+sa=0; sc=0
+staged "$A" && sa=1
+staged "$C" && sc=1
+
+sync_from_to() {   # $1 = source (its staged blob), $2 = target
+  if unstaged "$2"; then
+    echo "sync-agent-docs: $1 is staged but $2 has unstaged edits of its own; refusing to overwrite them." >&2
+    echo "                 Stage or stash the $2 edits, then commit again." >&2
+    return 1
+  fi
+  git show ":$1" > "$2" && git add -- "$2" || return 1
+  echo "sync-agent-docs: copied the staged $1 over $2 and staged it, so the two stay identical."
+}
+
+if [ $sa -eq 1 ] && [ $sc -eq 1 ]; then
+  if [ "$(git rev-parse ":$A")" != "$(git rev-parse ":$C")" ]; then
+    echo "sync-agent-docs: both $A and $C are staged with different content. They must be identical." >&2
+    echo "                 Decide which one is right, then:  cp $A $C  (or the reverse)  && git add $A $C" >&2
+    exit 1
+  fi
+  exit 0
+fi
+[ $sa -eq 1 ] && { sync_from_to "$A" "$C"; exit $?; }
+[ $sc -eq 1 ] && { sync_from_to "$C" "$A"; exit $?; }
+
+# Neither staged: report drift already in HEAD, but do not block unrelated commits on it.
+if git rev-parse --verify -q HEAD >/dev/null && [ "$(git rev-parse "HEAD:$A" 2>/dev/null)" != "$(git rev-parse "HEAD:$C" 2>/dev/null)" ]; then
+  echo "sync-agent-docs: WARNING $A and $C differ in HEAD (a commit bypassed this hook). Fix with:  cp $A $C && git add $A $C" >&2
+fi
+exit 0

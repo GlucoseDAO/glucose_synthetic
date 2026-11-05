@@ -1,0 +1,34 @@
+Physiological battery after pretraining and after fine-tuning.
+A meal should raise the forecast and a bolus should lower it.
+Each change is mg/dL at 120 minutes, for 60 g or for 6 U.
+These checkpoints have no planned-dose channel, so that route is absent.
+
+full corrected iLet
+  R122_pretrain: 10 of 14 checks passed
+    announced 60 g: +26.2 mg/dL, sign pass, dose pass
+    logged 60 g at origin: +28.0 mg/dL, sign pass, dose pass
+    6 U bolus at origin: +1.0 mg/dL, sign fail, dose fail
+    6 U bolus 30 min before: -24.3 mg/dL, sign pass, dose fail
+    60 g announced 1 h ahead: +28.5 mg/dL, sign pass, dose pass, causal fail
+  R122_finetune: 7 of 14 checks passed
+    announced 60 g: -6.7 mg/dL, sign fail, dose fail
+    logged 60 g at origin: +0.7 mg/dL, sign fail, dose fail
+    6 U bolus at origin: -24.0 mg/dL, sign pass, dose pass
+    6 U bolus 30 min before: -17.8 mg/dL, sign pass, dose pass
+    60 g announced 1 h ahead: +9.5 mg/dL, sign pass, dose pass, causal pass
+
+Livia pump test days
+  R122_pretrain: 9 of 14 checks passed
+    announced 60 g: +18.0 mg/dL, sign fail, dose pass
+    logged 60 g at origin: +25.3 mg/dL, sign fail, dose pass
+    6 U bolus at origin: -6.8 mg/dL, sign fail, dose pass
+    6 U bolus 30 min before: -30.8 mg/dL, sign pass, dose fail
+    60 g announced 1 h ahead: +25.8 mg/dL, sign pass, dose pass, causal fail
+  R122_finetune: 5 of 14 checks passed
+    announced 60 g: -11.6 mg/dL, sign fail, dose fail
+    logged 60 g at origin: -5.1 mg/dL, sign fail, dose fail
+    6 U bolus at origin: -28.0 mg/dL, sign pass, dose pass
+    6 U bolus 30 min before: -18.7 mg/dL, sign pass, dose pass
+    60 g announced 1 h ahead: +6.3 mg/dL, sign fail, dose fail, causal pass
+
+On full corrected iLet, a checkpoint answers an announced meal when that change is positive and the sign check passes, and answers a bolus when the 6 U change is negative and the sign check passes.

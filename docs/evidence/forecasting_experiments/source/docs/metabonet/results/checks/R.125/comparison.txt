@@ -1,0 +1,4 @@
+this fine-tune mode physio
+announced 60 g sign pass  change 71.782
+the paired fine-tune under data/output/runs/metabonet/R.124 has no verdict yet, so this job does not call the comparison
+RULE the physiological pretrain helps only when its fine-tune passes the announced-meal sign check on full corrected iLet and the usual pretrain's fine-tune does not. The size of the change and the bolus are reported in the verdict and do not change the call.

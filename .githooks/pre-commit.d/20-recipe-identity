@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# AN ARM'S TWO HALVES MAY NOT DISAGREE ABOUT WHICH ARM IT IS.
+#
+# `arms.py add-row` refuses a duplicate row -- "arm 'W27.9' already has a row" -- and nothing
+# refused the same collision on the other half. On 2026-09-22 a new past-only ConvTransformer
+# arm was heredoc'd over `slurm/arms/W27.9.env`, which was a `paused` 96-hour ladder rung with
+# its own label, its own EXTRA and a resume point. The file was gone the instant the heredoc
+# ran; nothing warned and nothing exited non-zero. What caught it, three seconds later and by
+# accident, was `add-row` refusing the ROW (launching seat, restored from git, relaunched as
+# W27.13, 0b0faa4c).
+#
+# THE LAUNCHER CANNOT CATCH THIS ONE and it was proposed there first. `launch_arm.sh` compares
+# the row's pre-written label with the recipe's LABEL, which works only when the row carries a
+# label -- W27.9's cell reads `job 5880871` and nothing else, so there was nothing to compare.
+# The signal that does exist is exactly the one git holds: the recipe changed identity and its
+# row did not.
+#
+# So: a staged `slurm/arms/<arm>.env` whose LABEL differs from the committed one is an arm
+# being renamed, and a rename that does not also touch `ARMS.md` is a recipe that has been
+# replaced under somebody else's arm. Refused here, before it ships, while `git show` still
+# has the original.
+#
+# The failure direction is deliberate. A legitimate label correction that touches no row is
+# refused too, with the fix in the message and an override for the case the author has looked
+# at. That is the same trade as the launcher's guard exclusion: loud and one line to clear,
+# rather than a check that silently stops checking.
+set -uo pipefail
+top=$(git rev-parse --show-toplevel 2>/dev/null) || exit 1
+cd "$top" || exit 1
+
+label_of() { grep -m1 -E '^LABEL=' 2>/dev/null | sed -E 's/^LABEL=//; s/^"(.*)"$/\1/; s/^'"'"'(.*)'"'"'$/\1/'; }
+
+arms_staged=0
+git diff --cached --name-only -- docs/metabonet/results/ARMS.md | grep -q . && arms_staged=1
+
+bad=0
+while IFS= read -r path; do
+  [ -n "$path" ] || continue
+  arm="$(basename "$path" .env)"
+  # Added, not modified: a brand-new recipe collides with nothing. `git cat-file` on a path
+  # absent from HEAD fails, and that failure IS the answer rather than an error to report.
+  old="$(git show "HEAD:$path" 2>/dev/null | label_of)" || continue
+  [ -n "$old" ] || continue
+  new="$(git show ":$path" 2>/dev/null | label_of)"
+  [ "$old" = "$new" ] && continue
+  if [ "$arms_staged" = 1 ]; then continue; fi
+  bad=1
+  echo "pre-commit: $path changes $arm's identity and no row moves with it." >&2
+  echo "  was: $old" >&2
+  echo "  now: $new" >&2
+  echo "  An arm's recipe and its ledger row are two halves of one arm. If this is a new arm," >&2
+  echo "  give it its own id and recipe -- the old file is still in git:" >&2
+  echo "      git show HEAD:$path > $path" >&2
+  echo "  If it is a real rename, stage docs/metabonet/results/ARMS.md in the same commit so" >&2
+  echo "  the row says the same thing. If you have looked and it is neither, re-run with" >&2
+  echo "      RECIPE_IDENTITY_OK='why' git commit ..." >&2
+done < <(git diff --cached --name-only --diff-filter=ACMR -- 'slurm/arms/*.env')
+
+if [ "$bad" = 1 ]; then
+  if [ -n "${RECIPE_IDENTITY_OK:-}" ]; then
+    echo "pre-commit: recipe-identity waived -- $RECIPE_IDENTITY_OK" >&2
+    printf '%s\t%s\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "recipe-identity" "$RECIPE_IDENTITY_OK" \
+      >> "$(git rev-parse --git-dir)/recipe-identity-waivers.log" 2>/dev/null || true
+    exit 0
+  fi
+  exit 1
+fi
+exit 0

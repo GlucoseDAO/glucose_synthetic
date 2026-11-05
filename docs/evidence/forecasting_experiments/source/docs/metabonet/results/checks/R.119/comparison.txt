@@ -1,0 +1,5 @@
+finetune data/output/runs/metabonet/R.119/finetune/metabonet_kronlstm_h24_20261101_001820
+scratch  data/output/runs/metabonet/R.119/scratch/metabonet_kronlstm_h24_20261101_015413
+strict: finetune 19.3000  scratch 19.2650  finetune minus scratch +0.0350
+announced carbs: finetune 19.1500  scratch 19.1175  finetune minus scratch +0.0325
+RULE worse: the pretrained fine-tune helps only when its strict full corrected-iLet MARD is more than 0.03 below the scratch run; this delta is +0.0350

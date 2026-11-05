@@ -1,0 +1,269 @@
+{
+  "csv": "data/input/metabonet/train.parquet",
+  "unique_id": "user_id",
+  "model_type": "kronlstm",
+  "future_cov": "carbs",
+  "mode": "global",
+  "horizon": 120,
+  "input_steps": 4032,
+  "window_stride": 149,
+  "val_window_stride": 1151,
+  "d_model": 256,
+  "n_heads": 4,
+  "n_blocks": 6,
+  "ff_units": 512,
+  "dropout": 0.1,
+  "epochs": 30,
+  "batch_size": 32,
+  "grad_accum_steps": 1,
+  "precision": "bf16",
+  "compile_mode": "none",
+  "disable_tf32": false,
+  "num_workers": 4,
+  "prefetch_factor": 4,
+  "lr": 0.0002,
+  "weight_decay": 3e-05,
+  "patience": 8,
+  "log_every": 1,
+  "ckpt_every_n_epochs": 0,
+  "val_every_n_epochs": 1,
+  "monitor": "val_loss",
+  "loss_endpoint_min": 0,
+  "dts_a_weight": 0.0,
+  "loss_short_steps": 0,
+  "loss_short_share": 0.5,
+  "resume_from": "",
+  "init": "run:data/output/runs/metabonet/R.124/pretrain/metabonet_kronlstm_h120_20261101_234011",
+  "init_from": "data/output/runs/metabonet/R.124/pretrain/metabonet_kronlstm_h120_20261101_234011",
+  "init_history_gaps": "masked",
+  "init_history_rule": "missing glucose stays missing (never filled); a history runs back across glucose gaps of up to 288 five-minute steps and starts at the first reading after a longer one, padding before it; basal is carried forward at most 24 steps and never back; bolus and carbs are zero where nothing was logged in a history that logs them at least once, and missing over the whole window when the history logs none",
+  "covariates": "basal,bolus,carbs",
+  "unsized_meal_grams": 40.0,
+  "mdi_basal_missing": true,
+  "refit": false,
+  "train_partitions": "fit,ilet evaluation-excluded,ai_readi train",
+  "val_partitions": "tune_known,tune_new",
+  "batch_log_every": 200,
+  "eval_batch_log_every": 300,
+  "log_interval_s": 120.0,
+  "loss": "mard",
+  "device": "cuda",
+  "seed": 42,
+  "out_dir": "data/output/runs/metabonet/R.124/finetune",
+  "fraction": 1.0,
+  "holdout": 0.25,
+  "val_fraction": 0.15,
+  "manifest_hash": "a9f1c6b53bf8cae1",
+  "manifest_path": "docs/metabonet/results/manifest_v1.json",
+  "history_gaps": "masked",
+  "history_rule_version": 1,
+  "history_bridge_steps": 288,
+  "history_basal_carry_steps": 24,
+  "history_rule": "missing glucose stays missing (never filled); a history runs back across glucose gaps of up to 288 five-minute steps and starts at the first reading after a longer one, padding before it; basal is carried forward at most 24 steps and never back; bolus and carbs are zero where nothing was logged in a history that logs them at least once, and missing over the whole window when the history logs none",
+  "history_unlogged_events": "missing",
+  "history_windows": {
+    "metabonet_train": {
+      "windows": 256908,
+      "candidates": 489312,
+      "dropped_unobserved_origin": 87518,
+      "dropped_sparse_last_hour": 483,
+      "dropped_unobserved_target": 144403,
+      "dropped_target_holes_at_most_2_steps": 72741,
+      "pieces": 1352,
+      "splits": 7,
+      "reach_p10_days": 7.906,
+      "reach_median_days": 14.0,
+      "full_history_share": 0.8111,
+      "median_observed_share": 0.9732
+    },
+    "metabonet_val": {
+      "windows": 14824,
+      "candidates": 26550,
+      "dropped_unobserved_origin": 3485,
+      "dropped_sparse_last_hour": 20,
+      "dropped_unobserved_target": 8221,
+      "dropped_target_holes_at_most_2_steps": 4105,
+      "pieces": 1563,
+      "splits": 23,
+      "reach_p10_days": 5.143,
+      "reach_median_days": 14.0,
+      "full_history_share": 0.7318,
+      "median_observed_share": 0.9742
+    }
+  },
+  "source_names": [
+    "metabonet",
+    "ilet",
+    "ai_readi"
+  ],
+  "source_windows": [
+    256908,
+    901,
+    27045
+  ],
+  "source_pools": {
+    "ilet": {
+      "pool_sha256": "5e0ac54f669ea8ea53bb2eaf787d33e6232469cfdeebf56bcc857bf11460499c",
+      "offered_windows": 3652,
+      "kept_windows": 901,
+      "ragged_windows": 286,
+      "min_input_steps": 12,
+      "meal_label_grams": {
+        "Less than usual": 20.0,
+        "Usual": 40.0,
+        "More than usual": 65.0
+      },
+      "history_gaps": "masked",
+      "bridged_windows": 893,
+      "reach_p10_days": 9.354,
+      "reach_median_days": 14.0,
+      "full_history_share": 0.6826
+    },
+    "ai_readi": {
+      "pool_sha256": "1bca3f397222923220a5341cdfb5ea94e30e09999ecda9ad0924d3a47cfd73a6",
+      "offered_windows": 27834,
+      "kept_windows": 27045,
+      "ragged_windows": 27045,
+      "min_input_steps": 12,
+      "meal_label_grams": null,
+      "history_gaps": "masked",
+      "bridged_windows": 0,
+      "reach_p10_days": 0.559,
+      "reach_median_days": 3.663,
+      "full_history_share": 0.0
+    }
+  },
+  "pool_fill": "masked history (C61): missing glucose stays missing and is never filled; a pool window's history runs back across glucose gaps up to the run's history_bridge_steps and starts at the first reading after a longer gap, NaN before that (padding); basal is carried forward at most history_basal_carry_steps and never back, so AI-READI's unrecorded basal is not given; bolus and carbs are zero where not logged; a window needs an observed origin, two readings in its last hour and a target observed over the whole horizon",
+  "source_share_rule": "natural: one shuffled full pass per epoch over every source",
+  "full_ilet": {
+    "kind": "full_corrected_ilet",
+    "metrics_file": "full_ilet_epoch_metrics.csv",
+    "modes": [
+      "forward",
+      "forward_carbs"
+    ],
+    "path": "metabonet submit on the checkpoint just written",
+    "pair_sha256": {
+      "additional_test.parquet": "81ad9ebea69dc49a926e2502ca3264a910bc0cbd1467f1f8cbe1978f4b5eeca9",
+      "additional_targets.parquet": "8b0443317ed48bd42de68b1d93bb8b7cace05736440a472528d1355b1029ecfc"
+    },
+    "selection": "monitoring only; selection and stopping use MetaboNet validation",
+    "category": "all corrected-iLet origins; repeated epoch monitoring",
+    "final_evaluation": "this corrected pair is now a monitoring set, not an untouched test"
+  },
+  "train_parquet": "data/input/metabonet/train.parquet",
+  "train_parquet_bytes": 1157573747,
+  "future_channels": "carbs",
+  "future_dropout": 0.5,
+  "min_input_steps": 288,
+  "kronlstm_decoder_layers": 2,
+  "kronlstm_aux_weight": 0.5,
+  "kronlstm_aux_horizon": 24,
+  "kronlstm_decode_layout": "known_future_first",
+  "kronlstm_input_norm": "physical",
+  "kronlstm_stream": true,
+  "kronlstm_stream_lanes": 24,
+  "kronlstm_stream_ema": 0.999,
+  "kronlstm_stream_short_steps": 24,
+  "kronlstm_stream_short_share": 0.5,
+  "kronlstm_stream_score_start": true,
+  "kronlstm_plan_channels": "bolus",
+  "kronlstm_physio_weight": 0.5,
+  "kronlstm_physio_meal_floor_ratio": 0.1,
+  "kronlstm_glucose_affine": [
+    499.098628682667,
+    1.8017999760151941
+  ],
+  "kronlstm_channel_affine": [
+    [
+      499.098628682667,
+      1.8017999760151941
+    ],
+    [
+      59.99999687075631,
+      0.0
+    ],
+    [
+      50.00000111758712,
+      0.0
+    ],
+    [
+      855.0000106502558,
+      0.0
+    ]
+  ],
+  "kronlstm_stream_chunk": 4032,
+  "kronlstm_stream_origins": 16,
+  "kronlstm_stream_anchor": 288,
+  "kronlstm_stream_forward_fraction": 0.5,
+  "kronlstm_stream_plan_only": false,
+  "kronlstm_stream_whole": false,
+  "kronlstm_stream_tokens": 300000,
+  "kronlstm_stream_max_lanes": 256,
+  "kronlstm_stream_max_cuts": 64,
+  "kronlstm_stream_max_decodes": 384,
+  "kronlstm_stream_passes": 1,
+  "total_params": 5658801,
+  "stream_sources": {
+    "metabonet": {
+      "stretches": 3768,
+      "steps": 63660637,
+      "eligible_origins": 38330316
+    },
+    "ilet": {
+      "stretches": 105,
+      "steps": 2240967,
+      "eligible_origins": 139412
+    },
+    "ai_readi": {
+      "stretches": 2177,
+      "steps": 4195167,
+      "eligible_origins": 3877235
+    }
+  },
+  "stream_rule": "each stretch (no glucose gap over the bridge) read once an epoch by one of the lanes, memory carried between chunks with its gradient cut and zeroed at a stretch's start; decoded at drawn origins in both modes",
+  "train_samples": 284854,
+  "val_samples": 29648,
+  "test_samples": 0,
+  "start_time": "2026-11-02T06:18:24.881411",
+  "scalers": "scalers.json",
+  "kronlstm_physio": {
+    "weight": 0.5,
+    "share": 0.25,
+    "carb_grams": [
+      20.0,
+      40.0,
+      60.0,
+      80.0
+    ],
+    "bolus_units": [
+      1.0,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "max_lead": 24,
+    "band_ratio": 0.5,
+    "band_floor_mgdl": 10.0,
+    "sign_tol_mgdl": 2.0,
+    "causal_tol_mgdl": 2.0,
+    "bolus_share": 0.5,
+    "meal_floor_ratio": 0.1,
+    "meal_floor_lags": [
+      6.0,
+      24.0
+    ],
+    "history_share": 0.0,
+    "readings": true,
+    "plan_channels": [
+      "bolus"
+    ],
+    "people": null,
+    "person_isf": null,
+    "insulin_speed": false,
+    "fallback_isf_rule": 1544.0,
+    "population_isf": 37.5
+  },
+  "stream_ema_from": "the starting weights",
+  "stream_parity_max_mgdl": 0.8009490966796875
+}

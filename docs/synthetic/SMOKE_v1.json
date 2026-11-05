@@ -1,0 +1,24 @@
+[
+ {
+  "arm": "A",
+  "baseline": "A",
+  "run": "data/output/runs/w41/A/metabonet_citras_h12_20261015_004153",
+  "epochs": 6,
+  "best_epoch": 6,
+  "val_mard": 10.294839859008789,
+  "val_mard_60min": 17.3,
+  "val_mard_epoch1": 10.735613822937012,
+  "val_mard_epoch2": 10.371211051940918
+ },
+ {
+  "arm": "B1",
+  "baseline": "A",
+  "run": "data/output/runs/w41/B1/metabonet_citras_h12_20261015_123602",
+  "epochs": 6,
+  "best_epoch": 6,
+  "val_mard": 10.292989730834961,
+  "val_mard_60min": 17.31,
+  "val_mard_epoch1": 10.609689712524414,
+  "val_mard_epoch2": 10.324759483337402
+ }
+]
