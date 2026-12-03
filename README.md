@@ -57,4 +57,8 @@ forecasting consumer. Train with `uv run glucose metabonet train`. See the
 [synthetic documentation index](docs/synthetic/README.md) and
 [competition lessons](docs/COMPETITION_LESSONS.md) for historical context.
 
+The [GPU simulator](docs/synthetic/GPU_SIMULATOR.md) (`synthetic.gpu`) runs the UVA/Padova patient for thousands of
+people at once, with people who dose late, forget, stack corrections, over-treat lows and fall ill, on a closed
+loop, an open-loop pump or injections, checked against real records by delivery mode.
+
 See the [documentation index](docs/README.md) for methods, research and evidence.

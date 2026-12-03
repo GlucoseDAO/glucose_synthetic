@@ -977,14 +977,17 @@ def simulate_person(
                 rate_u_min = sched
             if (cgm > person.correction_threshold and minute - last_correction > 180
                     and rng.random() < 0.5):
-                correction = person.dose_factor * (cgm - target) / cf
+                correction = max(0.0, person.dose_factor * (cgm - target) / cf)
                 pending_bolus[minute] = pending_bolus.get(minute, 0.0) + correction
                 last_correction = minute
             if person.autobolus_share > 0.0 and len(history) >= 4:
                 slope = (history[-1] - history[-4]) / 15.0
                 eventual = cgm + 30.0 * slope
                 if slope > 0.3 and eventual > 170.0 and minute - last_auto >= 15:
-                    auto = min(person.autobolus_share * (eventual - target) / cf, 0.6)
+                    # Floored at 0: with a target above 170 (illness_target raises it) a prediction between 170
+                    # and the target gave a negative bolus, which drove the subcutaneous insulin below zero, where
+                    # simglucose freezes it, so no insulin reached the body again and glucose climbed without bound.
+                    auto = max(0.0, min(person.autobolus_share * (eventual - target) / cf, 0.6))
                     pending_bolus[minute] = pending_bolus.get(minute, 0.0) + auto
                     last_auto = minute
             if cgm < tuning.rescue_below and minute - last_rescue > 45:
