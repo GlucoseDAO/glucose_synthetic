@@ -49,3 +49,26 @@ def test_imperfect_people_run(days):
     assert float(out["ins"].min()) >= 0.0
     assert torch.isfinite(out["gsub"]).all()
     assert set(np.unique(out["mode"].cpu().numpy())) <= {BL.LOOP, BL.PUMP, BL.MDI}
+
+
+def test_population_branches_replay_the_factual_run(tmp_path):
+    """The unchanged future from a saved state reproduces the factual glucose; a larger bolus lowers glucose and a
+    larger meal raises it."""
+    import argparse
+
+    from synthetic.gpu import population as POP
+
+    args = argparse.Namespace(out=tmp_path, seed=SEED, days=2, moments=2, random_moments=4, workers=1,
+                              rollout_batch=64, substeps=16, compile=False)
+    report = POP.generate([0, 1, 2], args, device="cpu", dtype=torch.float64)
+    assert report["people"] == 3
+    for i in range(3):
+        z = np.load(tmp_path / f"person_{i:05d}.npz")
+        assert float(z["replay_diff"]) < 1e-6
+        assert z["trace"].shape[1] == POP.FUTURE_MIN // POP.STEP + 1
+        eff = (z["trace_true"] - z["base_trace_true"])[:, -1]
+        for k, s, e in zip(z["kind"], z["scale"], eff):
+            if k == "bolus_scale" and s > 1:
+                assert e <= 1e-6
+            if k == "meal_scale" and s > 1:
+                assert e >= -1e-6

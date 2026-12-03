@@ -6,6 +6,7 @@
 - :mod:`synthetic.gpu.stats`, :mod:`synthetic.gpu.check`, :mod:`synthetic.gpu.calibrate`: realism against real
   records, by delivery mode.
 - :mod:`synthetic.gpu.parity`: the GPU behaviour against the generator's own CPU loop.
+- :mod:`synthetic.gpu.population`: a counterfactual training population with branches, one file per person.
 
 Every setting is in ``simulation.yaml`` beside this file; ``docs/synthetic/GPU_SIMULATOR.md`` describes it.
 """
