@@ -8,11 +8,16 @@ generator:
   # closed loop
   loop_fraction: 0.35               # share of people on a closed loop
   loop_target: [120.0, 160.0]       # mg/dL the loop aims at
-  loop_max_basal_multiple: 2.0      # the loop gives at most this many times the person's basal
+  loop_max_basal_multiple: 1.5      # the loop gives at most this many times the person's basal
+  # meals and meal boluses (calibration grid 6 against MetaboNet by mode, 2026-12-03)
+  miss_bolus_prob: [0.10, 0.40]     # per person, chance a meal bolus is missed
+  carb_count_sigma: [0.20, 0.60]    # per person, carb-counting error (log scale)
+  meal_scale: [0.75, 1.1]           # per person, meals against the plan
+  meal_size_sigma: 0.3              # day-to-day spread of meal size
   # body drifts
   egp_circadian: 0.1                # liver glucose output rises and falls 10 % over the day
   illness_per_30d: 0.25             # illnesses (occasions) per 30 days: about 3 a year
-  illness_days: [5.0, 9.0]          # length of one illness; most colds last a week (Anton Kulaga, 2026-12-03)
+  illness_days: [5.0, 9.0]          # length of one illness; most colds last a week (Anton, 2026-12-03)
   illness_target: 15.0              # mg/dL added to the loop's target while ill
   exercise_per_week: [2.0, 4.0]
   site_ka_log_sd: 0.2               # infusion-site absorption, from one site to the next
@@ -63,7 +68,7 @@ behaviour:
   portion_ref_kg: 70.0              # portions scale as (body weight / this) ** 0.75
   # settings and dosing
   settings_log_sd: 0.2              # error of a person's carb ratio and correction factor
-  dose_bias: [1.2, 2.0]             # times every dose; grid 2 of synthetic.gpu.calibrate, best against MetaboNet by mode
+  dose_bias: [1.0, 1.6]             # times every dose; grid 6 of synthetic.gpu.calibrate, best against MetaboNet by mode
   correction_target: [90.0, 130.0]  # off a loop; a loop user corrects to the loop's target
   # bound
   low_bound: 40.0

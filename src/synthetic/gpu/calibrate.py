@@ -27,8 +27,9 @@ from synthetic.gpu import generator_behaviour as BT
 from synthetic.gpu import check as LC
 from synthetic.gpu import stats as RS
 
+TAILS = ("at_floor_40", "at_ceiling_400")
 SCORED = ("tbr70", "tbr54", "tar250", "low_episodes_per_week", "high250_episodes_per_week", "low_then_250_per_week",
-          "high_then_low_per_week", "days_with_low", "days_above_250", "mean")
+          "high_then_low_per_week", "days_with_low", "days_above_250", "mean", "at_floor_40", "at_ceiling_400")
 AGGRESSIVE = {"dose_bias": (1.1, 1.8)}
 PREBOLUS = {"mdi_timing": (-30, 15), "late_bolus_share": (0.0, 0.2)}
 GRID2 = {
@@ -50,6 +51,55 @@ GRID3 = {
     "bias_1.0_1.6_correct_0.6_late_0.5": {"dose_bias": (1.0, 1.6), "p_correct_above_250": 0.6,
                                           "late_bolus_share": (0.0, 0.5)},
 }
+# Round 4: grid 3's gentler dosing fixed the lows, but no behaviour setting moved the highs (above 250 at about
+# half MetaboNet's). Highs in real records come from boluses missed or too small for the meal and from highs found
+# late, so this grid varies the generator's missed boluses and carb-counting error and how often people look.
+GENTLE = {"dose_bias": (1.0, 1.6)}
+FEW_CHECKS = {"checks_per_day": {BL.LOOP: (5, 14), BL.PUMP: (4, 10), BL.MDI: (2, 6)}}
+GRID4 = {
+    "gentle": GENTLE,
+    "gentle_miss_0.1_0.4": {**GENTLE, "generator": {"miss_bolus_prob": [0.10, 0.40]}},
+    "gentle_count_0.2_0.6": {**GENTLE, "generator": {"carb_count_sigma": [0.20, 0.60]}},
+    "gentle_few_checks": {**GENTLE, **FEW_CHECKS},
+    "gentle_miss_count": {**GENTLE, "generator": {"miss_bolus_prob": [0.10, 0.40], "carb_count_sigma": [0.20, 0.60]}},
+    "gentle_miss_count_few_checks": {**GENTLE, **FEW_CHECKS,
+                                     "generator": {"miss_bolus_prob": [0.10, 0.40], "carb_count_sigma": [0.20, 0.60]}},
+    "bias_0.9_1.5_miss_count_few_checks": {"dose_bias": (0.9, 1.5), **FEW_CHECKS,
+                                           "generator": {"miss_bolus_prob": [0.10, 0.40], "carb_count_sigma": [0.20, 0.60]}},
+}
+# Round 5: missed boluses and carb-counting error raised the highs only a little, and loop users least (above 250 at
+# 2.6 % against 5.5 %). The generator scales every meal to 0.6 to 1.0 of its plan with a 25 % day-to-day spread, and
+# the loop may give three times basal (two here), so this grid tries larger and more varied meals, a loop that may
+# give at most 1.5 times basal, and more failed infusion sites, on top of grid 4's misses and miscounts.
+MC = {"miss_bolus_prob": [0.10, 0.40], "carb_count_sigma": [0.20, 0.60]}
+MEALS = {"meal_scale": [0.8, 1.3]}
+MEALVAR = {"meal_size_sigma": 0.4}
+GRID5 = {
+    "miss_count": {**GENTLE, "generator": MC},
+    "miss_count_meals": {**GENTLE, "generator": {**MC, **MEALS}},
+    "miss_count_meals_var": {**GENTLE, "generator": {**MC, **MEALS, **MEALVAR}},
+    "miss_count_cap_1.5": {**GENTLE, "generator": {**MC, "loop_max_basal_multiple": 1.5}},
+    "miss_count_meals_var_cap_1.5": {**GENTLE, "generator": {**MC, **MEALS, **MEALVAR, "loop_max_basal_multiple": 1.5}},
+    "miss_count_meals_var_cap_1.5_sites": {**GENTLE, "site_fail_per_day": (0.03, 0.12),
+                                           "generator": {**MC, **MEALS, **MEALVAR, "loop_max_basal_multiple": 1.5}},
+}
+# Round 6: grid 5's larger, more varied meals matched MetaboNet's medians in every mode but left the tails fat (time
+# above 400 at 0.35 to 0.6 %, three to five times Livia's sensor ceiling rate). This grid scores the time at 40 and
+# 400 beside the medians and steps the meals and the miscounts between grids 4 and 5.
+CAP = {"loop_max_basal_multiple": 1.5}
+GRID6 = {
+    "meals_1.2_var_0.3": {**GENTLE, "generator": {**MC, **CAP, "meal_scale": [0.8, 1.2], "meal_size_sigma": 0.3}},
+    "meals_1.2_var_0.3_count_0.5": {**GENTLE, "generator": {**CAP, "miss_bolus_prob": [0.10, 0.40],
+                                                            "carb_count_sigma": [0.15, 0.50], "meal_scale": [0.8, 1.2],
+                                                            "meal_size_sigma": 0.3}},
+    "meals_1.1_var_0.3": {**GENTLE, "generator": {**MC, **CAP, "meal_scale": [0.75, 1.1], "meal_size_sigma": 0.3}},
+    "meals_1.3_var_0.25": {**GENTLE, "generator": {**MC, **CAP, "meal_scale": [0.8, 1.3], "meal_size_sigma": 0.25}},
+    "meals_1.2_var_0.3_bias_1.1_1.7": {"dose_bias": (1.1, 1.7),
+                                       "generator": {**MC, **CAP, "meal_scale": [0.8, 1.2], "meal_size_sigma": 0.3}},
+    "meals_1.2_var_0.3_miss_0.3": {**GENTLE, "generator": {**CAP, "miss_bolus_prob": [0.05, 0.30],
+                                                           "carb_count_sigma": [0.20, 0.60], "meal_scale": [0.8, 1.2],
+                                                           "meal_size_sigma": 0.3}},
+}
 # MetaboNet's training people with a week or more of sensor data, medians by delivery mode, computed 2026-12-02.
 METABONET = {"loop": {"mean": 151, "tbr70": 0.023, "tbr54": 0.0036, "tar250": 0.055, "low_episodes_per_week": 6.4,
                       "high250_episodes_per_week": 7.5, "low_then_250_per_week": 0.9},
@@ -57,6 +107,9 @@ METABONET = {"loop": {"mean": 151, "tbr70": 0.023, "tbr54": 0.0036, "tar250": 0.
                       "high250_episodes_per_week": 8.4, "low_then_250_per_week": 1.0},
              "mdi": {"mean": 164, "tbr70": 0.038, "tbr54": 0.0062, "tar250": 0.095, "low_episodes_per_week": 5.5,
                      "high250_episodes_per_week": 5.6, "low_then_250_per_week": 0.5}}
+# The tails, read against how often Livia's own sensor sat at its floor and ceiling (her pump months).
+for _m in METABONET.values():
+    _m.update(at_floor_40=0.0007, at_ceiling_400=0.0012)
 GRID = {
     "base": {},
     "aggressive": AGGRESSIVE,
@@ -73,25 +126,35 @@ GRID = {
 }
 
 
+def _tuning(generator=None):
+    """The generator's tuning of the check, with a grid entry's ``generator`` overrides on top."""
+    t = LC.tuning()
+    for k, v in (generator or {}).items():
+        setattr(t, k, v)
+    return t
+
+
 def _base(job):
-    index, seed, days = job
-    p = BT.plan(index, seed, LC.tuning(), days)
+    index, seed, days, generator = job
+    p = BT.plan(index, seed, _tuning(generator), days)
     p.rng_after_plan = None
     return p
 
 
 def _life(job):
-    p, life, days, seed = job
-    return BL.plan_life(p, LC.tuning(), life, days, seed)
+    p, life, days, seed, generator = job
+    return BL.plan_life(p, _tuning(generator), life, days, seed)
 
 
 def score(per, mode, targets=None):
     sel = [q for q in per if q["_mode"] == mode]
-    med = {m: float(np.nanmedian([q.get(m, np.nan) for q in sel])) for m in SCORED}
+    # The tails are rare, so they are read as the share of the whole population's time, not a person's median.
+    med = {m: float((np.nanmean if m in TAILS else np.nanmedian)([q.get(m, np.nan) for q in sel])) for m in SCORED}
     target = (targets or LC.LIVIA).get(mode)
     if not target:
         return med, None
-    errs = [abs(np.log((med[m] + 1e-3) / (target[m] + 1e-3))) for m in SCORED if m in target]
+    errs = [abs(np.log((med[m] + (1e-4 if m in TAILS else 1e-3)) / (target[m] + (1e-4 if m in TAILS else 1e-3))))
+            for m in SCORED if m in target]
     return med, round(float(np.mean(errs)), 3)
 
 
@@ -102,7 +165,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=20261201)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--settings", nargs="+", default=None)
-    ap.add_argument("--grid", default="GRID", help="GRID (first round), GRID2 (low reaction delay) or GRID3 (after the fixes).")
+    ap.add_argument("--grid", default="GRID", help="GRID (first round), GRID2 (low reaction delay), GRID3 (after the fixes), GRID4 (highs), GRID5 (meals, loop ceiling), GRID6 (tails).")
     ap.add_argument("--target", default="livia", choices=("livia", "metabonet"))
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
@@ -110,18 +173,26 @@ def main() -> None:
     path = args.out / "life_calibration.json"
     path = args.out / f"life_calibration_{args.grid.lower()}.json"
     report = json.loads(path.read_text()) if path.exists() else {"livia": LC.LIVIA}
-    with ProcessPoolExecutor(args.workers) as ex:
-        plans = list(ex.map(_base, [(i, args.seed, args.days) for i in range(args.people)], chunksize=16))
+    cache = {}
     for name in args.settings or list(globals()[args.grid]):
         if name in report:
             continue
         t0 = time.time()
         grid = globals()[args.grid]
-        life = replace(BL.Life.load(), **grid[name])
+        change = dict(grid[name])
+        generator = change.pop("generator", None)
+        key = json.dumps(generator, sort_keys=True)
+        if key not in cache:          # the generator's plan is redrawn only when a setting changes the generator
+            with ProcessPoolExecutor(args.workers) as ex:
+                cache[key] = list(ex.map(_base, [(i, args.seed, args.days, generator) for i in range(args.people)],
+                                         chunksize=16))
+        plans = cache[key]
+        life = replace(BL.Life.load(), **change)
         with ProcessPoolExecutor(args.workers) as ex:
-            extras = list(ex.map(_life, [(p, life, args.days, args.seed) for p in plans], chunksize=16))
+            extras = list(ex.map(_life, [(p, life, args.days, args.seed, generator) for p in plans], chunksize=16))
         plans_s, extras = BL.fit_settings(plans, extras, life)
-        out = BL.LifeBatch(plans_s, extras, LC.tuning(), life, args.days, "cuda", torch.float32, compile=True).run()
+        out = BL.LifeBatch(plans_s, extras, _tuning(generator), life, args.days, "cuda", torch.float32,
+                           compile=True).run()
         o = {k: v.double().cpu().numpy() if v.is_floating_point() else v.cpu().numpy() for k, v in out.items()}
         per = []
         for b, p in enumerate(plans):
@@ -142,6 +213,7 @@ def main() -> None:
         report[name] = entry
         path.write_text(json.dumps(report, indent=1))
         print(name, json.dumps({m: (entry[m][f"score_vs_{args.target}"], entry[m]["tbr70"], entry[m]["tar250"], entry[m]["mean"],
+                                    entry[m]["at_floor_40"], entry[m]["at_ceiling_400"],
                                     entry[m]["low_episodes_per_week"], entry[m]["out_of_bounds"])
                                 for m in BL.MODE_NAMES.values()}), flush=True)
 

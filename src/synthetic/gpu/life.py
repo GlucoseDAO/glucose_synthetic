@@ -60,6 +60,7 @@ draws, and with them the people, the meals and the sensor noise, are those of ``
 from __future__ import annotations
 
 import math
+import os
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -74,7 +75,8 @@ from synthetic.generators import uva_padova as up
 STEP, DAY = BT.STEP, BT.DAY
 LOOP, PUMP, MDI = 0, 1, 2
 MODE_NAMES = {LOOP: "loop", PUMP: "pump", MDI: "mdi"}
-CONFIG = Path(__file__).resolve().parent / "simulation.yaml"
+# SIMULATION_CONFIG names another file of the same shape, for a candidate setting.
+CONFIG = Path(os.environ.get("SIMULATION_CONFIG") or Path(__file__).resolve().parent / "simulation.yaml")
 
 
 def load_config(path: Path | None = None) -> dict:

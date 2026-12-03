@@ -49,12 +49,18 @@ the file holds; when the file changes, this section changes in the same commit. 
 person unless it says per event.
 
 **Who is who.** 35 % of people are on a closed loop, 40 % inject (multiple daily injections) and 25 % wear a pump
-without automation. The loop aims at 120 to 160 mg/dL and may give at most twice the person's basal. Children,
+without automation. The loop aims at 120 to 160 mg/dL and may give at most 1.5 times the person's basal. Children,
 adolescents and adults are 15, 20 and 65 % of templates, and portions scale with body weight to the power 0.75.
 
-**Dosing.** Each person doses every bolus and correction 1.2 to 2 times what their settings say, because people dose
-to come down rather than to sit high; this is the setting that brought time below 70 to MetaboNet's medians by mode
-(grid 2 of `synthetic.gpu.calibrate`). Their carb ratio and correction factor carry a 20 % error against what their body
+**Meals and dosing.** Each person eats 75 to 110 % of the planned meals, with meal size varying 30 % from day to day,
+misses 10 to 40 % of meal boluses and miscounts carbohydrate by 20 to 60 %. They dose every bolus and correction 1.0
+to 1.6 times what their settings say, because people dose to come down rather than to sit high. This is the setting
+of calibration grid 6 (`synthetic.gpu.calibrate`, 3 December), the one that matched MetaboNet's medians by mode on both
+sides: time below 70 at 2.2, 2.9 and 3.2 % on a loop, a pump and injections, against 2.3, 3.3 and 3.8 %; above 250
+at 4.8, 6.5 and 9.5 %, against 5.5, 8.3 and 9.5 %; and the sensor at 40 or 400 at Livia's own rates on a loop and a
+pump (0.06 and 0.13 %, 0.12 and 0.12 %, against her 0.07 and 0.12 %), about twice them on injections. Smaller meals
+left the highs at half the real rate, and larger, more varied ones made the extremes three to five times too
+common. Their carb ratio and correction factor carry a 20 % error against what their body
 needs. Off a loop they correct towards 90 to 130 mg/dL; on a loop towards the loop's target.
 
 **Mistakes everybody makes.** Up to 35 % of meal boluses are 15 to 60 minutes late. People check 8 to 20 times a day
@@ -126,16 +132,15 @@ The tests run on the CPU: `uv run pytest tests/test_gpu_simulator.py`.
 
 ## Where it stands (3 December 2026)
 
-- The imperfect behaviour runs, and its three delivery groups have been fitted once to MetaboNet's lows.
+- The imperfect behaviour runs on loop, pump and injections.
 - A bug in the generator's automatic bolus was found and fixed here. When a loop target sat above 170 mg/dL, as
   illness made it, the bolus could be negative. That froze the simulated person's insulin for good, and glucose
   climbed past 1,000 mg/dL. Since the fix the worst of 512 people peaks at 574 mg/dL, and time outside 40 to 400
   matches Livia's sensor rates. The same fix is in the generator (`generators.uva_padova`).
-- Calibration grid 3, on the fixed simulator, brings the lows to MetaboNet's medians when every dose is 1.0 to 1.6
-  times what the person's settings say (time below 70: 2.2 % on a loop, 2.1 % on a pump, 2.7 % on injections,
-  against 2.3, 3.3 and 3.8 % in MetaboNet). The highs stay too rare (time above 250: 2.1, 3.8 and 7.4 %, against
-  5.5, 8.3 and 9.5 %): dosing, how often people correct and late boluses do not move them, so the next grid varies
-  missed boluses, carb-counting error and how often people check.
+- Calibration on the fixed simulator (grids 3 to 6) set the meals, missed boluses, carb-counting error, dosing and
+  the loop's ceiling now in `simulation.yaml`. They match MetaboNet's medians by delivery mode on both sides, with
+  time below 70 at 2.2, 2.9 and 3.2 % (MetaboNet 2.3, 3.3, 3.8) and above 250 at 4.8, 6.5 and 9.5 % (5.5, 8.3, 9.5). The
+  sensor sits at 40 or 400 at Livia's own rates on a loop and a pump, and about twice them on injections.
 - Still to come: eating styles and body clocks (three meals, grazers, irregular eaters, early and late risers), a
   graded illness with stomach bugs and sick-day behaviour, and stage 2.
 
