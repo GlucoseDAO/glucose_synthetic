@@ -126,7 +126,19 @@ uv run python -m synthetic.gpu.calibrate --people 512 --days 14 --grid GRID3 --t
 
 # the GPU behaviour against the generator's own CPU loop, person by person
 uv run python -m synthetic.gpu.parity --help
+
+# a counterfactual training population: 20,000 people over 90 days, one file per person, with branches
+uv run python -m synthetic.gpu.population --people 20000 --days 90 --out data/output/population
 ```
+
+**The population** (`synthetic.gpu.population`) saves each person's body at chosen moments and, from each saved
+state, runs two four-hour futures side by side: the inputs exactly as the body received them, and the same inputs
+with one action changed, open loop. The changes are a planned meal bolus scaled by 0, 0.5, 1.5 or 2, a planned meal
+scaled by 0, 0.5 or 1.5, and boluses of 0.5 to 5 U or meals of 10 to 80 g added at random moments. Both futures carry
+the same sensor noise, so their difference is the effect of that one change on that body at that moment. The
+unchanged future reproduces the factual run to within 1e-6 mg/dL (`replay_diff` in every file, and a test). Each
+file holds the factual series (sensor and true glucose, insulin delivered, carbohydrate eaten and logged), the
+person's true and used carb ratio and correction factor, and every branch with its change and both traces.
 
 The tests run on the CPU: `uv run pytest tests/test_gpu_simulator.py`.
 
@@ -141,6 +153,7 @@ The tests run on the CPU: `uv run pytest tests/test_gpu_simulator.py`.
   the loop's ceiling now in `simulation.yaml`. They match MetaboNet's medians by delivery mode on both sides, with
   time below 70 at 2.2, 2.9 and 3.2 % (MetaboNet 2.3, 3.3, 3.8) and above 250 at 4.8, 6.5 and 9.5 % (5.5, 8.3, 9.5). The
   sensor sits at 40 or 400 at Livia's own rates on a loop and a pump, and about twice them on injections.
+- The population generator writes the counterfactual training data with this behaviour.
 - Still to come: eating styles and body clocks (three meals, grazers, irregular eaters, early and late risers), a
   graded illness with stomach bugs and sick-day behaviour, and stage 2.
 
@@ -155,3 +168,4 @@ The tests run on the CPU: `uv run pytest tests/test_gpu_simulator.py`.
 | `synthetic.gpu.check` | Realism by delivery mode and the 40 to 400 bound |
 | `synthetic.gpu.calibrate` | Grid calibration against MetaboNet or Livia |
 | `synthetic.gpu.parity` | The GPU behaviour against the generator's CPU loop |
+| `synthetic.gpu.population` | A counterfactual training population with branches, one file per person |
