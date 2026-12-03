@@ -1,0 +1,70 @@
+# Simulated type 1 people with imperfect behaviour : the one source of truth for the simulator's settings.
+# `generator` sets the GlucoseDAO generator's own Tuning (its loop and its body drifts); `behaviour` sets the
+# imperfect behaviour layer (synthetic.gpu.life.Life). A range [a, b] is drawn uniformly once per person unless the
+# comment says per event. Per-mode settings are keyed loop / pump / mdi. What these mean in words, and why each
+# value, is docs/synthetic/GPU_SIMULATOR.md, "Settings"; change both together.
+
+generator:
+  # closed loop
+  loop_fraction: 0.35               # share of people on a closed loop
+  loop_target: [120.0, 160.0]       # mg/dL the loop aims at
+  loop_max_basal_multiple: 2.0      # the loop gives at most this many times the person's basal
+  # body drifts
+  egp_circadian: 0.1                # liver glucose output rises and falls 10 % over the day
+  illness_per_30d: 0.25             # illnesses (occasions) per 30 days: about 3 a year
+  illness_days: [5.0, 9.0]          # length of one illness; most colds last a week (Anton Kulaga, 2026-12-03)
+  illness_target: 15.0              # mg/dL added to the loop's target while ill
+  exercise_per_week: [2.0, 4.0]
+  site_ka_log_sd: 0.2               # infusion-site absorption, from one site to the next
+  need_target_sd: 8.0               # day-to-day insulin need: target, mg/dL
+  need_basal_log_sd: 0.1            # day-to-day insulin need: basal
+  cycle_28_amplitude: 6.0           # menstrual cycle, for people modelled as cycling
+
+behaviour:
+  mdi_share_of_open: 0.615          # of people not on a loop; with loop_fraction 0.35 that is 40 % injecting
+  # long-acting insulin (injections)
+  la_time_hour: [19.0, 23.0]        # usual evening dose
+  la_split_share: 0.25              # people who split it, morning and evening
+  la_titration_log_sd: 0.15         # per person: dose against need
+  la_absorption_log_sd: 0.2         # per dose
+  la_forget: [0.01, 0.06]           # chance per dose
+  la_late: [0.05, 0.25]             # chance per dose of 1 to 5 h late
+  pen_step: [0.5, 1.0]              # U; a person's pen
+  mdi_extra_miss: [0.03, 0.15]      # added to the generator's missed-bolus probability
+  mdi_timing: [-20, 45]             # minutes from the meal, per shot
+  # everybody
+  late_bolus_share: [0.0, 0.35]     # per meal bolus, 15 to 60 min late
+  checks_per_day: {loop: [8, 20], pump: [6, 16], mdi: [3, 10]}
+  stack: {loop: [0.0, 0.2], pump: [0.0, 0.3], mdi: [0.2, 0.6]}   # share of insulin on board ignored when correcting
+  correction_gap_min: {loop: 90, pump: 90, mdi: 120}
+  prebed_hours: 2.0                 # corrections in the hours before bed are scaled by prebed_factor
+  prebed_factor: 0.5
+  p_correct_above_250: 0.85
+  low_notice: [0.15, 0.5]           # per 5-minute step, the chance an awake person notices 55 to 70
+  rescue_g_per_kg: [0.2, 0.45]      # a person's usual rescue, clipped to 8 to 35 g
+  rescue_overtreat: [0.8, 1.5]      # per event, times the person's usual grams
+  rescue_after_eating_g: 20.0       # no rescue above 55 if this much was eaten in the last 20 minutes
+  iob_minutes: 120.0                # time constant of the insulin on board a person reckons with
+  # pumps and loops
+  site_fail_per_day: [0.01, 0.06]
+  site_fail_efficacy: [0.2, 0.6]    # share of insulin a failed site delivers
+  site_fail_hours: [4.0, 24.0]      # until noticed, if no high above 300 tells them first
+  loop_off_per_day: [0.02, 0.08]
+  loop_off_hours: [2.0, 12.0]
+  warmup_every_days: 10
+  warmup_hours: 2.0
+  # sleep
+  bed_hour: [21.5, 25.0]            # 25 is 01:00
+  sleep_hours: [6.5, 8.5]
+  bed_jitter_min: 45.0
+  wake_on_low: {loop: [0.5, 0.9], pump: [0.4, 0.85], mdi: [0.2, 0.7]}
+  wake_on_high: [0.05, 0.3]
+  wake_above_350: 0.5
+  portion_ref_kg: 70.0              # portions scale as (body weight / this) ** 0.75
+  # settings and dosing
+  settings_log_sd: 0.2              # error of a person's carb ratio and correction factor
+  dose_bias: [1.2, 2.0]             # times every dose; grid 2 of synthetic.gpu.calibrate, best against MetaboNet by mode
+  correction_target: [90.0, 130.0]  # off a loop; a loop user corrects to the loop's target
+  # bound
+  low_bound: 40.0
+  high_bound: 400.0

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+    <style>
+      .box { stroke: #555; stroke-width: 1.2; rx: 10; }
+      .h { font-weight: bold; font-size: 15px; }
+      .s { fill: #333; }
+      .t { font-size: 12px; fill: #444; }
+      .ar { stroke: #555; stroke-width: 1.6; fill: none; marker-end: url(#a); }
+      .dash { stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+  <rect width="1100" height="640" fill="#ffffff"/>
+  <text x="550" y="34" text-anchor="middle" font-size="21" font-weight="bold">Simulated type 1 people for counterfactual pretraining</text>
+  <text x="550" y="56" text-anchor="middle" class="t">UVA/Padova physiology on the GPU, people who make mistakes and correct them, checked against real records</text>
+
+  <!-- 1 Bodies -->
+  <rect x="20" y="90" width="200" height="200" class="box" fill="#e8f1fb"/>
+  <text x="120" y="114" text-anchor="middle" class="h">1. Bodies</text>
+  <text x="34" y="140" class="t">UVA/Padova templates:</text>
+  <text x="34" y="158" class="t">adults 65 %, adolescents 20 %,</text>
+  <text x="34" y="176" class="t">children 15 %, each jittered</text>
+  <text x="34" y="202" class="t">Drifts: dawn rise, exercise,</text>
+  <text x="34" y="220" class="t">infusion site, daily need,</text>
+  <text x="34" y="238" class="t">menstrual cycle, illness</text>
+  <text x="34" y="256" class="t">(a week-long cold ~3 a year)</text>
+  <text x="34" y="276" class="t">Portions scale with body weight</text>
+
+  <!-- 2 Life -->
+  <rect x="250" y="90" width="270" height="200" class="box" fill="#fdf3e3"/>
+  <text x="385" y="114" text-anchor="middle" class="h">2. Life and behaviour</text>
+  <rect x="264" y="126" width="78" height="50" rx="6" fill="#fff" stroke="#999"/>
+  <text x="303" y="146" text-anchor="middle" font-weight="bold">Loop</text>
+  <text x="303" y="164" text-anchor="middle" class="t">35 %</text>
+  <rect x="346" y="126" width="78" height="50" rx="6" fill="#fff" stroke="#999"/>
+  <text x="385" y="146" text-anchor="middle" font-weight="bold">Pump</text>
+  <text x="385" y="164" text-anchor="middle" class="t">25 %</text>
+  <rect x="428" y="126" width="78" height="50" rx="6" fill="#fff" stroke="#999"/>
+  <text x="467" y="146" text-anchor="middle" font-weight="bold">Injections</text>
+  <text x="467" y="164" text-anchor="middle" class="t">40 %</text>
+  <text x="264" y="198" class="t">Late or missed boluses, miscounted carbs,</text>
+  <text x="264" y="216" class="t">stacked corrections, over-treated lows,</text>
+  <text x="264" y="234" class="t">failed sites, loop switched off,</text>
+  <text x="264" y="252" class="t">forgotten long-acting doses; no eating</text>
+  <text x="264" y="270" class="t">asleep, lows and highs noticed late</text>
+
+  <!-- 3 GPU -->
+  <rect x="550" y="90" width="230" height="200" class="box" fill="#eaf6ec"/>
+  <text x="665" y="114" text-anchor="middle" class="h">3. Run on the GPU</text>
+  <text x="564" y="140" class="t">Each minute: the person looks (or not),</text>
+  <text x="564" y="158" class="t">doses, eats, sleeps; the loop acts;</text>
+  <text x="564" y="176" class="t">the body's 13 equations advance</text>
+  <text x="564" y="202" class="t">Thousands of people at once,</text>
+  <text x="564" y="220" class="t">~3,000 person-days a second</text>
+  <text x="564" y="238" class="t">on one 11 GB card</text>
+  <text x="564" y="264" class="t">Branches: the same moment with</text>
+  <text x="564" y="282" class="t">another dose or meal</text>
+
+  <!-- 4 Outputs -->
+  <rect x="810" y="90" width="270" height="200" class="box" fill="#f3eefb"/>
+  <text x="945" y="114" text-anchor="middle" class="h">4. What each person gives</text>
+  <text x="824" y="140" class="t">Sensor glucose and true glucose</text>
+  <text x="824" y="158" class="t">Insulin as delivered (basal, boluses,</text>
+  <text x="824" y="176" class="t">long-acting)</text>
+  <text x="824" y="194" class="t">Carbs eaten, and carbs logged</text>
+  <text x="824" y="212" class="t">(only some are, as in real life)</text>
+  <text x="824" y="238" class="t">Counterfactual branches with known</text>
+  <text x="824" y="256" class="t">outcomes: what a different dose or</text>
+  <text x="824" y="274" class="t">meal would have done</text>
+
+  <path d="M220,190 L248,190" class="ar"/>
+  <path d="M520,190 L548,190" class="ar"/>
+  <path d="M780,190 L808,190" class="ar"/>
+
+  <!-- Check -->
+  <rect x="250" y="340" width="530" height="130" class="box" fill="#fff8d6"/>
+  <text x="515" y="364" text-anchor="middle" class="h">5. Checked against real records, by delivery mode</text>
+  <text x="264" y="390" class="t">Targets: MetaboNet medians and spreads (1,336 people: 16 injecting, 213 pump, 1,107 loop),</text>
+  <text x="264" y="408" class="t">and Livia's own injection and pump years as one person in the tail.</text>
+  <text x="264" y="432" class="t">Time below 70 and 54, above 250, lows and highs a week, rebounds, mean glucose;</text>
+  <text x="264" y="450" class="t">time outside 40 to 400 no more than at Livia's sensor floor and ceiling.</text>
+  <path d="M945,290 C945,330 860,400 782,405" class="ar"/>
+  <path d="M250,405 C150,400 120,330 120,292" class="ar dash"/>
+  <text x="70" y="372" class="t">calibrate the</text>
+  <text x="70" y="388" class="t">behaviour grid</text>
+
+  <!-- Pretrain -->
+  <rect x="250" y="510" width="250" height="100" class="box" fill="#e8f1fb"/>
+  <text x="375" y="536" text-anchor="middle" class="h">6. Pretrain</text>
+  <text x="264" y="560" class="t">Counterfactual JEPA and KronLSTM:</text>
+  <text x="264" y="578" class="t">forecast from the past and the</text>
+  <text x="264" y="596" class="t">decision now, never future actions</text>
+
+  <rect x="530" y="510" width="250" height="100" class="box" fill="#eaf6ec"/>
+  <text x="655" y="536" text-anchor="middle" class="h">7. Real people</text>
+  <text x="544" y="560" class="t">Zero-shot and fine-tuned on iLet</text>
+  <text x="544" y="578" class="t">and MetaboNet validation, against</text>
+  <text x="544" y="596" class="t">random init and Timestral</text>
+
+  <path d="M515,470 L400,508" class="ar"/>
+  <path d="M500,560 L528,560" class="ar"/>
+
+  <rect x="810" y="340" width="270" height="270" class="box" fill="#fbeaea"/>
+  <text x="945" y="364" text-anchor="middle" class="h">Stage 2: reporting bias</text>
+  <text x="824" y="390" class="t">On top of the clean data, the logs</text>
+  <text x="824" y="408" class="t">people really keep:</text>
+  <text x="824" y="432" class="t">about 80 % of carbs never logged,</text>
+  <text x="824" y="450" class="t">carbs logged only with a bolus,</text>
+  <text x="824" y="468" class="t">late entries, sensor gaps</text>
+  <text x="824" y="498" class="t">Multitask: recover the missed carbs</text>
+  <text x="824" y="516" class="t">and forecast glucose, with the</text>
+  <text x="824" y="534" class="t">simulator's true carbs as the loss</text>
+  <path d="M808,560 L782,560" class="ar dash"/>
+</svg>

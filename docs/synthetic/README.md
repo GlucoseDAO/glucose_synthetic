@@ -21,6 +21,9 @@ The remainder of this page preserves the earlier W41 smoke experiment. Its
 negative result concerns that experiment and its earlier synthetic configuration,
 not the later yearly generator audit or every downstream response test.
 
+The [GPU simulator](GPU_SIMULATOR.md) (`synthetic.gpu`) runs the generator's people on the GPU, with imperfect
+behaviour by delivery mode, a YAML configuration and realism checks against MetaboNet and Livia's records.
+
 ## Historical smoke test W41
 
 The next round is specified in [PLAN.md](PLAN.md). This file is the record of the smoke test.
