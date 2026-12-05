@@ -16,11 +16,13 @@ with the same calibration, both on the realism gate and on its own aimed statist
 |---|---|---|
 | Rescue gut | on | After recalibration (grid 7) it is closer to MetaboNet than the original on both seeds, and its rebound after a low matches the real one. |
 | Insulin types | off | Right per dose, but with the same calibration it is further from MetaboNet than the original, and corrections act more slowly than they already did; scaled insulin action does not change that (section 5). |
+| Logging and correction timing (behaviour) | off | More logging closes part of the correction gap but logs more carbohydrate a day than MetaboNet and explains more glucose rises than real records do; holding corrections while glucose rises flattens the rise before a correction without moving the drop per unit (section 6). |
 | Scaled insulin action | off | In correction windows with no carbohydrate eaten the simulated drop per unit already matches MetaboNet's, so the bodies need no scaling for it; the logged-only gap comes from unlogged carbohydrate (section 5). |
 
 Sections 1 to 3 are the first measurement, at the calibration then in force (grid 6). Section 4 is the
 recalibration and the measurement that sets the defaults above. Section 5 is the insulin-action scaling and what the
-correction statistic turned out to measure.
+correction statistic turned out to measure. Section 6 is behaviour, not physiology: how much people log and when
+they correct.
 
 ## How the measures are taken
 
@@ -426,6 +428,71 @@ still needed to match the real 38 without breaking the gate).
   for glucose to stop rising, are behaviour settings to fit on the logged-only fair statistic and the rise before it;
   that is where the 19 against 38 gap lives.
 
+## 6. Behaviour: logging and correction timing (6 December 2026)
+
+**Why.** Section 5 found that 49 % of the simulator's logged-only fair correction windows hold carbohydrate the person
+ate and did not log, and that simulated people correct into glucose still rising (0.4 mg/dL a minute before a fair
+correction, against a real 0.2). Two behaviours could cause that, and each is now a setting in `simulation.yaml`.
+
+**Mechanisms.**
+
+- **Logging.** The share of meals a person logs is the generator's `log_prob` (each person 45 to 100 % in grid 7), and
+  the chance a rescue is logged is `rescue_log_share` (0.5 in grid 7). Logging changes the record, never the body, so
+  every glucose number stays the same and only the logged carbohydrate, the meal-rise metric and the correction
+  statistic move.
+- **Holding a correction.** A share of people (`correction_wait_share`) do not correct while glucose has risen more
+  than `correction_wait_slope` mg/dL a minute over the last 15 minutes, or within `correction_after_meal_min` minutes
+  of eating 10 g or more, unless they are above 300 mg/dL. The person is drawn once, from a random stream of their own.
+  Off (share 0) it is grid 7.
+
+**A real bound on logging.** MetaboNet does not say which meals went unlogged, so the rate cannot be read directly.
+One handle: of all meal-like rises in the real records (glucose up 40 mg/dL or more within an hour from a local low of
+80 or more, two hours apart, in people who log carbohydrate at all; 64,580 rises), 31 % have carbohydrate logged from
+45 minutes before to 15 after. The same estimator on the simulator gives 49 % with grid 7's logging. Real rises also
+come from things the simulator does not have (dawn, sensor artefacts, unmodelled snacks), so 31 % is a floor on real
+logging rather than an estimate of it; but it does not support a simulator that logs more than it already does.
+
+**Grid 8** (`GRID8` in `synthetic.gpu.calibrate`, run by `synthetic.gpu.additions --arms behaviour:GRID8` on grid 7 with
+the rescue gut, 1,000 people over 14 days, two seeds). The score is grid 7's ten targets plus the rise before a fair
+correction and the share of rises with carbohydrate logged.
+
+| Setting | Score | Gate | Fair drop per unit | Rise before, mg/dL a minute | Unlogged carbs in fair windows | Rises with logged carbs | Logged carbs g a day | Time in range % |
+|---|---|---|---|---|---|---|---|---|
+| Real | | | 38.1 | 0.2 | | 0.31 | 119 | 69.7 |
+| Grid 7 | 0.219 (0.231) | passed (passed) | 19.7 (20.2) | 0.4 (0.5) | 0.49 (0.49) | 0.49 (0.49) | 144 (147) | 69.0 (68.6) |
+| Meals logged 70 to 100 % | 0.220 (0.245) | passed (passed) | 25.9 (21.4) | 0.5 (0.6) | 0.34 (0.35) | 0.57 (0.57) | 172 (172) | 69.0 (68.6) |
+| Meals logged 85 to 100 % | 0.220 (0.256) | not passed | 31.7 (22.9) | 0.6 (0.7) | 0.22 (0.21) | 0.62 (0.62) | 187 (189) | 69.0 (68.6) |
+| Rescues logged 80 % | 0.224 (0.234) | passed (passed) | 19.6 (20.3) | 0.4 (0.5) | 0.48 (0.48) | 0.49 (0.49) | 151 (154) | 69.0 (68.6) |
+| Hold corrections (70 % of people, 0.5 mg/dL/min, 120 min after a meal) | 0.203 (0.214) | passed (passed) | 19.8 (20.0) | 0.3 (0.4) | 0.51 (0.51) | 0.49 (0.49) | 144 (147) | 68.2 (68.1) |
+| Hold firmly (90 %, 0.3, 150 min) | 0.213 (0.208) | passed (passed) | 18.2 (20.0) | 0.3 (0.4) | 0.55 (0.54) | 0.49 (0.49) | 144 (146) | 67.9 (67.5) |
+| Log both more, hold | 0.203 (0.253) | not passed | 34.6 (23.2) | 0.5 (0.7) | 0.22 (0.21) | 0.62 (0.62) | 194 (194) | 68.2 (68.1) |
+| Log both more, hold firmly | 0.205 (0.234) | not passed | 34.4 (27.3) | 0.5 (0.7) | 0.24 (0.22) | 0.62 (0.62) | 194 (194) | 67.9 (67.5) |
+
+Seed 20261201, seed 20261205 in brackets. Time below 70 stays at 2.2 to 2.4 % in every setting (real 2.3), and the
+recovery from a low does not change (30 minutes on 68.5 to 68.9 mg/dL, real 78; the highest within two hours 140 to
+141, real 140).
+
+**Reading.**
+
+- **More logging raises the logged-only drop per unit, as section 5 predicted:** fewer windows hold unlogged
+  carbohydrate (22 % instead of 49 %), and the drop rises from 20 to 23 to 35 mg/dL per unit, though it is noisy
+  between seeds because fewer people keep three windows. It costs everything else that reads the log: logged
+  carbohydrate reaches 172 to 194 g a day against a real 119 (the gate's band ends at 185), and the share of rises with
+  carbohydrate logged moves from 49 % to 62 %, further from the real 31 %. The real records do not show a population
+  that logs more than the simulated one, so the logging rate is not what makes the simulated corrections weak. What
+  differs is when unlogged carbohydrate falls: in the simulator it falls inside correction windows, because a missed
+  bolus makes the high that is corrected; in real records, whatever is unlogged evidently falls there less often.
+- **Holding corrections works on its own target and nothing else:** the rise before a fair correction falls from 0.4
+  to 0.5 to 0.3 to 0.4 mg/dL a minute (real 0.2), the score improves by 0.016 to 0.023 on both seeds, about the
+  difference between the two seeds themselves, and the drop per unit does not move (18 to 20). Time in range falls by
+  about one point.
+
+**Verdict: keep grid 7; both behaviours stay off by default** (rule of this task: change grid 7 only for a setting
+clearly closer on the combined score on both seeds). Holding corrections is closer on both seeds but by about the seed
+spread, and it does not touch the drop per unit it was meant to; more logging fails the gate. The settings stay in
+`simulation.yaml` at grid 7's values. The logged-only drop per unit (20 against 38) is therefore still open; the next
+place to look is the coupling between a missed bolus and an unlogged meal, which the generator draws independently.
+
 ## Supplement: the second seed of the first measurement
 
 Seed 20261205 draws a different 1,000 people and repeats every direction above. Original, insulin types, rescue
@@ -449,7 +516,8 @@ The full outputs, with every gate row and every aimed statistic, are beside this
 `ADDITIONS_s20261201.json` and `ADDITIONS_s20261205.json` (sections 1 to 3; written before the fair correction
 statistic existed), `ADDITIONS_GRID7_s20261201.json` (the grid) and `ADDITIONS_RECALIBRATED_s20261201.json` and
 `ADDITIONS_RECALIBRATED_s20261205.json` (section 4), and `ADDITIONS_ACTION_GRID_s20261201.json` and
-`ADDITIONS_ACTION_s20261201.json` / `ADDITIONS_ACTION_s20261205.json` (section 5). They were written by:
+`ADDITIONS_ACTION_s20261201.json` / `ADDITIONS_ACTION_s20261205.json` (section 5), and
+`ADDITIONS_GRID8_s20261201.json` / `ADDITIONS_GRID8_s20261205.json` (section 6). They were written by:
 
 ```bash
 uv run python -m synthetic.gpu.additions --arms variants --units --people 1000 --days 14 --seed 20261201 \
@@ -458,6 +526,7 @@ uv run python -m synthetic.gpu.additions --arms grid:GRID7 ...
 uv run python -m synthetic.gpu.additions --arms final:GRID7:prebolus_rescue_notice_meals ...
 uv run python -m synthetic.gpu.additions --arms action:1.5,2.0:2.0:0.0:1.0 ...      # and :0.5
 uv run python -m synthetic.gpu.additions --arms action_final:1.5:0.0:2.0:0.5 ...
+uv run python -m synthetic.gpu.additions --arms behaviour:GRID8 ...
 ```
 
 Grid and final arms are built on grid 6 (`GRID6_SETTING` in `synthetic.gpu.calibrate`) and name both additions, so

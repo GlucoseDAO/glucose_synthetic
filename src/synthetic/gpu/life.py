@@ -150,7 +150,12 @@ class Life:
     insulin_action: bool = False
     action_sensitivity: tuple = (1.0, 0.0)   # median multiplier, log-scale SD per person
     action_speed: tuple = (1.0, 0.0)
-    action_meal_doses: float = 1.0   # 1: meal doses scaled fully by the template's over the body's correction factor
+    action_meal_doses: float = 1.0
+    # Behaviour fitted on the correction statistic (docs/synthetic/ADDITIONS.md, section 6); the defaults keep grid 7.
+    rescue_log_share: float = 0.5      # chance a rescue is logged
+    correction_wait_share: float = 0.0  # people who hold a correction while glucose still rises or soon after a meal
+    correction_wait_slope: float = 0.5  # mg/dL a minute over the last 15 minutes above which they hold it
+    correction_after_meal_min: float = 0.0  # minutes after eating 10 g or more within which they hold it   # 1: meal doses scaled fully by the template's over the body's correction factor
 
     @classmethod
     def load(cls, path: Path | None = None, **overrides) -> "Life":
@@ -193,6 +198,7 @@ class Extra:
     insulin_type: str = "template"   # "template" is the original model's insulin (insulin_types off)
     params: np.ndarray = None        # the body with its insulin type's absorption rates (None: the plan's own)
     tau: float = 0.0                 # minutes of absorption delay
+    waits: bool = False              # holds corrections while glucose rises or soon after a meal
     base_params: np.ndarray = None   # the body before its insulin action was scaled (None: no scaling)
     action: tuple = (1.0, 1.0)       # insulin sensitivity and speed multipliers
 
@@ -296,7 +302,8 @@ def plan_life(p: BT.Plan, tuning, life: Life, days: int, seed: int) -> Extra:
         action = IN.draw_action(np.random.default_rng([p.sim_seed, 59]), life.action_sensitivity, life.action_speed)
         base = body if body is not None else p.params
         body = IN.apply_action(base, *action)
-    return Extra(insulin_type=kind, params=body, tau=tau, base_params=base, action=action, meals=meals, logged=logged, notice=_u(rng, life.low_notice), asleep=asleep, prebed=prebed, gap=float(life.correction_gap_min[mode]), wake_low=_u(rng, life.wake_on_low[mode]), wake_high=_u(rng, life.wake_on_high),
+    waits = bool(np.random.default_rng([p.sim_seed, 61]).random() < life.correction_wait_share)
+    return Extra(waits=waits, insulin_type=kind, params=body, tau=tau, base_params=base, action=action, meals=meals, logged=logged, notice=_u(rng, life.low_notice), asleep=asleep, prebed=prebed, gap=float(life.correction_gap_min[mode]), wake_low=_u(rng, life.wake_on_low[mode]), wake_high=_u(rng, life.wake_on_high),
                  mode=mode, la=la, boluses=bol, site_eff=site_eff, site_start=site_start, loop_on=loop_on,
                  checks_p=checks / (DAY / STEP), stack=_u(rng, life.stack[mode]), pen=pen,
                  rescue_g=float(np.clip(_u(rng, life.rescue_g_per_kg) * float(p.params[0]), 8.0, 35.0)), u=rng.random((T // STEP, 6)))
@@ -383,6 +390,7 @@ class LifeBatch(BT.Batch):
         super().__init__(plans, tuning, days, device, dtype, substeps, compile)
         t = lambda a: torch.as_tensor(np.stack(a), dtype=dtype, device=device)  # noqa: E731
         self.life = life
+        self.extras_ = extras
         tau = taus(extras)
         if tau is not None or life.rescue_gut or any(x.params is not None for x in extras):
             # The bodies with their insulin types, scaled insulin action and the rescue gut; the plan's own otherwise.
@@ -423,6 +431,8 @@ class LifeBatch(BT.Batch):
         hlen = 1
         never = torch.full((B,), -10_000, device=dev)
         last_corr, last_res, last_auto = never.clone(), never.clone(), never.clone()
+        last_meal = never.clone()
+        waits = torch.as_tensor([x.waits for x in self.extras_], device=dev)
         iob = torch.zeros(B, dtype=dt, device=dev)
         eaten = torch.zeros(B, dtype=dt, device=dev)          # carbs eaten in about the last 20 minutes
         eat_decay = math.exp(-STEP / 20.0)
@@ -476,6 +486,11 @@ class LifeBatch(BT.Batch):
                 # subtract the insulin still acting, since what they gave plainly is not enough.
                 gap = torch.where((cgm > 300) & (slope >= 0), torch.full_like(self.gap, 60.0), self.gap)
                 corr = looks & want & (minute - last_corr > gap)
+                if life.correction_wait_share > 0:
+                    # Some people hold a correction while glucose still rises or soon after a meal, unless above 300.
+                    hold = waits & (cgm <= 300) & ((slope > life.correction_wait_slope)
+                                                   | (minute - last_meal < life.correction_after_meal_min))
+                    corr = corr & ~hold
                 ignore = torch.where(cgm > 350, torch.ones_like(self.stack), self.stack)
                 dose = torch.clamp(self.bias * self.dose * (cgm - self.ctarget) / self.cf - (1 - ignore) * iob, min=0.0)
                 dose = torch.where(self.prebed[:, step], dose * life.prebed_factor, dose)
@@ -506,7 +521,7 @@ class LifeBatch(BT.Batch):
                 grams = self.rescue_g * (life.rescue_overtreat[0] + (life.rescue_overtreat[1] - life.rescue_overtreat[0]) * u[:, 2])
                 (self.rescue if self.rescue is not None else self.meals)[:, minute] += torch.where(res, grams, zero)
                 res_out[:, step] += torch.where(res, grams, zero)
-                self.logged[:, minute] += torch.where(res & (u[:, 3] < 0.5), grams, zero)
+                self.logged[:, minute] += torch.where(res & (u[:, 3] < life.rescue_log_share), grams, zero)
                 last_res = torch.where(res, minute, last_res)
                 cgm_out[:, step] = cgm
             mult, bout, la, eff, starts = (c[:, minute % DAY] for c in chunk)
@@ -527,6 +542,7 @@ class LifeBatch(BT.Batch):
             bol_out[:, step] += torch.where(pump, bolus * eff, bolus)
             carb_out[:, step] += eat
             eaten = eaten + eat
+            last_meal = torch.where(self.meals[:, minute] >= 10.0, minute, last_meal)
             if minute % STEP == STEP - 1:
                 eaten = eaten * eat_decay
             log_out[:, step] += self.logged[:, minute]

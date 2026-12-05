@@ -129,6 +129,23 @@ GRID7 = {
     "prebolus_rescue_notice_bias_count": {**PREBOLUS7, **RESCUE7, **NOTICE7, **BIAS7,
                                           "generator": {**EARLY7, "carb_count_sigma": [0.15, 0.50]}},
 }
+# Round 8 (6 December), run by synthetic.gpu.additions --arms behaviour:GRID8 on grid 7 with the rescue gut: how much
+# of what people eat they log (meals, the generator's log_prob, and rescues) and whether they hold a correction while
+# glucose still rises or soon after a meal. Scored as grid 7, plus the rise before a fair correction and the share of
+# meal-like rises with carbohydrate logged.
+WAIT8 = {"correction_wait_share": 0.7, "correction_wait_slope": 0.5, "correction_after_meal_min": 120.0}
+WAIT8_FIRM = {"correction_wait_share": 0.9, "correction_wait_slope": 0.3, "correction_after_meal_min": 150.0}
+LOG8 = {"generator": {"log_prob": [0.85, 1.0]}, "rescue_log_share": 0.8}
+GRID8 = {
+    "grid7": {},
+    "log_meals_0.7_1.0": {"generator": {"log_prob": [0.7, 1.0]}},
+    "log_meals_0.85_1.0": {"generator": {"log_prob": [0.85, 1.0]}},
+    "log_rescues_0.8": {"rescue_log_share": 0.8},
+    "wait": WAIT8,
+    "wait_firm": WAIT8_FIRM,
+    "log_both_wait": {**LOG8, **WAIT8},
+    "log_both_wait_firm": {**LOG8, **WAIT8_FIRM},
+}
 # MetaboNet's training people with a week or more of sensor data, medians by delivery mode, computed 2026-12-02.
 METABONET = {"loop": {"mean": 151, "tbr70": 0.023, "tbr54": 0.0036, "tar250": 0.055, "low_episodes_per_week": 6.4,
                       "high250_episodes_per_week": 7.5, "low_then_250_per_week": 0.9},

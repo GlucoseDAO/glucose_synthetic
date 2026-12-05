@@ -117,6 +117,26 @@ def bound_blocks(g, days=14):
     return out
 
 
+def rises(g, carbs):
+    """[1 if carbohydrate was logged from 45 minutes before to 15 after, else 0] for each meal-like rise: glucose up 40
+    mg/dL or more within an hour from a local low of 80 or more, rises at least two hours apart. A record that logs
+    no carbohydrate at all is left out. The share with carbohydrate logged bounds how often meals go unlogged."""
+    g = np.asarray(g, dtype=float)
+    carbs = np.nan_to_num(np.asarray(carbs, dtype=float))
+    if carbs.sum() <= 0 or len(g) < 40:
+        return []
+    with np.errstate(invalid="ignore"):
+        cand = np.flatnonzero((g[12:] - g[:-12] >= 40) & (g[:-12] >= 80))
+    out, nxt = [], -1
+    for i in cand:
+        if i < nxt or i < 3 or i + 4 > len(g):
+            continue
+        if g[i] <= np.nanmin(g[i - 3: i + 4]):
+            out.append((float(carbs[max(i - 9, 0): i + 4].sum() > 0),))
+            nxt = i + 24
+    return out
+
+
 CORRECTION = ("half_drop_min", "nadir_min", "drop_per_unit", "rise_before")
 LOW = ("back_to_70_min", "back_to_80_min", "glucose_30_min", "glucose_60_min", "highest_2h")
 
@@ -157,6 +177,8 @@ def aimed(series) -> dict:
         # simulator only: the fair corrections with every carbohydrate eaten counted, logged or not
         res["correction_fair_eaten"] = summarise_events(
             [correction_response(s[0], s[1], s[5], s[3]) for s in fair], CORRECTION)
+    rise = [e for s in series for e in rises(s[0], s[2])]
+    res["rises"] = {"events": len(rise), "share_with_logged_carbs": round(float(np.mean(rise)), 4) if rise else None}
     blocks = [b for s in series for b in bound_blocks(s[0])]
     res["bound"] = {"blocks": len(blocks), "share_touching_40_or_400": round(float(np.mean(blocks)), 4) if blocks else None}
     return res
@@ -334,6 +356,7 @@ def simulate(plans, life, days, seed, workers, generator=None, device="cuda"):
 # Targets of the recalibration: the gate's medians, the fair correction, recovery from a low, and the bound.
 GATE_TARGETS = ("tir_70_180", "tbr_70", "tbr_54", "tar_250", "meal_rise")
 AIMED_TARGETS = (("correction_fair", "drop_per_unit"), ("correction_fair", "half_drop_min"),
+                 ("correction_fair", "rise_before"),
                  ("low", "glucose_30_min"), ("low", "glucose_60_min"))
 
 
@@ -341,7 +364,8 @@ def targets(rows, aim) -> dict:
     """The values scored against the real records, from gate rows (``key`` either side) and aimed statistics."""
     out = {m: r for r in rows for m in [r["metric"]] if m in GATE_TARGETS}
     return out, {f"{a}.{b}": aim[a][b]["median_of_people"] for a, b in AIMED_TARGETS} | {
-        "bound": aim["bound"]["share_touching_40_or_400"]}
+        "bound": aim["bound"]["share_touching_40_or_400"],
+        "rises": (aim.get("rises") or {}).get("share_with_logged_carbs")}
 
 
 def distance(sim_rows, sim_aim, real_aim) -> tuple[float, dict]:
@@ -366,6 +390,12 @@ def arms_of(spec: str) -> dict:
     of grid 6. Every arm names both additions, so it does not depend on today's defaults."""
     if spec == "variants":
         return {k: (v, None) for k, v in VARIANTS.items()}
+    if spec.startswith("behaviour:"):
+        # behaviour:GRIDNAME -- a grid of synthetic.gpu.calibrate on today's defaults (rescue gut on, nothing else)
+        from synthetic.gpu import calibrate as CAL
+        grid = getattr(CAL, spec.split(":")[1])
+        return {k: ({**OFF, "rescue_gut": True, **{a: b for a, b in v.items() if a != "generator"}}, v.get("generator"))
+                for k, v in grid.items()}
     if spec.startswith("action:"):
         # action:S1,S2:R1,R2[:SD[:MEAL]] -- insulin action scaled on today's defaults, no other addition
         _, ss, rs, *rest = spec.split(":")

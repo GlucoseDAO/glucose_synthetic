@@ -88,3 +88,8 @@ behaviour:
   action_sensitivity: [1.5, 0.0]    # median multiplier of Vmx and kp3, and its log-scale SD across people
   action_speed: [2.0, 0.0]          # median multiplier of p2u and ki, and its log-scale SD across people
   action_meal_doses: 0.5            # power of (template / body correction factor) on meal doses; 0 keeps them
+  # logging and correction timing (ADDITIONS.md section 6)
+  rescue_log_share: 0.5             # chance a rescue is logged
+  correction_wait_share: 0.0        # people who hold a correction while glucose rises or soon after a meal
+  correction_wait_slope: 0.5        # mg/dL a minute over the last 15 minutes above which they hold it
+  correction_after_meal_min: 0.0    # minutes after eating 10 g or more within which they hold it
