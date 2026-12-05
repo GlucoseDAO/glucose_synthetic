@@ -23,6 +23,8 @@ not the later yearly generator audit or every downstream response test.
 
 The [GPU simulator](GPU_SIMULATOR.md) (`synthetic.gpu`) runs the generator's people on the GPU, with imperfect
 behaviour by delivery mode, a YAML configuration and realism checks against MetaboNet and Livia's records.
+Every addition to the original UVA/Padova model, with the measures for and against it, is in
+[ADDITIONS.md](ADDITIONS.md).
 
 ## Historical smoke test W41
 
