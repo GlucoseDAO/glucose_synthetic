@@ -52,7 +52,9 @@ person unless it says per event.
 without automation. The loop aims at 120 to 160 mg/dL and may give at most 1.5 times the person's basal. Children,
 adolescents and adults are 15, 20 and 65 % of templates, and portions scale with body weight to the power 0.75.
 
-**Meals and dosing.** Each person eats 75 to 110 % of the planned meals, with meal size varying 30 % from day to day,
+**Meals and dosing.** Each person eats 70 to 100 % of the planned meals (grid 7 of 5 December, see
+[ADDITIONS.md](ADDITIONS.md); 75 to 110 % before), plans each meal bolus from 20 minutes before to 10 minutes after
+the meal, with meal size varying 30 % from day to day,
 misses 10 to 40 % of meal boluses and miscounts carbohydrate by 20 to 60 %. They dose every bolus and correction 1.0
 to 1.6 times what their settings say, because people dose to come down rather than to sit high. This is the setting
 of calibration grid 6 (`synthetic.gpu.calibrate`, 3 December), the one that matched MetaboNet's medians by mode on both
@@ -60,23 +62,26 @@ sides: time below 70 at 2.2, 2.9 and 3.2 % on a loop, a pump and injections, aga
 at 4.8, 6.5 and 9.5 %, against 5.5, 8.3 and 9.5 %; and the sensor at 40 or 400 at Livia's own rates on a loop and a
 pump (0.06 and 0.13 %, 0.12 and 0.12 %, against her 0.07 and 0.12 %), about twice them on injections. Smaller meals
 left the highs at half the real rate, and larger, more varied ones made the extremes three to five times too
-common. Their carb ratio and correction factor carry a 20 % error against what their body
+common. Grid 7 (5 December), scored on the whole-population realism gate against MetaboNet's fit people, then made
+the meals smaller, the meal boluses earlier, the rescues smaller and lows noticed sooner: with the rescue gut on,
+it passes the gate on two seeds where grid 6 did not (the rise after a meal had been 64 mg/dL against a real
+90th percentile of 63). Their carb ratio and correction factor carry a 20 % error against what their body
 needs. Off a loop they correct towards 90 to 130 mg/dL; on a loop towards the loop's target.
 
-**Mistakes everybody makes.** Up to 35 % of meal boluses are 15 to 60 minutes late. People check 8 to 20 times a day
+**Mistakes everybody makes.** Up to 20 % of meal boluses are 15 to 60 minutes late. People check 8 to 20 times a day
 on a loop, 6 to 16 on a pump and 3 to 10 on injections, and correct only when they look; above 250 they correct 85 %
 of the time, above 300 always, and corrections come at least 90 minutes apart (120 on injections) unless glucose is
 over 300 and not falling. They ignore part of the insulin still acting when they correct: up to 20 % on a loop, 30 %
 on a pump, 20 to 60 % on injections, and all of it above 350. Corrections in the two hours before bed are halved.
 
-**Lows.** An awake person notices a reading between 55 and 70 with a chance of 15 to 50 % in each 5-minute step, and
-always below 55. They eat 0.2 to 0.45 g of carbohydrate per kilogram (8 to 35 g), times 0.8 to 1.5 on each occasion,
+**Lows.** An awake person notices a reading between 55 and 70 with a chance of 30 to 80 % in each 5-minute step, and
+always below 55. They eat 0.15 to 0.35 g of carbohydrate per kilogram (8 to 35 g), times 0.7 to 1.2 on each occasion,
 which is where the rebounds come from. They take more only once glucose stops rising, and not in the 20 minutes after
 eating 20 g or more.
 
 **Injections.** The long-acting dose is taken at 19 to 23 h, split morning and evening by a quarter of people,
 titrated with a 15 % error, absorbed with a 20 % day-to-day variation, forgotten on 1 to 6 % of days and 1 to 5 hours
-late on 5 to 25 %. Pens dose in half or whole units. Meal shots come 20 minutes before to 45 minutes after eating and
+late on 5 to 25 %. Pens dose in half or whole units. Meal shots come 30 minutes before to 15 minutes after eating and
 are missed 3 to 15 % more often than on a pump.
 
 **Pumps and loops.** An infusion site fails 0.01 to 0.06 times a day, delivering 20 to 60 % of its insulin for 4 to
@@ -96,8 +101,9 @@ by 8 mg/dL, basal by 10 %), and people modelled as cycling get a 28-day cycle.
 (`synthetic.gpu.insulin`): Fiasp for 15 % of loop users, regular human insulin for 4 % of pump users and 7.5 % of
 people who inject, ultra-rapid lispro for nobody, and the standard analogue for everyone else, the shares MetaboNet
 records by delivery mode. `rescue_gut` sends the carbohydrate eaten for a low through a fast gut of its own (the
-glucose-drink fit of Dalla Man 2006, emptying thresholds fixed in grams) instead of the meal's. With both off the
-simulator is the original model.
+glucose-drink fit of Dalla Man 2006, emptying thresholds fixed in grams) instead of the meal's. After the
+recalibration of 5 December the rescue gut is on by default and insulin types are off; with both off the simulator
+is the original model.
 
 **Illness, as it stands and as it changes next.** An illness is an occasion lasting 5 to 9 days, about 3 a year,
 which is about 20 sick days a year (most colds last a week; people report only the severe part).
@@ -162,6 +168,10 @@ The tests run on the CPU: `uv run pytest tests/test_gpu_simulator.py`.
   time below 70 at 2.2, 2.9 and 3.2 % (MetaboNet 2.3, 3.3, 3.8) and above 250 at 4.8, 6.5 and 9.5 % (5.5, 8.3, 9.5). The
   sensor sits at 40 or 400 at Livia's own rates on a loop and a pump, and about twice them on injections.
 - The population generator writes the counterfactual training data with this behaviour.
+- Grid 7 (5 December) recalibrated the meals, bolus timing and the treatment of lows with the rescue gut on; that
+  setting passes the whole-population realism gate on two seeds ([ADDITIONS.md](ADDITIONS.md)). An isolated
+  correction still lowers glucose about half as much per unit as in MetaboNet (19 against 38 mg/dL in three hours),
+  and no behaviour setting moves it.
 - Still to come: eating styles and body clocks (three meals, grazers, irregular eaters, early and late risers), a
   graded illness with stomach bugs and sick-day behaviour, and stage 2.
 

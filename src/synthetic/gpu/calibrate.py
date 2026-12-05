@@ -100,6 +100,35 @@ GRID6 = {
                                                            "carb_count_sigma": [0.20, 0.60], "meal_scale": [0.8, 1.2],
                                                            "meal_size_sigma": 0.3}},
 }
+# Round 7 (5 December), run by synthetic.gpu.additions with insulin types and the rescue gut on, and scored there
+# against MetaboNet's fit people on time in range, below 70 and 54, above 250, the rise after a meal, the fair
+# correction (pump and injections, constant basal), recovery from a low and the share touching 40 or 400. The slower
+# standard insulin raised the rise after a meal and the highs, and the fast rescue gut the rebound after a low, so this
+# grid tries earlier meal boluses, firmer dosing, smaller rescues, faster noticing of a low and smaller meals.
+# Grid 6, the default until 5 December, as overrides of today's defaults, so grids 7 and later stay reproducible.
+GRID6_SETTING = {"mdi_timing": (-20, 45), "late_bolus_share": (0.0, 0.35), "low_notice": (0.15, 0.5),
+                 "rescue_g_per_kg": (0.2, 0.45), "rescue_overtreat": (0.8, 1.5), "rescue_gut": False,
+                 "insulin_types": False,
+                 "generator": {"meal_scale": [0.75, 1.1], "bolus_delay_minutes": [-10.0, 20.0]}}
+PREBOLUS7 = {"mdi_timing": (-30, 15), "late_bolus_share": (0.0, 0.2)}
+RESCUE7 = {"rescue_g_per_kg": (0.15, 0.35), "rescue_overtreat": (0.7, 1.2)}
+NOTICE7 = {"low_notice": (0.3, 0.8)}
+BIAS7 = {"dose_bias": (1.1, 1.7)}
+EARLY7 = {"bolus_delay_minutes": [-20.0, 10.0]}
+GRID7 = {
+    "grid6": {},
+    "prebolus": {**PREBOLUS7, "generator": EARLY7},
+    "bias_1.1_1.7": BIAS7,
+    "prebolus_bias": {**PREBOLUS7, **BIAS7, "generator": EARLY7},
+    "rescue_small": RESCUE7,
+    "notice_fast": NOTICE7,
+    "prebolus_rescue_notice": {**PREBOLUS7, **RESCUE7, **NOTICE7, "generator": EARLY7},
+    "prebolus_rescue_notice_bias": {**PREBOLUS7, **RESCUE7, **NOTICE7, **BIAS7, "generator": EARLY7},
+    "prebolus_rescue_notice_meals": {**PREBOLUS7, **RESCUE7, **NOTICE7,
+                                     "generator": {**EARLY7, "meal_scale": [0.7, 1.0]}},
+    "prebolus_rescue_notice_bias_count": {**PREBOLUS7, **RESCUE7, **NOTICE7, **BIAS7,
+                                          "generator": {**EARLY7, "carb_count_sigma": [0.15, 0.50]}},
+}
 # MetaboNet's training people with a week or more of sensor data, medians by delivery mode, computed 2026-12-02.
 METABONET = {"loop": {"mean": 151, "tbr70": 0.023, "tbr54": 0.0036, "tar250": 0.055, "low_episodes_per_week": 6.4,
                       "high250_episodes_per_week": 7.5, "low_then_250_per_week": 0.9},

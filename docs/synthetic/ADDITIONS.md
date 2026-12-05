@@ -6,7 +6,19 @@ the paper. This file is that ledger: one section per addition, with the mechanis
 and without it, a statistic aimed at what it changes, and a verdict.
 
 The verdicts use three words: **keep** (on by default), **keep off by default** (the code stays and the setting is
-off, because the measures do not yet support switching it on) and **reject** (removed).
+off, because the measures do not yet support switching it on) and **reject** (removed). An addition is switched on
+only when, with the behaviour calibrated for it, it is at least as close to the real records as the original model
+with the same calibration, both on the realism gate and on its own aimed statistic.
+
+**Where they stand (5 December 2026).**
+
+| Addition | Default | Why |
+|---|---|---|
+| Rescue gut | on | After recalibration (grid 7) it is closer to MetaboNet than the original on both seeds, and its rebound after a low matches the real one. |
+| Insulin types | off | Right per dose, but with the same calibration it is further from MetaboNet than the original, and corrections act more slowly than they already did. |
+
+Sections 1 to 3 are the first measurement, at the calibration then in force (grid 6). Section 4 is the
+recalibration and the measurement that sets the defaults above.
 
 ## How the measures are taken
 
@@ -28,10 +40,10 @@ switching it changes no other draw. The population is 1,000 people over 14 days,
 - **Unit checks** run single doses through the full model on all 30 template bodies (`units()` in the same script)
   and through the evidence fit's one-compartment plasma in `tests/test_gpu_additions.py`.
 
-The baseline itself does not pass the gate at this size: the median rise after a logged meal is 63.7 mg/dL against
+At the grid-6 calibration the baseline itself did not pass the gate at this size: the median rise after a logged meal is 63.7 mg/dL against
 a real 90th percentile of 63.0. REALISM_v4 passed at 200 people from the CPU generator, so this is a property of
-the calibrated GPU population rather than of either addition, and every variant below is read against the baseline
-as well as against the band. A noise-free glucose outside 40 to 400 mg/dL flags a person for redrawing
+the calibrated GPU population rather than of either addition, and every variant in sections 1 to 3 is read against
+the baseline as well as against the band. The grid-7 calibration of section 4 passes it. A noise-free glucose outside 40 to 400 mg/dL flags a person for redrawing
 (`out_of_bounds`); 462 of the 1,000 baseline people touch that bound at least once in 14 days.
 
 ## 1. Insulin types and an absorption delay
@@ -144,9 +156,10 @@ was calibrated on the template insulin (`synthetic.gpu.calibrate`, grid 6): a pe
 under-dosed for a slower one. The real correction statistic is also not clean: on a loop the pump changes the basal
 during the three hours, and a carbohydrate not logged passes as none.
 
-**Verdict: keep off by default.** The pharmacokinetics are right per dose and the code stays, behind
-`insulin_types`. It should be switched on only after the behaviour is recalibrated with it on, and the recalibrated
-population is measured here again.
+**Verdict: keep off by default** (rule at the top of this file, read in section 4). The pharmacokinetics are right
+per dose and the code stays, behind `insulin_types`. After the behaviour was recalibrated with it on (section 4) it is
+still further from MetaboNet than the original with the same calibration, on two seeds, and corrections stay slower
+(half the drop at 120 minutes against 107.5 to 110, and 82.5 in real records on a pump or injections).
 
 ## 2. A fast gut for rescue carbohydrates
 
@@ -193,10 +206,13 @@ set by when the simulated person notices and treats a low and by the sensor, not
 close it. With the fast gut people also eat 6 to 7 g more rescue carbohydrate a day; why is not established (a likely reason
 is that the reading still shows the low at the 15-minute recheck, so a second rescue is taken).
 
-**Verdict: keep off by default.** The gut itself matches the measured dose-dependence of gastric emptying, but on
-MetaboNet it trades a better 60-minute reading for a worse rebound and a larger meal-rise, and it does not touch the
-slow first half hour. It should be revisited together with the behaviour of treating a low (how soon a person
-notices, how much they eat, when they recheck), which the slow first half hour points to.
+**Verdict: keep, on by default since the recalibration of section 4** (rule at the top of this file). At the grid-6
+calibration it traded a better 60-minute reading for a worse rebound and a larger meal-rise. That rebound came from the
+rescue behaviour as much as from the gut: people ate 0.2 to 0.45 g/kg, times up to 1.5. With rescues of 0.15 to
+0.35 g/kg, times 0.7 to 1.2, and lows noticed sooner (grid 7), the rescue gut puts the highest reading within two
+hours of a low at 141 mg/dL against a real 140, where the original with the same calibration reaches only 118, and
+the whole population is closer to MetaboNet than the original on both seeds. The first half hour still lags the real
+one by about 10 mg/dL.
 
 ## 3. Both together
 
@@ -215,9 +231,106 @@ Seed 20261201, simulated medians:
 | People outside 40 to 400 mg/dL | | 462 | 614 |
 
 The two effects add up and do not cancel: together they push the rise after a meal 12.6 mg/dL further out of the
-band and double time below 54. **Verdict: keep both off by default**, as above.
+band and double time below 54. Section 4 repeats this after recalibration: together they are further from MetaboNet
+than the original with the same calibration, because of the insulin types.
 
-## Supplement: the second seed
+## 4. Recalibration with the additions on (5 December 2026)
+
+Both additions moved the population away from the real records at the calibration they were measured with (grid 6),
+which had been fitted on the original model. So the behaviour was recalibrated with them on, the correction statistic
+was first made fair, and the with-and-without comparison was repeated.
+
+**A fair correction statistic.** On a loop the pump changes the basal during the three hours after a correction, so
+real loop corrections do not measure the bolus alone. The fair statistic takes every MetaboNet `fit` person on a pump
+without automation or on injections (`insulin_delivery_modality` SAP or MDI: 188 people, 135 with three events or
+more), and only windows whose basal stays within 0.05 U/h from two hours before to three hours after, with the other
+conditions as before. A steady subset also asks that glucose moved less than 0.5 mg/dL a minute over the 30 minutes
+before, which excludes corrections given into a rise. The simulator is read the same way on its pump and injection
+users. Medians over people:
+
+| Real records | Drop per unit, mg/dL | Minutes to half the drop | Rise before, mg/dL a minute |
+|---|---|---|---|
+| Pump and injections, constant basal | 38.1 | 82.5 | 0.2 |
+| The same, steady glucose before | 36.8 | 82.5 | |
+| Loop users | 48.9 | 75 | 0.6 |
+
+The fair figure is still twice the simulator's, and **no setting of the recalibration moves it**: across the ten
+settings of grid 7 and every arm below, the simulated fair drop is 13.5 to 22 mg/dL per unit and half the drop takes
+107.5 to 120 minutes. It is not behaviour that weakens the simulated corrections. Simulated people correct into glucose
+rising 0.3 to 0.6 mg/dL a minute, close to the real 0.2, and in the steady subset the simulated drop is no larger
+(13.4 to 20.7 against a real 36.8). The bodies' own correction factor, measured by titration over four to six hours at
+raised glucose (`life.titrate`), is a median 28 to 31 mg/dL per unit. So a unit of insulin lowers glucose in the
+template bodies by about half what it does in MetaboNet's people within three hours, and more slowly, with the
+template insulin as with the standard type. That points at the template physiology (insulin sensitivity and the speed
+of insulin action in the UVA/Padova adults, adolescents and children) rather than at behaviour or absorption, and it
+is a candidate for its own addition.
+
+**The calibration grid** (`GRID7` in `synthetic.gpu.calibrate`, run by `synthetic.gpu.additions --arms grid:GRID7`
+with both additions on, 1,000 people over 14 days, seed 20261201). Each setting is scored by the mean absolute log
+ratio of the simulated to the real median over ten targets: time in range, below 70 and 54, above 250, the rise after a
+meal, the fair drop per unit and minutes to half the drop, the reading 30 and 60 minutes after a low, and the share of
+14-day stretches in which the sensor reads 40 or 400 (64 % of real ones). 0.1 is about 10 % off on average.
+
+| Setting | Score | Time in range % | Below 70 % | Rise after a meal | Highest 2 h after a low | Gate |
+|---|---|---|---|---|---|---|
+| Grid 6 (as before) | 0.370 | 61.4 | 3.62 | 76.3 | 156.3 | not passed |
+| Earlier meal boluses | 0.312 | 62.7 | 3.27 | 67.4 | 157.8 | not passed |
+| Firmer dosing (bias 1.1 to 1.7) | 0.403 | 61.4 | 4.29 | 76.0 | 157.5 | not passed |
+| Earlier boluses, firmer dosing | 0.344 | 63.2 | 3.75 | 68.2 | 159.9 | not passed |
+| Smaller rescues | 0.385 | 63.4 | 3.99 | 70.9 | 134.3 | not passed |
+| Lows noticed sooner | 0.348 | 61.5 | 3.41 | 76.1 | 164.0 | not passed |
+| Earlier boluses, smaller rescues, sooner noticing | 0.276 | 65.3 | 3.17 | 63.9 | 138.7 | not passed |
+| The same, firmer dosing | 0.318 | 65.6 | 3.75 | 64.1 | 139.4 | not passed |
+| **The same, smaller meals (chosen)** | **0.234** | 66.2 | 2.90 | 60.6 | 138.9 | passed |
+| The same, firmer dosing, smaller counting error | 0.283 | 66.1 | 3.57 | 63.6 | 139.7 | not passed |
+
+The chosen setting, now the default in `simulation.yaml`: meals 70 to 100 % of the plan (was 75 to 110 %), meal
+boluses planned 20 minutes before to 10 minutes after the meal (was 10 before to 20 after), injection meal shots 30
+minutes before to 15 after (was 20 before to 45 after), up to 20 % of meal boluses late (was 35 %), rescues of 0.15 to
+0.35 g/kg (was 0.2 to 0.45) times 0.7 to 1.2 (was 0.8 to 1.5), and a low between 55 and 70 noticed with a chance of
+30 to 80 % each five minutes (was 15 to 50 %).
+
+**With and without, after recalibration.** The original model with the old calibration, the original with the new
+one, each addition with the new one, and both. Seed 20261201; seed 20261205 in brackets.
+
+| Measure | Real | Original, grid 6 | Original, grid 7 | Insulin types, grid 7 | Rescue gut, grid 7 | Both, grid 7 |
+|---|---|---|---|---|---|---|
+| Score (lower is closer) | | 0.228 (0.242) | 0.204 (0.210) | 0.212 (0.219) | **0.176 (0.171)** | 0.235 (0.220) |
+| Realism gate | | not passed (not passed) | passed (passed) | passed (passed) | passed (passed) | passed (passed) |
+| Time in range, % | 69.7 | 65.4 (64.9) | 69.4 (69.0) | 66.7 (66.7) | 69.0 (68.6) | 66.2 (66.6) |
+| Below 70, % | 2.3 | 2.85 (2.88) | 2.18 (2.23) | 2.80 (3.03) | 2.27 (2.38) | 2.90 (2.98) |
+| Below 54, % | 0.4 | 0.45 (0.47) | 0.27 (0.27) | 0.42 (0.45) | 0.32 (0.37) | 0.50 (0.50) |
+| Above 250, % | 5.7 | 7.2 (6.9) | 5.1 (4.7) | 6.0 (5.7) | 5.2 (4.9) | 6.1 (5.8) |
+| Rise after a meal, mg/dL | 45.0 | 63.7 (64.7) | 49.8 (49.3) | 56.6 (57.1) | 52.9 (52.2) | 60.6 (60.1) |
+| Fair correction, drop per unit | 38.1 | 19.5 (17.9) | 19.2 (19.1) | 19.1 (19.3) | 19.7 (20.2) | 17.7 (19.1) |
+| Fair correction, minutes to half the drop | 82.5 | 110 (110) | 107.5 (110) | 120 (120) | 107.5 (107.5) | 120 (117.5) |
+| Loop correction, drop per unit | 48.9 | 19.1 (17.5) | 17.8 (17.5) | 22.0 (18.4) | 19.1 (16.4) | 21.5 (17.9) |
+| After a low: minutes back to 80 | 35 | 50 (50) | 45 (45) | 50 (50) | 47.5 (50) | 50 (50) |
+| After a low: glucose 30 min on | 78 | 68.8 (68.5) | 71.7 (71.7) | 70.1 (70.3) | 68.8 (68.5) | 67.9 (68.1) |
+| After a low: glucose 60 min on | 105 | 89.6 (89.2) | 88.0 (87.5) | 86.6 (84.5) | 92.7 (91.4) | 91.3 (89.4) |
+| After a low: highest within 2 h | 140.2 | 130.0 (131.7) | 118.6 (116.8) | 118.6 (117.0) | 141.3 (140.5) | 138.9 (138.4) |
+| 14-day stretches reading 40 or 400 | 0.64 | 0.61 (0.61) | 0.46 (0.47) | 0.56 (0.58) | 0.51 (0.53) | 0.62 (0.65) |
+| People outside 40 to 400 (noise-free) | | 462 (455) | 304 (288) | 397 (390) | 336 (338) | 439 (425) |
+
+**Reading.**
+
+- The recalibration helps the original model too: it passes the gate where grid 6 did not, and its score falls from
+  0.23 to 0.21. It also thins the tails: the share of fortnights that touch 40 or 400 falls from 0.61 to 0.46,
+  against a real 0.64.
+- **Rescue gut: on.** With the same calibration it is closer to MetaboNet than the original on both seeds (score 0.17
+  against 0.21), passes the gate, and on its aimed statistic it brings the reading an hour after a low closer (92
+  against 88, real 105) and the highest within two hours to the real one (141 against 118, real 140). It gives up
+  3 mg/dL at 30 minutes (69 against 72, real 78) and adds 3 mg/dL to the rise after a meal, because half the rescues
+  are logged and a logged rescue of 15 g or more counts as a meal there.
+- **Insulin types: off.** With the same calibration it is further from MetaboNet than the original on both seeds
+  (0.21 to 0.22 against 0.20 to 0.21). On its aimed statistic, corrections take 120 minutes to half the drop against
+  107.5 to 110, further from the real 82.5, and the drop per unit does not change. Its rise after a meal is 7 mg/dL
+  higher and time in range 2.5 points lower. Only the tails move towards the real records. The calibration was
+  chosen with both additions on, so a calibration fitted to insulin types alone could close some of that gap; but the
+  correction speed, which the calibration cannot move, is the statistic that should improve if the insulin were the
+  problem, and it gets worse.
+
+## Supplement: the second seed of the first measurement
 
 Seed 20261205 draws a different 1,000 people and repeats every direction above. Original, insulin types, rescue
 gut and both, simulated medians:
@@ -236,13 +349,20 @@ gut and both, simulated medians:
 Between the two seeds the original's medians differ by at most 2 mg/dL or 0.5 points on these rows, well under the
 changes each addition makes.
 
-The full outputs, with every gate row and every aimed statistic, are `ADDITIONS_s20261201.json` and
-`ADDITIONS_s20261205.json` beside this file, written by:
+The full outputs, with every gate row and every aimed statistic, are beside this file:
+`ADDITIONS_s20261201.json` and `ADDITIONS_s20261205.json` (sections 1 to 3; written before the fair correction
+statistic existed), `ADDITIONS_GRID7_s20261201.json` (the grid) and `ADDITIONS_RECALIBRATED_s20261201.json` and
+`ADDITIONS_RECALIBRATED_s20261205.json` (section 4). They were written by:
 
 ```bash
-uv run python -m synthetic.gpu.additions --people 1000 --days 14 --seed 20261201 \
+uv run python -m synthetic.gpu.additions --arms variants --units --people 1000 --days 14 --seed 20261201 \
   --train <MetaboNet train.parquet> --manifest <manifest_v1.json> --out <folder>
+uv run python -m synthetic.gpu.additions --arms grid:GRID7 ...
+uv run python -m synthetic.gpu.additions --arms final:GRID7:prebolus_rescue_notice_meals ...
 ```
+
+Grid and final arms are built on grid 6 (`GRID6_SETTING` in `synthetic.gpu.calibrate`) and name both additions, so
+they reproduce these runs whatever the defaults are.
 
 ## Earlier additions, to be measured
 

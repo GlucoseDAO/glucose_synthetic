@@ -9,10 +9,12 @@ generator:
   loop_fraction: 0.35               # share of people on a closed loop
   loop_target: [120.0, 160.0]       # mg/dL the loop aims at
   loop_max_basal_multiple: 1.5      # the loop gives at most this many times the person's basal
-  # meals and meal boluses (calibration grid 6 against MetaboNet by mode, 2026-12-03)
+  # meals and meal boluses (calibration grid 6 against MetaboNet by mode, 2026-12-03; meal size and bolus timing from
+  # grid 7, 2026-12-05, docs/synthetic/ADDITIONS.md)
   miss_bolus_prob: [0.10, 0.40]     # per person, chance a meal bolus is missed
   carb_count_sigma: [0.20, 0.60]    # per person, carb-counting error (log scale)
-  meal_scale: [0.75, 1.1]           # per person, meals against the plan
+  meal_scale: [0.7, 1.0]            # per person, meals against the plan (grid 7)
+  bolus_delay_minutes: [-20.0, 10.0]  # per person, minutes from a meal to its planned bolus (grid 7)
   meal_size_sigma: 0.3              # day-to-day spread of meal size
   # body drifts
   egp_circadian: 0.1                # liver glucose output rises and falls 10 % over the day
@@ -36,18 +38,18 @@ behaviour:
   la_late: [0.05, 0.25]             # chance per dose of 1 to 5 h late
   pen_step: [0.5, 1.0]              # U; a person's pen
   mdi_extra_miss: [0.03, 0.15]      # added to the generator's missed-bolus probability
-  mdi_timing: [-20, 45]             # minutes from the meal, per shot
+  mdi_timing: [-30, 15]             # minutes from the meal, per shot (grid 7)
   # everybody
-  late_bolus_share: [0.0, 0.35]     # per meal bolus, 15 to 60 min late
+  late_bolus_share: [0.0, 0.2]      # per meal bolus, 15 to 60 min late (grid 7)
   checks_per_day: {loop: [8, 20], pump: [6, 16], mdi: [3, 10]}
   stack: {loop: [0.0, 0.2], pump: [0.0, 0.3], mdi: [0.2, 0.6]}   # share of insulin on board ignored when correcting
   correction_gap_min: {loop: 90, pump: 90, mdi: 120}
   prebed_hours: 2.0                 # corrections in the hours before bed are scaled by prebed_factor
   prebed_factor: 0.5
   p_correct_above_250: 0.85
-  low_notice: [0.15, 0.5]           # per 5-minute step, the chance an awake person notices 55 to 70
-  rescue_g_per_kg: [0.2, 0.45]      # a person's usual rescue, clipped to 8 to 35 g
-  rescue_overtreat: [0.8, 1.5]      # per event, times the person's usual grams
+  low_notice: [0.3, 0.8]            # per 5-minute step, the chance an awake person notices 55 to 70
+  rescue_g_per_kg: [0.15, 0.35]     # a person's usual rescue, clipped to 8 to 35 g (grid 7)
+  rescue_overtreat: [0.7, 1.2]      # per event, times the person's usual grams (grid 7)
   rescue_after_eating_g: 20.0       # no rescue above 55 if this much was eaten in the last 20 minutes
   iob_minutes: 120.0                # time constant of the insulin on board a person reckons with
   # pumps and loops
@@ -80,4 +82,4 @@ behaviour:
   fiasp_share: {loop: 0.15, pump: 0.0, mdi: 0.0}
   lyumjev_share: {loop: 0.0, pump: 0.0, mdi: 0.0}       # none in MetaboNet; about 4 % of UK dispensing in 2026
   regular_share: {loop: 0.0, pump: 0.04, mdi: 0.075}
-  rescue_gut: false                 # false: rescue carbs go through the meal gut, as in the original
+  rescue_gut: true                  # rescue carbs through a fast gut of their own; false: the meal gut, as in the original

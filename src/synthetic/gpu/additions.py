@@ -36,10 +36,11 @@ from synthetic.gpu import check as LC
 from synthetic.gpu import generator_behaviour as BT
 from synthetic.gpu import life as BL
 
+OFF = {"insulin_types": False, "rescue_gut": False}
 VARIANTS = {
-    "original": {},
-    "insulin_types": {"insulin_types": True},
-    "rescue_gut": {"rescue_gut": True},
+    "original": OFF,
+    "insulin_types": {**OFF, "insulin_types": True},
+    "rescue_gut": {**OFF, "rescue_gut": True},
     "both": {"insulin_types": True, "rescue_gut": True},
 }
 
@@ -48,8 +49,11 @@ def _window_ok(w, share=0.8):
     return np.isfinite(w).mean() >= share
 
 
-def correction_response(g, bolus, carbs):
-    """[minutes to half the drop, minutes to the nadir, drop per unit] for each isolated correction bolus."""
+def correction_response(g, bolus, carbs, basal=None, basal_tol=0.05):
+    """[minutes to half the drop, minutes to the nadir, drop per unit, rise before (mg/dL a minute over the 30
+    minutes before)] for each isolated correction bolus. With ``basal`` (U/h per step), only windows whose basal stays
+    within ``basal_tol`` U/h from two hours before to three hours after count, so nothing but the bolus changed the
+    insulin."""
     g = np.asarray(g, dtype=float)
     bolus, carbs = np.nan_to_num(np.asarray(bolus, dtype=float)), np.nan_to_num(np.asarray(carbs, dtype=float))
     n, out = len(g), []
@@ -64,6 +68,10 @@ def correction_response(g, bolus, carbs):
         near[24] = 0.0
         if (near >= 0.5).any():
             continue
+        if basal is not None:
+            b = np.asarray(basal[i - 24: i + 37], dtype=float)
+            if not np.isfinite(b).all() or b.max() - b.min() > basal_tol:
+                continue
         w = g[i: i + 37]
         if not _window_ok(w):
             continue
@@ -72,7 +80,8 @@ def correction_response(g, bolus, carbs):
         if drop < 20:
             continue
         half = int(np.argmax(np.nan_to_num(w, nan=np.inf) <= g[i] - drop / 2))
-        out.append((half * 5.0, k * 5.0, drop / bolus[i]))
+        rise = (g[i] - g[i - 6]) / 30.0 if np.isfinite(g[i - 6]) else np.nan
+        out.append((half * 5.0, k * 5.0, drop / bolus[i], rise))
     return out
 
 
@@ -97,9 +106,19 @@ def low_recovery(g):
     return out
 
 
-AIMED = {"correction": (correction_response, ("half_drop_min", "nadir_min", "drop_per_unit")),
-         "low": (low_recovery, ("back_to_70_min", "back_to_80_min", "glucose_30_min", "glucose_60_min",
-                                "highest_2h"))}
+def bound_blocks(g, days=14):
+    """[touched] for each whole block of ``days`` with 80 % of readings: 1 if the sensor read 40 or less or 400 or
+    more in it."""
+    n, out = days * 288, []
+    for s in range(0, len(g) - n + 1, n):
+        w = g[s: s + n]
+        if _window_ok(w):
+            out.append((float(np.nanmin(w) <= 40 or np.nanmax(w) >= 400),))
+    return out
+
+
+CORRECTION = ("half_drop_min", "nadir_min", "drop_per_unit", "rise_before")
+LOW = ("back_to_70_min", "back_to_80_min", "glucose_30_min", "glucose_60_min", "highest_2h")
 
 
 def summarise_events(per_person: list[list[tuple]], names) -> dict:
@@ -119,70 +138,64 @@ def summarise_events(per_person: list[list[tuple]], names) -> dict:
 
 
 def aimed(series) -> dict:
-    """``series``: (glucose, bolus U per step, logged carbs g per step) per person."""
-    return {key: summarise_events([fn(*(s if key == "correction" else s[:1])) for s in series], names)
-            for key, (fn, names) in AIMED.items()}
+    """``series``: (glucose, bolus U per step, logged carbs g per step, basal U/h per step, mode) per person; mode is
+    loop, pump, mdi or None. Corrections three ways: every person with no basal condition (``correction``), people a
+    loop cannot touch, on a pump or injections, in windows of constant basal (``correction_fair``), and loop users
+    (``correction_loop``)."""
+    fair = [s for s in series if s[4] in ("pump", "mdi")]
+    loop = [s for s in series if s[4] == "loop"]
+    res = {"correction": summarise_events([correction_response(*s[:3]) for s in series], CORRECTION),
+           "correction_fair": summarise_events([correction_response(*s[:4]) for s in fair], CORRECTION),
+           "correction_loop": summarise_events([correction_response(*s[:3]) for s in loop], CORRECTION),
+           # the fair corrections given into steady glucose (within 0.5 mg/dL a minute over the 30 minutes before)
+           "correction_fair_steady": summarise_events([[e for e in correction_response(*s[:4]) if abs(e[3]) <= 0.5]
+                                                       for s in fair], CORRECTION),
+           "low": summarise_events([low_recovery(s[0]) for s in series], LOW)}
+    blocks = [b for s in series for b in bound_blocks(s[0])]
+    res["bound"] = {"blocks": len(blocks), "share_touching_40_or_400": round(float(np.mean(blocks)), 4) if blocks else None}
+    return res
 
 
-def real_reference(train: Path, manifest: str, people: int, seed: int):
-    """The realism gate's real people (``synthetic.ops``), their gate summaries and their aimed statistics."""
+MODALITY = {"AID": "loop", "SAP": "pump", "MDI": "mdi"}
+
+
+def _grid_series(frame, modality):
     import polars as pl
-    from synthetic import ops
-    from synthetic.realism import person_metrics
-    ids = ops.people_with_role(manifest, "fit", people, seed)
-    frame = ops.canonical_frame(train, ids)
-    metrics = [m for m in (person_metrics(*a) for a in ops.person_arrays(frame)) if m]
     series = []
-    for _key, part in frame.select("user_id", "ds", "glucose", "bolus", "carbs").sort(["user_id", "ds"]).group_by(
-            "user_id", maintain_order=True):
+    for (user,), part in frame.select("user_id", "ds", "glucose", "bolus", "carbs", "basal").sort(
+            ["user_id", "ds"]).group_by("user_id", maintain_order=True):
         t = part["ds"].dt.epoch("s").to_numpy()
         idx = ((t - t[0]) // 300).astype(int)
         n = int(idx.max()) + 1
-        grid = [np.full(n, np.nan), np.zeros(n), np.zeros(n)]
-        for a, col in zip(grid, ("glucose", "bolus", "carbs")):
+        grid = [np.full(n, np.nan), np.zeros(n), np.zeros(n), np.full(n, np.nan)]
+        for a, col in zip(grid, ("glucose", "bolus", "carbs", "basal")):
             v = part[col].cast(pl.Float64).to_numpy()
-            a[idx] = v if col == "glucose" else np.nan_to_num(v)
-        series.append(tuple(grid))
-    return metrics, series
+            a[idx] = v if col in ("glucose", "basal") else np.nan_to_num(v)
+        series.append((*grid, modality.get(user)))
+    return series
 
 
-def _plan(job):
-    index, seed, days = job
-    p = BT.plan(index, seed, LC.tuning(), days)
-    p.rng_after_plan = None
-    return p
-
-
-def _life(job):
-    p, life, days, seed = job
-    return BL.plan_life(p, LC.tuning(), life, days, seed)
-
-
-def simulate(plans, life, days, seed, workers, device="cuda"):
+def real_reference(train: Path, manifest: str, people: int, seed: int):
+    """The realism gate's real people (``synthetic.ops``), their gate summaries and their series; and every ``fit``
+    person on a pump or injections (MetaboNet's ``insulin_delivery_modality`` SAP or MDI), for the fair correction
+    statistic, since the gate's sample holds few of them."""
+    import polars as pl
+    from synthetic import ops
     from synthetic.realism import person_metrics
-    with ProcessPoolExecutor(workers) as ex:
-        extras = list(ex.map(_life, [(p, life, days, seed) for p in plans], chunksize=16))
-    plans, extras = BL.fit_settings(plans, extras, life, device=device)
-    t0 = time.time()
-    out = BL.LifeBatch(plans, extras, LC.tuning(), life, days, device, torch.float32, compile=True).run()
-    gpu_s = time.time() - t0
-    o = {k: v.double().cpu().numpy() if v.is_floating_point() else v.cpu().numpy() for k, v in out.items()}
-    metrics, series = [], []
-    for b in range(len(plans)):
-        g, bol, logged = o["cgm"][b], o["bolus"][b], o["logged"][b]
-        m = person_metrics(g, (o["ins"][b] - bol) * 12.0, bol, logged)
-        if m:
-            m["_mode"] = BL.MODE_NAMES[int(o["mode"][b])]
-            metrics.append(m)
-        series.append((g, bol, logged))
-    types = {}
-    for x in extras:
-        key = f"{BL.MODE_NAMES[x.mode]}:{x.insulin_type}"
-        types[key] = types.get(key, 0) + 1
-    bad = o["out_of_bounds"].astype(bool)
-    return metrics, series, {"gpu_seconds": round(gpu_s), "insulin_types": types,
-                             "out_of_bounds": int(bad.sum()),
-                             "rescue_g_per_day": round(float(o["rescue"].sum() / len(plans) / days), 2)}
+    mod = (pl.scan_parquet(train).select(
+        (pl.col("source_file").fill_null("unknown") + pl.lit(":") + pl.col("id").cast(pl.Utf8)).alias("u"),
+        "insulin_delivery_modality").unique().collect())
+    counts = mod.group_by("u").len()
+    mixed = set(counts.filter(pl.col("len") > 1)["u"].to_list())
+    modality = {u: MODALITY.get(m) for u, m in mod.iter_rows() if u not in mixed}
+    ids = ops.people_with_role(manifest, "fit", people, seed)
+    frame = ops.canonical_frame(train, ids)
+    metrics = [m for m in (person_metrics(*a) for a in ops.person_arrays(frame)) if m]
+    series = _grid_series(frame, modality)
+    every = ops.people_with_role(manifest, "fit", 10**6, seed)
+    open_ids = [u for u in every if modality.get(u) in ("pump", "mdi")]
+    open_series = _grid_series(ops.canonical_frame(train, open_ids), modality)
+    return metrics, series, open_series
 
 
 @torch.no_grad()
@@ -260,44 +273,164 @@ def by_mode(metrics) -> dict:
     return res
 
 
+def _tuning(generator=None):
+    t = LC.tuning()
+    for k, v in (generator or {}).items():
+        setattr(t, k, v)
+    return t
+
+
+def _plan(job):
+    index, seed, days, generator = job
+    p = BT.plan(index, seed, _tuning(generator), days)
+    p.rng_after_plan = None
+    return p
+
+
+def _life(job):
+    p, life, days, seed, generator = job
+    return BL.plan_life(p, _tuning(generator), life, days, seed)
+
+
+def simulate(plans, life, days, seed, workers, generator=None, device="cuda"):
+    from synthetic.realism import person_metrics
+    with ProcessPoolExecutor(workers) as ex:
+        extras = list(ex.map(_life, [(p, life, days, seed, generator) for p in plans], chunksize=16))
+    plans, extras = BL.fit_settings(plans, extras, life, device=device)
+    t0 = time.time()
+    out = BL.LifeBatch(plans, extras, _tuning(generator), life, days, device, torch.float32, compile=True).run()
+    gpu_s = time.time() - t0
+    o = {k: v.double().cpu().numpy() if v.is_floating_point() else v.cpu().numpy() for k, v in out.items()}
+    metrics, series = [], []
+    for b in range(len(plans)):
+        g, bol, logged = o["cgm"][b], o["bolus"][b], o["logged"][b]
+        basal = (o["ins"][b] - bol) * 12.0
+        mode = BL.MODE_NAMES[int(o["mode"][b])]
+        m = person_metrics(g, basal, bol, logged)
+        if m:
+            m["_mode"] = mode
+            metrics.append(m)
+        series.append((g, bol, logged, basal, mode))
+    types = {}
+    for x in extras:
+        key = f"{BL.MODE_NAMES[x.mode]}:{x.insulin_type}"
+        types[key] = types.get(key, 0) + 1
+    bad = o["out_of_bounds"].astype(bool)
+    return metrics, series, {"gpu_seconds": round(gpu_s), "insulin_types": types,
+                             "out_of_bounds": int(bad.sum()),
+                             "rescue_g_per_day": round(float(o["rescue"].sum() / len(plans) / days), 2),
+                             "cf_true_median": round(float(np.median([x.cf_true for x in extras])), 1),
+                             "cf_true_by_mode": {m: round(float(np.median([x.cf_true for x in extras
+                                                                           if BL.MODE_NAMES[x.mode] == m])), 1)
+                                                 for m in BL.MODE_NAMES.values()}}
+
+
+# Targets of the recalibration: the gate's medians, the fair correction, recovery from a low, and the bound.
+GATE_TARGETS = ("tir_70_180", "tbr_70", "tbr_54", "tar_250", "meal_rise")
+AIMED_TARGETS = (("correction_fair", "drop_per_unit"), ("correction_fair", "half_drop_min"),
+                 ("low", "glucose_30_min"), ("low", "glucose_60_min"))
+
+
+def targets(rows, aim) -> dict:
+    """The values scored against the real records, from gate rows (``key`` either side) and aimed statistics."""
+    out = {m: r for r in rows for m in [r["metric"]] if m in GATE_TARGETS}
+    return out, {f"{a}.{b}": aim[a][b]["median_of_people"] for a, b in AIMED_TARGETS} | {
+        "bound": aim["bound"]["share_touching_40_or_400"]}
+
+
+def distance(sim_rows, sim_aim, real_aim) -> tuple[float, dict]:
+    """Mean absolute log ratio of each target, simulated against real (0.1 is about 10 % off on average)."""
+    errs = {}
+    for r in sim_rows:
+        if r["metric"] in GATE_TARGETS:
+            errs[r["metric"]] = abs(np.log((r["synthetic_median"] + 0.1) / (r["real_median"] + 0.1)))
+    _, s = targets([], sim_aim)
+    _, t = targets([], real_aim)
+    for k in s:
+        if s[k] is not None and t[k] is not None:
+            eps = 0.01 if k == "bound" else 0.1
+            errs[k] = abs(np.log((s[k] + eps) / (t[k] + eps)))
+    return round(float(np.mean(list(errs.values()))), 4), {k: round(float(v), 3) for k, v in errs.items()}
+
+
+def arms_of(spec: str) -> dict:
+    """Arms to run: the four additions variants on today's defaults (``variants``); a grid of
+    ``synthetic.gpu.calibrate`` (``grid:NAME``), each entry on top of grid 6 with both additions on; or
+    ``final:NAME:ENTRY``: the original model with grid 6, and the original, each addition and both with the entry on top
+    of grid 6. Every arm names both additions, so it does not depend on today's defaults."""
+    if spec == "variants":
+        return {k: (v, None) for k, v in VARIANTS.items()}
+    from synthetic.gpu import calibrate as CAL
+    kind, name, *entry = spec.split(":")
+    grid = getattr(CAL, name)
+    g6_life = {a: b for a, b in CAL.GRID6_SETTING.items() if a != "generator"}
+    g6_gen = CAL.GRID6_SETTING["generator"]
+    on = {"insulin_types": True, "rescue_gut": True}
+
+    def arm(v, additions):
+        return ({**g6_life, **{a: b for a, b in v.items() if a != "generator"}, **additions},
+                {**g6_gen, **(v.get("generator") or {})})
+    if kind == "grid":
+        return {k: arm(v, on) for k, v in grid.items()}
+    v = grid[entry[0]]
+    return {"original_old_calibration": arm({}, OFF), "original_new_calibration": arm(v, OFF),
+            "insulin_types_new_calibration": arm(v, {**OFF, "insulin_types": True}),
+            "rescue_gut_new_calibration": arm(v, {**OFF, "rescue_gut": True}),
+            "additions_new_calibration": arm(v, on)}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--people", type=int, default=1000)
     ap.add_argument("--days", type=int, default=14)
     ap.add_argument("--seed", type=int, default=20261201)
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--variants", nargs="*", default=list(VARIANTS))
+    ap.add_argument("--arms", default="variants", help="variants, grid:GRIDNAME or final:GRIDNAME:ENTRY")
     ap.add_argument("--train", type=Path, required=True)
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--real-people", type=int, default=150)
     ap.add_argument("--real-seed", type=int, default=42, help="The realism command's default seed.")
+    ap.add_argument("--units", action="store_true", help="Also the single-dose checks on the template bodies.")
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     from synthetic.realism import compare
     args.out.mkdir(parents=True, exist_ok=True)
     path = args.out / "additions.json"
     report = json.loads(path.read_text()) if path.exists() else {}
-    if "units" not in report:
+    if args.units and "units" not in report:
         report["units"] = units()
-        print("units", json.dumps(report["units"]), flush=True)
         path.write_text(json.dumps(report, indent=1, default=float))
     t0 = time.time()
-    real_m, real_s = real_reference(args.train, args.manifest, args.real_people, args.real_seed)
-    report["real"] = {"people": len(real_m), "aimed": aimed(real_s), "seconds": round(time.time() - t0)}
+    real_m, real_s, real_open = real_reference(args.train, args.manifest, args.real_people, args.real_seed)
+    real_aim = aimed(real_s)
+    open_aim = aimed(real_open)
+    real_aim["correction_fair"] = open_aim["correction_fair"]   # every fit person on a pump or injections
+    real_aim["correction_fair"]["people"] = len(real_open)
+    real_aim["correction_fair_steady"] = open_aim["correction_fair_steady"]
+    report["real"] = {"people": len(real_m), "aimed": real_aim, "seconds": round(time.time() - t0)}
     print("real", json.dumps(report["real"]), flush=True)
-    with ProcessPoolExecutor(args.workers) as ex:
-        plans = list(ex.map(_plan, [(i, args.seed, args.days) for i in range(args.people)], chunksize=16))
     base = BL.Life.load()
-    for name in args.variants:
+    plans_by = {}
+    for name, (change, generator) in arms_of(args.arms).items():
+        if name in report:
+            continue
         t1 = time.time()
-        life = replace(base, **VARIANTS[name])
-        metrics, series, info = simulate(plans, life, args.days, args.seed, args.workers)
+        key = json.dumps(generator, sort_keys=True)
+        if key not in plans_by:
+            with ProcessPoolExecutor(args.workers) as ex:
+                plans_by[key] = list(ex.map(_plan, [(i, args.seed, args.days, generator) for i in range(args.people)],
+                                            chunksize=16))
+        life = replace(base, **change)
+        metrics, series, info = simulate(plans_by[key], life, args.days, args.seed, args.workers, generator)
         rows, passed = compare(real_m, [{k: v for k, v in m.items() if k != "_mode"} for m in metrics])
-        report[name] = {"change": VARIANTS[name], "people": args.people, "days": args.days, "seed": args.seed,
-                        "gate_passed": passed, "gate": rows, "by_mode": by_mode(metrics), "aimed": aimed(series),
-                        **info, "seconds": round(time.time() - t1)}
+        aim = aimed(series)
+        dist, parts = distance(rows, aim, real_aim)
+        report[name] = {"change": {k: str(v) for k, v in change.items()}, "generator": generator,
+                        "people": args.people, "days": args.days, "seed": args.seed, "gate_passed": passed,
+                        "gate": rows, "by_mode": by_mode(metrics), "aimed": aim, "distance": dist,
+                        "distance_parts": parts, **info, "seconds": round(time.time() - t1)}
         path.write_text(json.dumps(report, indent=1, default=float))
-        print(name, json.dumps({"passed": passed, "aimed": report[name]["aimed"], **info}), flush=True)
+        print(name, json.dumps({"distance": dist, "parts": parts, "passed": passed, **info}), flush=True)
 
 
 if __name__ == "__main__":

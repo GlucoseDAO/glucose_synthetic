@@ -168,8 +168,12 @@ def test_aimed_statistics_on_a_made_up_record():
     g[100:] = np.r_[np.linspace(200, 100, 24), np.full(176, 100.0)]
     bolus, carbs = np.zeros(300), np.zeros(300)
     bolus[100], carbs[5] = 2.0, 30.0
-    (half, nadir, per_unit), = AD.correction_response(g, bolus, carbs)
+    (half, nadir, per_unit, rise), = AD.correction_response(g, bolus, carbs)
     assert half == 60.0 and nadir == 115.0 and per_unit == 50.0
+    basal = np.full(300, 1.0)
+    assert len(AD.correction_response(g, bolus, carbs, basal)) == 1
+    basal[110] = 0.0                       # the basal changed during the window: not a fair correction
+    assert AD.correction_response(g, bolus, carbs, basal) == []
     g = np.full(100, 100.0)
     g[50:56] = 60.0
     g[56:] = 90.0
