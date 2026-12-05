@@ -54,3 +54,30 @@ def apply_type(params: np.ndarray, kind: str, pump: bool) -> tuple[np.ndarray, f
     out[_KA2] *= ka2 / std[2]
     out[_KA1] = ka1
     return out, float(tau)
+
+
+# Insulin action: how strongly and how fast a unit acts once it is in plasma (docs/synthetic/ADDITIONS.md, section 5).
+_VMX, _KP1, _KP3, _IB, _P2U, _KI = (U.PARAMS.index(n) for n in ("Vmx", "kp1", "kp3", "Ib", "p2u", "ki"))
+
+
+def draw_action(rng: np.random.Generator, sensitivity: tuple, speed: tuple) -> tuple[float, float]:
+    """One person's insulin-action multipliers, each log-normal around its median: ``(median, log_sd)``."""
+    s = float(sensitivity[0] * np.exp(rng.normal(0.0, sensitivity[1])))
+    r = float(speed[0] * np.exp(rng.normal(0.0, speed[1])))
+    return s, r
+
+
+def apply_action(params: np.ndarray, sensitivity: float, speed: float) -> np.ndarray:
+    """A copy of a body with insulin action scaled.
+
+    ``sensitivity`` multiplies Vmx (insulin-dependent glucose utilisation) and kp3 (insulin's suppression of the
+    liver's glucose output); kp1 grows by (sensitivity - 1) * kp3 * Ib, so the basal steady state, where the delayed
+    insulin equals the basal Ib, is unchanged. ``speed`` multiplies p2u (the rate of remote insulin action on
+    utilisation) and ki (the delay of insulin's action on the liver)."""
+    out = np.array(params, dtype=float, copy=True)
+    out[_KP1] += (sensitivity - 1.0) * out[_KP3] * out[_IB]
+    out[_KP3] *= sensitivity
+    out[_VMX] *= sensitivity
+    out[_P2U] *= speed
+    out[_KI] *= speed
+    return out

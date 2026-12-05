@@ -102,8 +102,10 @@ by 8 mg/dL, basal by 10 %), and people modelled as cycling get a 28-day cycle.
 people who inject, ultra-rapid lispro for nobody, and the standard analogue for everyone else, the shares MetaboNet
 records by delivery mode. `rescue_gut` sends the carbohydrate eaten for a low through a fast gut of its own (the
 glucose-drink fit of Dalla Man 2006, emptying thresholds fixed in grams) instead of the meal's. After the
-recalibration of 5 December the rescue gut is on by default and insulin types are off; with both off the simulator
-is the original model.
+recalibration of 5 December the rescue gut is on by default and insulin types are off. `insulin_action` scales each
+person's insulin sensitivity (Vmx, kp3) and speed of action (p2u, ki), with meal doses following the body; it is off,
+because in correction windows with no carbohydrate eaten the bodies already match MetaboNet. With all three off the
+simulator is the original model.
 
 **Illness, as it stands and as it changes next.** An illness is an occasion lasting 5 to 9 days, about 3 a year,
 which is about 20 sick days a year (most colds last a week; people report only the severe part).
@@ -169,9 +171,10 @@ The tests run on the CPU: `uv run pytest tests/test_gpu_simulator.py`.
   sensor sits at 40 or 400 at Livia's own rates on a loop and a pump, and about twice them on injections.
 - The population generator writes the counterfactual training data with this behaviour.
 - Grid 7 (5 December) recalibrated the meals, bolus timing and the treatment of lows with the rescue gut on; that
-  setting passes the whole-population realism gate on two seeds ([ADDITIONS.md](ADDITIONS.md)). An isolated
-  correction still lowers glucose about half as much per unit as in MetaboNet (19 against 38 mg/dL in three hours),
-  and no behaviour setting moves it.
+  setting passes the whole-population realism gate on two seeds ([ADDITIONS.md](ADDITIONS.md)). A logged-only
+  isolated correction still lowers glucose about half as much per unit as in MetaboNet (19 against 38 mg/dL in three
+  hours), because in half of those windows the simulated person ate carbohydrate they did not log; in windows with
+  none eaten the drop matches MetaboNet. The fix belongs in the logging settings.
 - Still to come: eating styles and body clocks (three meals, grazers, irregular eaters, early and late risers), a
   graded illness with stomach bugs and sick-day behaviour, and stage 2.
 

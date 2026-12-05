@@ -25,7 +25,8 @@ One ``person_NNNNN.npz`` per person, readable by the forecasting repository's tr
 - the person: ``base_name``, ``mode`` (loop, pump or mdi), ``loop``, ``bw``, ``cr`` and ``cf`` (the body's true carb
   ratio and correction factor), ``cr_set`` and ``cf_set`` (what the person uses), ``dynamics``, ``insulin_type``
   (``template`` for the original model's insulin, else standard, fiasp, lyumjev or regular) and ``insulin_tau`` (its
-  absorption delay in minutes); ``rescue`` (g per step of the carbs eaten for lows, within ``carb``);
+  absorption delay in minutes), ``insulin_action`` (its sensitivity and speed multipliers, 1 and 1 when not
+  scaled); ``rescue`` (g per step of the carbs eaten for lows, within ``carb``);
 - per branch: ``kind``, ``step`` (the five-minute step of the branch start), ``scale``, ``dcho`` and ``dins`` (the
   change in g and U), ``trace`` and ``base_trace`` (49 sensor readings from the branch start, five minutes apart),
   ``trace_true`` and ``base_trace_true`` (the same, noise-free).
@@ -236,6 +237,7 @@ def generate(indices, args, device="cuda", dtype=torch.float32):
             cr_set=np.array(float(x.cr)), cf_set=np.array(float(x.cf)),
             dynamics=np.array([float(p.params[list(U.PARAMS).index(k)]) for k in DYNAMICS]),
             insulin_type=np.array(x.insulin_type), insulin_tau=np.array(float(x.tau)),
+            insulin_action=np.array(x.action, dtype=np.float32),
             rescue=o["rescue"][b].astype(np.float32),
             out_of_bounds=np.array(bool(o["out_of_bounds"][b])),
             # the unchanged future against the factual run, mg/dL: 0 up to rounding if the replay is faithful

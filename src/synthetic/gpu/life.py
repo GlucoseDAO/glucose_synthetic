@@ -68,6 +68,7 @@ from __future__ import annotations
 import math
 import os
 import sys
+import dataclasses
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -146,6 +147,10 @@ class Life:
     lyumjev_share: dict = field(default_factory=lambda: {LOOP: 0.0, PUMP: 0.0, MDI: 0.0})
     regular_share: dict = field(default_factory=lambda: {LOOP: 0.0, PUMP: 0.0, MDI: 0.0})
     rescue_gut: bool = False
+    insulin_action: bool = False
+    action_sensitivity: tuple = (1.0, 0.0)   # median multiplier, log-scale SD per person
+    action_speed: tuple = (1.0, 0.0)
+    action_meal_doses: float = 1.0   # 1: meal doses scaled fully by the template's over the body's correction factor
 
     @classmethod
     def load(cls, path: Path | None = None, **overrides) -> "Life":
@@ -188,6 +193,8 @@ class Extra:
     insulin_type: str = "template"   # "template" is the original model's insulin (insulin_types off)
     params: np.ndarray = None        # the body with its insulin type's absorption rates (None: the plan's own)
     tau: float = 0.0                 # minutes of absorption delay
+    base_params: np.ndarray = None   # the body before its insulin action was scaled (None: no scaling)
+    action: tuple = (1.0, 1.0)       # insulin sensitivity and speed multipliers
 
 
 def _u(rng, r):
@@ -284,7 +291,12 @@ def plan_life(p: BT.Plan, tuning, life: Life, days: int, seed: int) -> Extra:
         kind = IN.draw_type(np.random.default_rng([p.sim_seed, 53]), life.fiasp_share[mode], life.lyumjev_share[mode],
                             life.regular_share[mode])
         body, tau = IN.apply_type(p.params, kind, pump=mode != MDI)
-    return Extra(insulin_type=kind, params=body, tau=tau, meals=meals, logged=logged, notice=_u(rng, life.low_notice), asleep=asleep, prebed=prebed, gap=float(life.correction_gap_min[mode]), wake_low=_u(rng, life.wake_on_low[mode]), wake_high=_u(rng, life.wake_on_high),
+    base, action = None, (1.0, 1.0)
+    if life.insulin_action:
+        action = IN.draw_action(np.random.default_rng([p.sim_seed, 59]), life.action_sensitivity, life.action_speed)
+        base = body if body is not None else p.params
+        body = IN.apply_action(base, *action)
+    return Extra(insulin_type=kind, params=body, tau=tau, base_params=base, action=action, meals=meals, logged=logged, notice=_u(rng, life.low_notice), asleep=asleep, prebed=prebed, gap=float(life.correction_gap_min[mode]), wake_low=_u(rng, life.wake_on_low[mode]), wake_high=_u(rng, life.wake_on_high),
                  mode=mode, la=la, boluses=bol, site_eff=site_eff, site_start=site_start, loop_on=loop_on,
                  checks_p=checks / (DAY / STEP), stack=_u(rng, life.stack[mode]), pen=pen,
                  rescue_g=float(np.clip(_u(rng, life.rescue_g_per_kg) * float(p.params[0]), 8.0, 35.0)), u=rng.random((T // STEP, 6)))
@@ -338,7 +350,14 @@ def fit_settings(plans, extras, life: Life, device="cuda"):
     """Give each person settings measured on their own body (:func:`titrate`), with a per-person error; rescale the
     meal boluses from the template's carb ratio to theirs."""
     cf, cr, peak = titrate(plans, device, extras=extras)
-    for p, x, cf_b, cr_b in zip(plans, extras, cf, cr):
+    # With insulin action scaled, a person's meal doses are titrated to their body: scaled by the ratio of the
+    # template's correction factor to their own (a person whose insulin acts twice as strongly doses half).
+    ratio = np.ones(len(plans))
+    if any(x.base_params is not None for x in extras):
+        before = [dataclasses.replace(x, params=x.base_params if x.base_params is not None else x.params) for x in extras]
+        cf_before, _, _ = titrate(plans, device, extras=before)
+        ratio = (cf_before / cf) ** life.action_meal_doses
+    for p, x, cf_b, cr_b, k in zip(plans, extras, cf, cr, ratio):
         rng_b = np.random.default_rng([p.sim_seed, 47])
         x.bias = float(rng_b.uniform(*life.dose_bias))
         x.corr_target = float(rng_b.uniform(*life.correction_target)) if x.mode != LOOP else float(p.target[0])
@@ -348,7 +367,7 @@ def fit_settings(plans, extras, life: Life, device="cuda"):
         # Meal doses keep the template's carb ratio, which a loop calibration showed covers these bodies' meals (a ratio built
         # from the high-glucose correction factor under-dosed them: injections averaged 187 mg/dL against Livia's
         # 137), times the person's titration error and dose bias.
-        x.boluses = x.boluses * float(np.exp(rng.normal(0, life.settings_log_sd))) * x.bias
+        x.boluses = x.boluses * float(np.exp(rng.normal(0, life.settings_log_sd))) * x.bias * float(k)
         if x.pen:
             x.boluses = np.round(x.boluses / x.pen) * x.pen
         x.cf = cf_p
@@ -365,8 +384,8 @@ class LifeBatch(BT.Batch):
         t = lambda a: torch.as_tensor(np.stack(a), dtype=dtype, device=device)  # noqa: E731
         self.life = life
         tau = taus(extras)
-        if tau is not None or life.rescue_gut:
-            # The bodies with their insulin types and the rescue gut; the plan's own bodies otherwise.
+        if tau is not None or life.rescue_gut or any(x.params is not None for x in extras):
+            # The bodies with their insulin types, scaled insulin action and the rescue gut; the plan's own otherwise.
             self.pts = U.Patients(t(bodies(plans, extras)), t([p.x0 for p in plans]), substeps,
                                   tau=None if tau is None else t(tau), rescue_gut=life.rescue_gut)
             if compile:

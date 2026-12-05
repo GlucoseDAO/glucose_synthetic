@@ -179,3 +179,43 @@ def test_aimed_statistics_on_a_made_up_record():
     g[56:] = 90.0
     (t70, t80, g30, g60, top), = AD.low_recovery(g)
     assert (t70, t80, g30, g60, top) == (30.0, 30.0, 90.0, 90.0, 90.0)
+
+
+def test_action_scaling_keeps_the_basal_steady_state_and_strengthens_a_unit():
+    """Scaled insulin action leaves glucose at basal where it was, and makes one unit lower glucose more and sooner."""
+    row, params, x0 = _body()
+    basal = float(row.u2ss * row.BW / 6000.0)
+    scaled = IN.apply_action(params, 2.0, 1.5)
+    p = torch.tensor(np.stack([params, scaled, params, scaled]), dtype=F64)
+    pts = U.Patients(p, torch.tensor(np.stack([x0] * 4), dtype=F64), 4)
+    g = []
+    for m in range(240):
+        ins = torch.full((4,), basal, dtype=F64)
+        if m == 0:
+            ins[2:] += 1.0
+        pts.step(torch.zeros(4, dtype=F64), ins)
+        g.append(pts.gsub().numpy().copy())
+    g = np.array(g)
+    assert abs(g[-1, 0] - g[0, 0]) < 0.5 and abs(g[-1, 1] - g[0, 1]) < 0.5
+    drop_template, drop_scaled = g[:, 0] - g[:, 2], g[:, 1] - g[:, 3]
+    assert drop_scaled[-1] > 1.5 * drop_template[-1]
+    assert drop_scaled[60] / drop_scaled[-1] > drop_template[60] / drop_template[-1]
+
+
+def test_people_with_scaled_action_run_with_titrated_meal_doses():
+    t = LC.tuning()
+    off = BL.Life.load(mdi_share_of_open=0.5)
+    on = dataclasses.replace(off, insulin_action=True, action_sensitivity=(2.0, 0.2), action_speed=(1.5, 0.0))
+    plans = [BT.plan(i, SEED, t, 1) for i in range(4)]
+    a = [BL.plan_life(p, t, off, 1, SEED) for p in plans]
+    b = [BL.plan_life(p, t, on, 1, SEED) for p in plans]
+    _, a = BL.fit_settings(plans, a, off, device="cpu")
+    plans, b = BL.fit_settings(plans, b, on, device="cpu")
+    assert all(x.action != (1.0, 1.0) and x.base_params is not None for x in b)
+    assert sum(x.boluses.sum() for x in b) < sum(x.boluses.sum() for x in a)
+    assert sum(x.cf_true for x in b) > sum(x.cf_true for x in a)
+    batch = BL.LifeBatch(plans, b, t, on, 1, "cpu", F64)
+    vmx = U.PARAMS.index("Vmx")
+    assert np.allclose(batch.pts.p["Vmx"].numpy(), [x.params[vmx] for x in b])   # the scaled bodies are simulated
+    out = batch.run()
+    assert torch.isfinite(out["gsub"]).all() and float(out["ins"].min()) >= 0.0

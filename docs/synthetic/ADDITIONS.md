@@ -15,10 +15,12 @@ with the same calibration, both on the realism gate and on its own aimed statist
 | Addition | Default | Why |
 |---|---|---|
 | Rescue gut | on | After recalibration (grid 7) it is closer to MetaboNet than the original on both seeds, and its rebound after a low matches the real one. |
-| Insulin types | off | Right per dose, but with the same calibration it is further from MetaboNet than the original, and corrections act more slowly than they already did. |
+| Insulin types | off | Right per dose, but with the same calibration it is further from MetaboNet than the original, and corrections act more slowly than they already did; scaled insulin action does not change that (section 5). |
+| Scaled insulin action | off | In correction windows with no carbohydrate eaten the simulated drop per unit already matches MetaboNet's, so the bodies need no scaling for it; the logged-only gap comes from unlogged carbohydrate (section 5). |
 
 Sections 1 to 3 are the first measurement, at the calibration then in force (grid 6). Section 4 is the
-recalibration and the measurement that sets the defaults above.
+recalibration and the measurement that sets the defaults above. Section 5 is the insulin-action scaling and what the
+correction statistic turned out to measure.
 
 ## How the measures are taken
 
@@ -254,16 +256,16 @@ users. Medians over people:
 | The same, steady glucose before | 36.8 | 82.5 | |
 | Loop users | 48.9 | 75 | 0.6 |
 
-The fair figure is still twice the simulator's, and **no setting of the recalibration moves it**: across the ten
-settings of grid 7 and every arm below, the simulated fair drop is 13.5 to 22 mg/dL per unit and half the drop takes
-107.5 to 120 minutes. It is not behaviour that weakens the simulated corrections. Simulated people correct into glucose
-rising 0.3 to 0.6 mg/dL a minute, close to the real 0.2, and in the steady subset the simulated drop is no larger
-(13.4 to 20.7 against a real 36.8). The bodies' own correction factor, measured by titration over four to six hours at
-raised glucose (`life.titrate`), is a median 28 to 31 mg/dL per unit. So a unit of insulin lowers glucose in the
-template bodies by about half what it does in MetaboNet's people within three hours, and more slowly, with the
-template insulin as with the standard type. That points at the template physiology (insulin sensitivity and the speed
-of insulin action in the UVA/Padova adults, adolescents and children) rather than at behaviour or absorption, and it
-is a candidate for its own addition.
+The simulated fair figure is half the real one, 13.5 to 22 mg/dL per unit with half the drop at 107.5 to 120 minutes,
+across the ten settings of grid 7 and every arm below; no behaviour setting moves it. **The reason is the logging, not
+the bodies** (section 5 measures it). In about half the simulated fair windows (49 % on both seeds) the person ate
+carbohydrate they did not log, so the window passes the "no carbohydrate logged" test while a meal or a rescue offsets
+the correction. In the windows with no carbohydrate eaten at all, the simulated drop is 30 to 38.5 mg/dL per unit, as
+in the real records. Real records hide unlogged carbohydrate too, so the like-for-like figure stays the logged-only
+one; what the difference shows is that a simulated correction is far more often a response to an unlogged meal than a
+real one can be. The speed gap remains in the clean windows (half the drop at 105 minutes against 82.5). The bodies'
+own correction factor, measured by titration over four to six hours at raised glucose (`life.titrate`), is a median
+28 to 31 mg/dL per unit, against about 21 in the templates' own table.
 
 **The calibration grid** (`GRID7` in `synthetic.gpu.calibrate`, run by `synthetic.gpu.additions --arms grid:GRID7`
 with both additions on, 1,000 people over 14 days, seed 20261201). Each setting is scored by the mean absolute log
@@ -330,6 +332,100 @@ one, each addition with the new one, and both. Seed 20261201; seed 20261205 in b
   correction speed, which the calibration cannot move, is the statistic that should improve if the insulin were the
   problem, and it gets worse.
 
+## 5. Scaled insulin action, and what the correction statistic measures (5 December 2026)
+
+**Why it was tried.** After section 4 a logged-only fair correction lowered glucose by 19 mg/dL per unit in three
+hours in the simulator against 38 in MetaboNet, with half the drop at 107.5 to 110 minutes against 82.5, and no
+behaviour setting moved it. The templates' own correction factors (median 21 mg/dL per unit in simglucose's table)
+are low against real people's, so the template physiology looked responsible. simglucose ships the 2008 virtual
+population; the Padova and Virginia group rebuilt it for the 2013 version so that the distributions of carb ratio and
+correction factor match real people's (Dalla Man et al. 2014, *J Diabetes Sci Technol* 8:26,
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4454102/), which supports the reading that the older population is less
+insulin-sensitive than real people.
+
+**Mechanism** (`insulin_action: true`, `synthetic.gpu.insulin.apply_action`). Each person's insulin sensitivity is
+multiplied by S, a median times a log-normal spread: Vmx (insulin-dependent glucose uptake) and kp3 (insulin's
+suppression of the liver's glucose output), with kp1 raised by (S - 1) kp3 Ib so the basal steady state is unchanged
+(a test). The speed of insulin action is multiplied by R: p2u (remote insulin action on uptake) and ki (the delay of
+its action on the liver). Insulin clearance (m1, m2, m4, m30) is left alone, since it would change plasma insulin and
+with it every basal rate. People's meal doses follow their body: they are multiplied by (template correction factor
+over the body's) to the power `action_meal_doses`. With 0 the doses stay as they were and a sensitivity of 2 put time
+below 70 at 6 to 7.6 %, against a real 2.3. A clean dose experiment on all 30 templates (1 U at basal against an
+untouched twin) puts a unit's three-hour drop at 25 mg/dL for the templates, 44 at S = 2 and 62 at S = 2 with R = 4;
+half of that drop comes at 96, 92 and 80 minutes.
+
+**The fit** (one seed, 1,000 people over 14 days, R = 2, no spread beyond the templates' own, which is already wider
+than the real one):
+
+| S | Meal doses | Score | Gate | Below 70 % | Fair drop per unit | Fair drop, no carbs eaten | Minutes to half |
+|---|---|---|---|---|---|---|---|
+| 1 (grid 7) | | 0.204 | passed | 2.18 | 19.2 | 38.5 | 107.5 |
+| 1.5 | to the power 1 | 0.153 | passed | 1.98 | 29.5 | 51.4 | 100 |
+| 1.5 | to the power 0.5 | 0.128 | passed | 2.85 | 27.9 | 43.4 | 100 |
+| 2.0 | to the power 1 | 0.118 | passed | 2.26 | 35.4 | 54.7 | 100 |
+| 2.0 | to the power 0.5 | 0.193 | passed | 3.84 | 32.9 | 51.6 | 105 |
+
+A first grid of this kind is not reported: with action scaled and neither insulin types nor the rescue gut on, the
+simulator still ran the unscaled bodies (fixed, with a test). Speed R from 1 to 2.2 moved the half-drop time by 5
+minutes at most in every setting, so the slow fall is not set by p2u and ki.
+
+**What the correction statistic measures (the decisive measure).** The like-for-like statistic counts only logged
+carbohydrate on both sides, because real records hide unlogged carbohydrate too. In the simulator, 49 % of the
+logged-only fair windows (on both seeds, and in every arm) hold carbohydrate the person ate and did not log. In the
+windows with none eaten, the grid-7 simulator lowers glucose by 38.5 and 30.4 mg/dL per unit on the two seeds (82 and
+83 people with three windows or more), against the real logged-only 38.1. So a simulated correction is very often a
+response to an unlogged meal or rescue, which then offsets it, and the bodies need no scaling for the drop per unit.
+Real glucose before a fair correction is flat (rising 0.2 mg/dL a minute); simulated glucose rises 0.3 to 0.4 before
+the logged-only windows and 0.7 to 0.8 before the carbohydrate-free ones. That is the second handle: simulated people
+correct into glucose still rising from a meal eaten one to three hours before, which real people rarely do. Both point
+to the generator's logging and correction timing (`log_prob`, 45 to 100 % of meals logged; half the rescues logged;
+corrections at the next check above the threshold, whatever the trend), which grid 7 does not set, rather than to
+insulin action. The speed gap is real in the carbohydrate-free windows too (half the drop at 105 minutes against
+82.5), and neither the speed scaling nor the insulin types close it.
+
+**With and without, two seeds** (S = 1.5, R = 2, meal doses to the power 0.5; seed 20261201, seed 20261205 in
+brackets):
+
+| Measure | Real | Grid 7 | + action | + action + insulin types | + action + rescue gut | All three |
+|---|---|---|---|---|---|---|
+| Score | | 0.204 (0.210) | 0.128 (0.140) | 0.246 (0.243) | 0.161 (0.171) | 0.293 (0.290) |
+| Score without the fair drop per unit | | 0.151 (0.156) | 0.108 (0.119) | 0.228 (0.232) | 0.145 (0.157) | 0.278 (0.286) |
+| Realism gate | | passed (passed) | passed (passed) | passed (passed) | passed (passed) | passed (passed) |
+| Time in range % | 69.7 | 69.4 (69.0) | 65.8 (66.5) | 63.0 (63.2) | 65.4 (65.6) | 62.2 (62.8) |
+| Below 70 % | 2.3 | 2.18 (2.23) | 2.85 (3.03) | 3.55 (3.62) | 3.05 (3.16) | 3.67 (3.82) |
+| Below 54 % | 0.4 | 0.27 (0.27) | 0.40 (0.42) | 0.60 (0.62) | 0.57 (0.60) | 0.77 (0.79) |
+| Above 250 % | 5.7 | 5.1 (4.7) | 6.1 (6.0) | 7.6 (7.6) | 6.3 (6.2) | 7.7 (7.7) |
+| Rise after a meal | 45.0 | 49.8 (49.3) | 44.9 (43.9) | 53.3 (52.9) | 46.7 (47.2) | 56.9 (57.0) |
+| Fair drop per unit, logged-only | 38.1 | 19.2 (19.1) | 27.9 (27.4) | 25.2 (27.2) | 28.1 (28.4) | 25.0 (27.5) |
+| Fair drop per unit, no carbohydrate eaten | | 38.5 (30.4) | 43.4 (41.3) | 54.8 (44.7) | 42.8 (41.3) | 45.9 (39.5) |
+| Fair minutes to half the drop | 82.5 | 107.5 (110) | 100 (102.5) | 115 (115) | 100 (102.5) | 115 (115) |
+| Loop drop per unit | 48.9 | 17.8 (17.5) | 24.5 (28.8) | 28.3 (27.0) | 26.2 (28.9) | 30.2 (26.1) |
+| Glucose 30 / 60 min after a low | 78 / 105 | 71.7 / 88.0 | 71.1 / 90.0 | 69.5 / 87.9 | 66.9 / 93.2 | 66.1 / 90.8 |
+| Highest within 2 h of a low | 140.2 | 118.6 (116.8) | 119.9 (120.2) | 121.4 (119.7) | 147.2 (145.4) | 148.0 (144.5) |
+| Fortnights reading 40 or 400 | 0.64 | 0.46 (0.47) | 0.56 (0.58) | 0.68 (0.67) | 0.65 (0.65) | 0.74 (0.75) |
+| People outside 40 to 400 | | 304 (288) | 403 (421) | 523 (517) | 446 (460) | 546 (578) |
+
+The real per-person spread of the fair drop per unit (10th to 90th percentile 17.6 to 67.6) is narrower than every
+simulated one (about 5 to 77 in grid 7, 9 to 89 with the action scaling), so no extra spread was added.
+
+**Verdicts** (rule at the top of this file: on only if, in windows that truly have no carbohydrate, the scaling is
+still needed to match the real 38 without breaking the gate).
+
+- **Scaled insulin action: keep off by default.** Without it the carbohydrate-free drop is already 30 to 38.5 per
+  unit against 38; with it 41 to 43, past the real value. It does improve the population on the other targets (score
+  without the correction term 0.11 to 0.12 against 0.15 to 0.16: the rise after a meal, time below 54 and the tails
+  come to the real values) at the cost of time below 70 (2.9 to 3.0 against 2.3) and time in range (66 against 70).
+  That gain is a calibration effect of firmer bodies, not evidence about insulin action, and is recorded here for a
+  later behaviour grid. The fitted values stay in `simulation.yaml` behind the switch.
+- **Insulin types on top of it: keep off.** With the action scaling they still slow corrections (115 minutes to half
+  the drop against 100) and move every gate target away from MetaboNet (score 0.25 against 0.13).
+- **Rescue gut on top of it:** it again brings the rebound after a low to the real one (145 to 147 against 140, where
+  the scaled bodies alone reach 120) and costs about 4 mg/dL 30 minutes on. It stays on, as section 4 decided on the
+  default bodies.
+- **Next:** the logging and correction timing. The share of meals and rescues logged, and a correction rule that waits
+  for glucose to stop rising, are behaviour settings to fit on the logged-only fair statistic and the rise before it;
+  that is where the 19 against 38 gap lives.
+
 ## Supplement: the second seed of the first measurement
 
 Seed 20261205 draws a different 1,000 people and repeats every direction above. Original, insulin types, rescue
@@ -352,13 +448,16 @@ changes each addition makes.
 The full outputs, with every gate row and every aimed statistic, are beside this file:
 `ADDITIONS_s20261201.json` and `ADDITIONS_s20261205.json` (sections 1 to 3; written before the fair correction
 statistic existed), `ADDITIONS_GRID7_s20261201.json` (the grid) and `ADDITIONS_RECALIBRATED_s20261201.json` and
-`ADDITIONS_RECALIBRATED_s20261205.json` (section 4). They were written by:
+`ADDITIONS_RECALIBRATED_s20261205.json` (section 4), and `ADDITIONS_ACTION_GRID_s20261201.json` and
+`ADDITIONS_ACTION_s20261201.json` / `ADDITIONS_ACTION_s20261205.json` (section 5). They were written by:
 
 ```bash
 uv run python -m synthetic.gpu.additions --arms variants --units --people 1000 --days 14 --seed 20261201 \
   --train <MetaboNet train.parquet> --manifest <manifest_v1.json> --out <folder>
 uv run python -m synthetic.gpu.additions --arms grid:GRID7 ...
 uv run python -m synthetic.gpu.additions --arms final:GRID7:prebolus_rescue_notice_meals ...
+uv run python -m synthetic.gpu.additions --arms action:1.5,2.0:2.0:0.0:1.0 ...      # and :0.5
+uv run python -m synthetic.gpu.additions --arms action_final:1.5:0.0:2.0:0.5 ...
 ```
 
 Grid and final arms are built on grid 6 (`GRID6_SETTING` in `synthetic.gpu.calibrate`) and name both additions, so

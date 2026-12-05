@@ -36,12 +36,12 @@ from synthetic.gpu import check as LC
 from synthetic.gpu import generator_behaviour as BT
 from synthetic.gpu import life as BL
 
-OFF = {"insulin_types": False, "rescue_gut": False}
+OFF = {"insulin_types": False, "rescue_gut": False, "insulin_action": False}
 VARIANTS = {
     "original": OFF,
     "insulin_types": {**OFF, "insulin_types": True},
     "rescue_gut": {**OFF, "rescue_gut": True},
-    "both": {"insulin_types": True, "rescue_gut": True},
+    "both": {**OFF, "insulin_types": True, "rescue_gut": True},
 }
 
 
@@ -133,7 +133,9 @@ def summarise_events(per_person: list[list[tuple]], names) -> dict:
         col = pooled[:, j]
         res[name] = {"pooled_p25_median_p75": [round(float(np.nanpercentile(col, q)), 1) for q in (25, 50, 75)]
                      if len(col) else None,
-                     "median_of_people": round(float(np.nanmedian(people[:, j])), 1) if len(people) else None}
+                     "median_of_people": round(float(np.nanmedian(people[:, j])), 1) if len(people) else None,
+                     "people_p10_p25_p75_p90": [round(float(np.nanpercentile(people[:, j], q)), 1)
+                                                for q in (10, 25, 75, 90)] if len(people) else None}
     return res
 
 
@@ -151,6 +153,10 @@ def aimed(series) -> dict:
            "correction_fair_steady": summarise_events([[e for e in correction_response(*s[:4]) if abs(e[3]) <= 0.5]
                                                        for s in fair], CORRECTION),
            "low": summarise_events([low_recovery(s[0]) for s in series], LOW)}
+    if series and len(series[0]) > 5:
+        # simulator only: the fair corrections with every carbohydrate eaten counted, logged or not
+        res["correction_fair_eaten"] = summarise_events(
+            [correction_response(s[0], s[1], s[5], s[3]) for s in fair], CORRECTION)
     blocks = [b for s in series for b in bound_blocks(s[0])]
     res["bound"] = {"blocks": len(blocks), "share_touching_40_or_400": round(float(np.mean(blocks)), 4) if blocks else None}
     return res
@@ -310,7 +316,7 @@ def simulate(plans, life, days, seed, workers, generator=None, device="cuda"):
         if m:
             m["_mode"] = mode
             metrics.append(m)
-        series.append((g, bol, logged, basal, mode))
+        series.append((g, bol, logged, basal, mode, o["carb"][b]))
     types = {}
     for x in extras:
         key = f"{BL.MODE_NAMES[x.mode]}:{x.insulin_type}"
@@ -360,6 +366,24 @@ def arms_of(spec: str) -> dict:
     of grid 6. Every arm names both additions, so it does not depend on today's defaults."""
     if spec == "variants":
         return {k: (v, None) for k, v in VARIANTS.items()}
+    if spec.startswith("action:"):
+        # action:S1,S2:R1,R2[:SD[:MEAL]] -- insulin action scaled on today's defaults, no other addition
+        _, ss, rs, *rest = spec.split(":")
+        sd = float(rest[0]) if rest else 0.0
+        meal = float(rest[1]) if len(rest) > 1 else 1.0
+        return {f"action_s{s_}_r{r_}_sd{sd}_meal{meal}": (
+            {**OFF, "insulin_action": True, "action_sensitivity": (float(s_), sd), "action_speed": (float(r_), 0.0),
+             "action_meal_doses": meal}, None) for s_ in ss.split(",") for r_ in rs.split(",")}
+    if spec.startswith("action_final:"):
+        # action_final:S:SD:R[:MEAL] -- today's defaults; the action scaling alone, with insulin types, with the rescue gut,
+        # and with both
+        _, s_, sd, r_, *meal = spec.split(":")
+        act = {"insulin_action": True, "action_sensitivity": (float(s_), float(sd)), "action_speed": (float(r_), 0.0),
+               "action_meal_doses": float(meal[0]) if meal else 1.0}
+        return {"grid7": (OFF, None), "action": ({**OFF, **act}, None),
+                "action_insulin_types": ({**OFF, **act, "insulin_types": True}, None),
+                "action_rescue_gut": ({**OFF, **act, "rescue_gut": True}, None),
+                "action_both": ({**act, "insulin_types": True, "rescue_gut": True}, None)}
     from synthetic.gpu import calibrate as CAL
     kind, name, *entry = spec.split(":")
     grid = getattr(CAL, name)

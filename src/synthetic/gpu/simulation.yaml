@@ -83,3 +83,8 @@ behaviour:
   lyumjev_share: {loop: 0.0, pump: 0.0, mdi: 0.0}       # none in MetaboNet; about 4 % of UK dispensing in 2026
   regular_share: {loop: 0.0, pump: 0.04, mdi: 0.075}
   rescue_gut: true                  # rescue carbs through a fast gut of their own; false: the meal gut, as in the original
+  insulin_action: false             # false: the template bodies' insulin action, as in the original; the values below are
+                                    # the fitted setting of ADDITIONS.md section 5, used only when this is true
+  action_sensitivity: [1.5, 0.0]    # median multiplier of Vmx and kp3, and its log-scale SD across people
+  action_speed: [2.0, 0.0]          # median multiplier of p2u and ki, and its log-scale SD across people
+  action_meal_doses: 0.5            # power of (template / body correction factor) on meal doses; 0 keeps them
