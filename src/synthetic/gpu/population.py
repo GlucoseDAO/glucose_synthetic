@@ -23,7 +23,9 @@ One ``person_NNNNN.npz`` per person, readable by the forecasting repository's tr
   to the body), ``carb`` (g per step, as eaten: stage 1 is ideal data), ``logged`` (g per step, as the person logged
   it, for stage 2), ``bolus`` (U per step of the boluses within ``ins``);
 - the person: ``base_name``, ``mode`` (loop, pump or mdi), ``loop``, ``bw``, ``cr`` and ``cf`` (the body's true carb
-  ratio and correction factor), ``cr_set`` and ``cf_set`` (what the person uses), ``dynamics``;
+  ratio and correction factor), ``cr_set`` and ``cf_set`` (what the person uses), ``dynamics``, ``insulin_type``
+  (``template`` for the original model's insulin, else standard, fiasp, lyumjev or regular) and ``insulin_tau`` (its
+  absorption delay in minutes); ``rescue`` (g per step of the carbs eaten for lows, within ``carb``);
 - per branch: ``kind``, ``step`` (the five-minute step of the branch start), ``scale``, ``dcho`` and ``dins`` (the
   change in g and U), ``trace`` and ``base_trace`` (49 sensor readings from the branch start, five minutes apart),
   ``trace_true`` and ``base_trace_true`` (the same, noise-free).
@@ -85,41 +87,51 @@ def choose_moments(plan, extra, index, seed, days, moments, random_moments):
 
 class Recorder:
     """Wraps ``Patients.step`` of a batch: saves the state of the people who branch at this minute, before the minute
-    is simulated, and records the carbs announced and the insulin delivered every minute."""
+    is simulated, and records the carbs announced, the rescue carbs and the insulin delivered every minute."""
 
     def __init__(self, pts, snaps: dict[int, list[int]], B: int, T: int, device, dtype):
         self.pts, self.snaps, self.minute = pts, snaps, 0
+        self.keys = STATE + (("ubuf",) if pts.tau is not None else ())
         self.cho = torch.zeros(B, T, dtype=dtype, device=device)
+        self.rescue = torch.zeros(B, T, dtype=dtype, device=device)
         self.ins = torch.zeros(B, T, dtype=dtype, device=device)
         self.saved: dict[tuple[int, int], dict] = {}
         self._step = pts.step
         pts.step = self.step
 
-    def step(self, cho, insulin):
+    def step(self, cho, insulin, rescue=None):
         m = self.minute
         people = self.snaps.get(m)
         if people:
             idx = torch.as_tensor(people, device=self.cho.device)
-            rows = {k: getattr(self.pts, k)[idx].clone() for k in STATE}
+            rows = {k: getattr(self.pts, k)[idx].clone() for k in self.keys}
             for j, b in enumerate(people):
                 self.saved[(b, m)] = {k: v[j] for k, v in rows.items()}
         self.cho[:, m] = cho
         self.ins[:, m] = insulin
-        self._step(cho, insulin)
+        if rescue is None:
+            self._step(cho, insulin)
+        else:
+            self.rescue[:, m] = rescue
+            self._step(cho, insulin, rescue)
         self.minute += 1
 
 
 @torch.no_grad()
-def rollouts(params, states, mult, cho, ins, noise, st, smin, smax, device, dtype, substeps=16):
-    """Run N futures of FUTURE_MIN minutes from saved states. ``params`` (N, P); ``mult`` (N, F, 5); ``cho`` and
-    ``ins`` (N, F) per minute; ``noise`` (N, F // st + 1) sensor noise from the branch start. Returns the sensor and
-    the noise-free readings every five minutes, (N, F // STEP + 1) each."""
+def rollouts(params, states, mult, cho, ins, noise, st, smin, smax, device, dtype, substeps=16, tau=None,
+             rescue=None):
+    """Run N futures of FUTURE_MIN minutes from saved states. ``params`` (N, P); ``mult`` (N, F, 5); ``cho``,
+    ``ins`` and ``rescue`` (N, F) per minute; ``noise`` (N, F // st + 1) sensor noise from the branch start; ``tau``
+    (N,) the insulin delays, or None; ``rescue`` None when the body has no rescue gut. Returns the sensor and the
+    noise-free readings every five minutes, (N, F // STEP + 1) each."""
     t = lambda a: torch.as_tensor(a, dtype=dtype, device=device)  # noqa: E731
-    pts = U.Patients(t(params), torch.stack([s["x"] for s in states]).to(dtype), substeps)
-    for k in STATE[1:]:
+    pts = U.Patients(t(params), torch.stack([s["x"] for s in states]).to(dtype), substeps,
+                     tau=None if tau is None else t(tau), rescue_gut=rescue is not None)
+    for k in STATE[1:] + (("ubuf",) if tau is not None else ()):
         v = torch.stack([s[k] for s in states])
         setattr(pts, k, v if v.dtype == torch.bool else v.to(dtype))
     mult, cho, ins, noise = t(mult), t(cho), t(ins), t(noise)
+    rescue = None if rescue is None else t(rescue)
     F = cho.size(1)
     true, sensor = [], []
     for minute in range(F + 1):
@@ -131,7 +143,10 @@ def rollouts(params, states, mult, cho, ins, noise, st, smin, smax, device, dtyp
         if minute == F:
             break
         pts.set_varying(mult[:, minute])
-        pts.step(cho[:, minute], ins[:, minute])
+        if rescue is None:
+            pts.step(cho[:, minute], ins[:, minute])
+        else:
+            pts.step(cho[:, minute], ins[:, minute], rescue[:, minute])
     return torch.stack(sensor, 1).cpu().numpy(), torch.stack(true, 1).cpu().numpy()
 
 
@@ -162,11 +177,13 @@ def generate(indices, args, device="cuda", dtype=torch.float32):
     out = batch.run()
     t1 = time.time()
     cho_min, ins_min = rec.cho.cpu().numpy(), rec.ins.cpu().numpy()
+    res_min = rec.rescue.cpu().numpy() if life.rescue_gut else None
+    tau_all = BL.taus(extras)
     pend_after = batch.pend.cpu().numpy()  # every bolus asked for, minute by minute
     o = {k: v.double().cpu().numpy() if v.is_floating_point() else v.cpu().numpy() for k, v in out.items()}
     noise = batch.noise.cpu().numpy()
     st, smin, smax = batch.st, batch.smin, batch.smax
-    base_params = np.stack([p.params for p in plans])
+    base_params = np.stack(BL.bodies(plans, extras))
     # Build every future: one base per (person, minute), one changed per branch.
     jobs = []      # (person, start minute, change g, change U, offset of the change)
     for b, br in enumerate(branches):
@@ -193,7 +210,9 @@ def generate(indices, args, device="cuda", dtype=torch.float32):
         mult = np.stack([batch.mult_cpu[b, m:m + F] for b, m in zip(bs, ms)])
         nz = np.stack([noise[b, m // st: m // st + F // st + 2] for b, m in zip(bs, ms)])
         states = [rec.saved[(b, m)] for b, m in zip(bs, ms)]
-        s_, t_ = rollouts(base_params[bs], states, mult, cho, ins, nz, st, smin, smax, device, dtype, args.substeps)
+        res = None if res_min is None else np.stack([res_min[b, m:m + F] for b, m in zip(bs, ms)])
+        s_, t_ = rollouts(base_params[bs], states, mult, cho, ins, nz, st, smin, smax, device, dtype, args.substeps,
+                          tau=None if tau_all is None else tau_all[bs], rescue=res)
         results_s.append(s_)
         results_t.append(t_)
     sensor, true = np.concatenate(results_s), np.concatenate(results_t)
@@ -216,6 +235,8 @@ def generate(indices, args, device="cuda", dtype=torch.float32):
             cr=np.array(float(x.cr_true)), cf=np.array(float(x.cf_true)),
             cr_set=np.array(float(x.cr)), cf_set=np.array(float(x.cf)),
             dynamics=np.array([float(p.params[list(U.PARAMS).index(k)]) for k in DYNAMICS]),
+            insulin_type=np.array(x.insulin_type), insulin_tau=np.array(float(x.tau)),
+            rescue=o["rescue"][b].astype(np.float32),
             out_of_bounds=np.array(bool(o["out_of_bounds"][b])),
             # the unchanged future against the factual run, mg/dL: 0 up to rounding if the replay is faithful
             replay_diff=np.array(float(max((np.abs(true[k] - o["gsub"][b][m // STEP: m // STEP + FUTURE_MIN // STEP + 1]).max()

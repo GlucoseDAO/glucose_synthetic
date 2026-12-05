@@ -91,6 +91,14 @@ a high above 300 wakes them 5 to 30 % of the time, and above 350 half the time.
 The infusion site's absorption varies 20 % from one site to the next. The insulin need varies from day to day (target
 by 8 mg/dL, basal by 10 %), and people modelled as cycling get a 28-day cycle.
 
+**Additions beyond the original model, switched by setting.** Each is measured in
+[ADDITIONS.md](ADDITIONS.md). `insulin_types` gives each person a rapid-acting insulin and an absorption delay
+(`synthetic.gpu.insulin`): Fiasp for 15 % of loop users, regular human insulin for 4 % of pump users and 7.5 % of
+people who inject, ultra-rapid lispro for nobody, and the standard analogue for everyone else, the shares MetaboNet
+records by delivery mode. `rescue_gut` sends the carbohydrate eaten for a low through a fast gut of its own (the
+glucose-drink fit of Dalla Man 2006, emptying thresholds fixed in grams) instead of the meal's. With both off the
+simulator is the original model.
+
 **Illness, as it stands and as it changes next.** An illness is an occasion lasting 5 to 9 days, about 3 a year,
 which is about 20 sick days a year (most colds last a week; people report only the severe part).
 Until 3 December the calibration used the generator's code test setting of 6 a month, which put people sick on most

@@ -54,6 +54,12 @@ relative to a 70 kg adult (``portion_ref_kg``), since the generator gives every 
 **Bound.** A person whose noise-free glucose leaves 40 to 400 mg/dL is flagged (``out_of_bounds``); the caller
 rejects and redraws them and reports how many.
 
+**Insulin types and rescue carbohydrates** (``docs/synthetic/ADDITIONS.md``), both off unless the settings switch them
+on. With ``insulin_types`` each person gets a rapid-acting insulin, drawn per delivery mode from the shares MetaboNet
+records (standard lispro or aspart, Fiasp, ultra-rapid lispro, regular human), and :mod:`synthetic.gpu.insulin` turns
+it into their own absorption rates and an absorption delay. With ``rescue_gut`` the carbohydrates eaten for a low go
+through a fast gut of their own (:mod:`synthetic.gpu.patient`), not the meal's.
+
 Random numbers for everything here come from streams of their own (``[sim_seed, 41]`` and on), so the generator's
 draws, and with them the people, the meals and the sensor noise, are those of ``generator_behaviour.plan``.
 """
@@ -62,13 +68,14 @@ from __future__ import annotations
 import math
 import os
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
 import torch
 
 from synthetic.gpu import generator_behaviour as BT
+from synthetic.gpu import insulin as IN
 from synthetic.gpu import patient as U
 from synthetic.generators import uva_padova as up
 
@@ -133,6 +140,12 @@ class Life:
     correction_target: tuple
     low_bound: float
     high_bound: float
+    # Additions beyond the original model; the defaults reproduce it (docs/synthetic/ADDITIONS.md).
+    insulin_types: bool = False
+    fiasp_share: dict = field(default_factory=lambda: {LOOP: 0.0, PUMP: 0.0, MDI: 0.0})
+    lyumjev_share: dict = field(default_factory=lambda: {LOOP: 0.0, PUMP: 0.0, MDI: 0.0})
+    regular_share: dict = field(default_factory=lambda: {LOOP: 0.0, PUMP: 0.0, MDI: 0.0})
+    rescue_gut: bool = False
 
     @classmethod
     def load(cls, path: Path | None = None, **overrides) -> "Life":
@@ -172,6 +185,9 @@ class Extra:
     corr_target: float = 0.0  # set by fit_settings
     cf: float = 0.0
     bias: float = 1.0
+    insulin_type: str = "template"   # "template" is the original model's insulin (insulin_types off)
+    params: np.ndarray = None        # the body with its insulin type's absorption rates (None: the plan's own)
+    tau: float = 0.0                 # minutes of absorption delay
 
 
 def _u(rng, r):
@@ -262,19 +278,42 @@ def plan_life(p: BT.Plan, tuning, life: Life, days: int, seed: int) -> Extra:
     prebed = np.zeros_like(asleep)
     k = int(life.prebed_hours * 12)
     prebed[:-k] = asleep[k:] & ~asleep[:-k]
-    return Extra(meals=meals, logged=logged, notice=_u(rng, life.low_notice), asleep=asleep, prebed=prebed, gap=float(life.correction_gap_min[mode]), wake_low=_u(rng, life.wake_on_low[mode]), wake_high=_u(rng, life.wake_on_high),
+    kind, body, tau = "template", None, 0.0
+    if life.insulin_types:
+        # A stream of its own, so every other draw, and with it every person, stays as it was.
+        kind = IN.draw_type(np.random.default_rng([p.sim_seed, 53]), life.fiasp_share[mode], life.lyumjev_share[mode],
+                            life.regular_share[mode])
+        body, tau = IN.apply_type(p.params, kind, pump=mode != MDI)
+    return Extra(insulin_type=kind, params=body, tau=tau, meals=meals, logged=logged, notice=_u(rng, life.low_notice), asleep=asleep, prebed=prebed, gap=float(life.correction_gap_min[mode]), wake_low=_u(rng, life.wake_on_low[mode]), wake_high=_u(rng, life.wake_on_high),
                  mode=mode, la=la, boluses=bol, site_eff=site_eff, site_start=site_start, loop_on=loop_on,
                  checks_p=checks / (DAY / STEP), stack=_u(rng, life.stack[mode]), pen=pen,
                  rescue_g=float(np.clip(_u(rng, life.rescue_g_per_kg) * float(p.params[0]), 8.0, 35.0)), u=rng.random((T // STEP, 6)))
 
 
 @torch.no_grad()
-def titrate(plans, device="cuda", dtype=torch.float32, hours=6):
+def bodies(plans, extras):
+    """Each person's parameter vector, with their insulin type's absorption rates where they have one."""
+    if extras is None:
+        return [p.params for p in plans]
+    return [x.params if x.params is not None else p.params for p, x in zip(plans, extras)]
+
+
+def taus(extras):
+    """Each person's insulin absorption delay, or None when no person has an insulin type (the original model)."""
+    if extras is None or all(x.insulin_type == "template" for x in extras):
+        return None
+    return np.array([x.tau for x in extras])
+
+
+def titrate(plans, device="cuda", dtype=torch.float32, hours=6, extras=None):
     """Each body's correction factor (mg/dL per U) at raised glucose and carb ratio (g per U): an untouched arm, a
-    meal of 1.5 g/kg at minute 0, and the same meal with 1 U, all at the scheduled basal."""
+    meal of 1.5 g/kg at minute 0, and the same meal with 1 U, all at the scheduled basal. With ``extras``, each body
+    has its insulin type."""
     B = len(plans)
     t = lambda a: torch.as_tensor(np.stack(a), dtype=dtype, device=device)  # noqa: E731
-    pts = U.Patients(t([p.params for p in plans]).repeat(3, 1), t([p.x0 for p in plans]).repeat(3, 1), 16)
+    tau = taus(extras)
+    pts = U.Patients(t(bodies(plans, extras)).repeat(3, 1), t([p.x0 for p in plans]).repeat(3, 1), 16,
+                     tau=None if tau is None else t(tau).repeat(3))
     basal = t([p.sched[0] for p in plans]).repeat(3)
     grams = t([1.5 * float(p.params[0]) for p in plans])
     zero = torch.zeros(3 * B, dtype=dtype, device=device)
@@ -298,7 +337,7 @@ def titrate(plans, device="cuda", dtype=torch.float32, hours=6):
 def fit_settings(plans, extras, life: Life, device="cuda"):
     """Give each person settings measured on their own body (:func:`titrate`), with a per-person error; rescale the
     meal boluses from the template's carb ratio to theirs."""
-    cf, cr, peak = titrate(plans, device)
+    cf, cr, peak = titrate(plans, device, extras=extras)
     for p, x, cf_b, cr_b in zip(plans, extras, cf, cr):
         rng_b = np.random.default_rng([p.sim_seed, 47])
         x.bias = float(rng_b.uniform(*life.dose_bias))
@@ -325,6 +364,14 @@ class LifeBatch(BT.Batch):
         super().__init__(plans, tuning, days, device, dtype, substeps, compile)
         t = lambda a: torch.as_tensor(np.stack(a), dtype=dtype, device=device)  # noqa: E731
         self.life = life
+        tau = taus(extras)
+        if tau is not None or life.rescue_gut:
+            # The bodies with their insulin types and the rescue gut; the plan's own bodies otherwise.
+            self.pts = U.Patients(t(bodies(plans, extras)), t([p.x0 for p in plans]), substeps,
+                                  tau=None if tau is None else t(tau), rescue_gut=life.rescue_gut)
+            if compile:
+                self.pts.compile()
+        self.rescue = torch.zeros(len(plans), days * DAY, dtype=dtype, device=device) if life.rescue_gut else None
         self.mode = torch.as_tensor([x.mode for x in extras], device=device)
         self.loop = self.mode == LOOP
         self.pend = t([x.boluses for x in extras])
@@ -351,6 +398,7 @@ class LifeBatch(BT.Batch):
         dev, dt = self.dev, self.dt
         z = lambda: torch.zeros(B, n, dtype=dt, device=dev)  # noqa: E731
         cgm_out, gsub_out, ins_out, carb_out, log_out = z(), z(), z(), z(), z()
+        bol_out, res_out = z(), z()
         g0 = self.pts.gsub()
         hist = torch.stack([g0] * 4, 1)
         hlen = 1
@@ -437,7 +485,8 @@ class LifeBatch(BT.Batch):
                 res = awake & ((((cgm < 70) & (first | again)) & ~just_ate & noticed)
                                | ((cgm < 55) & (minute - last_res >= 10) & (slope <= 0.5)))
                 grams = self.rescue_g * (life.rescue_overtreat[0] + (life.rescue_overtreat[1] - life.rescue_overtreat[0]) * u[:, 2])
-                self.meals[:, minute] += torch.where(res, grams, zero)
+                (self.rescue if self.rescue is not None else self.meals)[:, minute] += torch.where(res, grams, zero)
+                res_out[:, step] += torch.where(res, grams, zero)
                 self.logged[:, minute] += torch.where(res & (u[:, 3] < 0.5), grams, zero)
                 last_res = torch.where(res, minute, last_res)
                 cgm_out[:, step] = cgm
@@ -449,13 +498,19 @@ class LifeBatch(BT.Batch):
             bolus = self.pend[:, minute]
             iob = iob + bolus
             insulin = torch.where(pump, (delivered + bolus) * eff, bolus + la)
-            self.pts.step(self.meals[:, minute], insulin)
+            eat = self.meals[:, minute]
+            if self.rescue is None:
+                self.pts.step(eat, insulin)
+            else:
+                self.pts.step(eat, insulin, self.rescue[:, minute])
+                eat = eat + self.rescue[:, minute]
             ins_out[:, step] += insulin
-            carb_out[:, step] += self.meals[:, minute]
-            eaten = eaten + self.meals[:, minute]
+            bol_out[:, step] += torch.where(pump, bolus * eff, bolus)
+            carb_out[:, step] += eat
+            eaten = eaten + eat
             if minute % STEP == STEP - 1:
                 eaten = eaten * eat_decay
             log_out[:, step] += self.logged[:, minute]
         bad = (lo_seen < life.low_bound) | (hi_seen > life.high_bound)
         return {"cgm": cgm_out, "gsub": gsub_out, "ins": ins_out, "carb": carb_out, "logged": log_out,
-                "mode": self.mode, "out_of_bounds": bad, "gsub_min": lo_seen, "gsub_max": hi_seen}
+                "bolus": bol_out, "rescue": res_out, "mode": self.mode, "out_of_bounds": bad, "gsub_min": lo_seen, "gsub_max": hi_seen}

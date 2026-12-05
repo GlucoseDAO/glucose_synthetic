@@ -73,3 +73,11 @@ behaviour:
   # bound
   low_bound: 40.0
   high_bound: 400.0
+  # additions beyond the original UVA/Padova model, each measured in docs/synthetic/ADDITIONS.md
+  insulin_types: false              # false: every person keeps the template insulin (no delay), as in the original
+  # shares of rapid-acting insulin per delivery mode, from the bolus insulin MetaboNet records (2017 to 2022 trials);
+  # the rest get the standard analogue (lispro, aspart; glulisine counted with them)
+  fiasp_share: {loop: 0.15, pump: 0.0, mdi: 0.0}
+  lyumjev_share: {loop: 0.0, pump: 0.0, mdi: 0.0}       # none in MetaboNet; about 4 % of UK dispensing in 2026
+  regular_share: {loop: 0.0, pump: 0.04, mdi: 0.075}
+  rescue_gut: false                 # false: rescue carbs go through the meal gut, as in the original
