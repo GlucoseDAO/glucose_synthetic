@@ -667,8 +667,11 @@ drop further per unit, because part of what looked like a correction was a meal 
 from it. The correction statistic moves by up to 5 mg/dL between two runs of one arm, so its rows are a range.
 Carb entries alone on a pump stay too common (0.29 against 0.09); logged rescues are the likely rest.
 
-**Forecastability with and without.** Not yet measured on a population built with it; the logged channel alone did
-not move Timestral's reading (section 8), so little change is expected.
+**Forecastability with and without.** Unchanged. The second population rebuilt with calculator logging (20,000
+people, the same seed, identical to the original in every array but the logged carbs) reads 17.28 MARD under
+Timestral-28M zero-shot at 72 h of context, against 17.25 without it, with real iLet at 21.74 (R.182e in the
+forecasting repository). The addition changes only when carbs are entered, not the glucose, so it neither helps nor
+hurts this measure.
 
 **Zero-shot with and without.** Owed: the streamed forecaster reading logged carbs, trained on the second population
 as it is and on the same people with calculator logging, both scored on real people (R.188a and R.188b in the
