@@ -624,6 +624,12 @@ sources of real unpredictability that the simulator under-represents are unlogge
 sensor artefacts and day-to-day changes in insulin sensitivity; each is a candidate addition, to be judged by this
 measure as well as the gate.
 
+**Zero-shot with and without.** The streamed JEPA trio of the forecasting repository, trained on the second
+population instead of the first, forecasts real people worse: mean MARD over 30 to 120 minutes 25.12 against 24.56 on
+full corrected iLet, and level on MetaboNet's validation people (24.44 against 24.42); the run is R.182a there,
+against R.172b. So grid 7 and the rescue gut, taken together, pass the gate and cost zero-shot. Until an addition that
+raises forecastability is in, models train on the first realistic population.
+
 ## Supplement: the second seed of the first measurement
 
 Seed 20261205 draws a different 1,000 people and repeats every direction above. Original, insulin types, rescue
