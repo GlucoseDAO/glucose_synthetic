@@ -472,6 +472,14 @@ def arms_of(spec: str) -> dict:
         return {"grid7": (base, None), "wizard": ({**base, "wizard_logging": True}, None),
                 "wizard_no_late": ({**base, "wizard_logging": True,
                                     "late_log_share": {BL.LOOP: 0.0, BL.PUMP: 0.0, BL.MDI: 0.0}}, None)}
+    if spec == "logging_tune":
+        # section 9, round 2: more meals through the calculator, fewer logged alone (shares loop, pump, injections)
+        base = {**OFF, "rescue_gut": True, "wizard_logging": True}
+        m = lambda a, b, c: {BL.LOOP: a, BL.PUMP: b, BL.MDI: c}  # noqa: E731
+        return {"wizard": (base, None),
+                "tune_a": ({**base, "wizard_share": m(0.8, 1.0, 0.6), "alone_log_share": m(0.5, 0.2, 0.7)}, None),
+                "tune_b": ({**base, "wizard_share": m(0.8, 1.0, 0.6), "alone_log_share": m(0.3, 0.1, 0.5)}, None),
+                "tune_c": ({**base, "wizard_share": m(0.9, 1.0, 0.7), "alone_log_share": m(0.3, 0.1, 0.5)}, None)}
     if spec == "meals":
         # meal composition, piece by piece, on today's defaults (grid 7, rescue gut on)
         base = {**OFF, "rescue_gut": True}

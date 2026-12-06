@@ -176,6 +176,7 @@ class Life:
     wizard_logging: bool = False
     wizard_share: dict = field(default_factory=lambda: {LOOP: 0.0, PUMP: 0.0, MDI: 0.0})   # bolused meals entered with the bolus
     late_log_share: dict = field(default_factory=lambda: {LOOP: 0.0, PUMP: 0.0, MDI: 0.0})  # meals logged alone, entered late
+    alone_log_share: dict = field(default_factory=lambda: {LOOP: 1.0, PUMP: 1.0, MDI: 1.0})  # of the generator's logs, those kept without the calculator
     late_log_minutes: tuple = (15.0, 90.0)
 
     @classmethod
@@ -251,20 +252,21 @@ def wizard_logs(p: BT.Plan, meals: np.ndarray, logged: np.ndarray, given: dict, 
     meal at the minute it is eaten, apart from its bolus. Here a meal whose bolus was given is entered with that bolus,
     at the minute it was given, with the person's own count, at the mode's ``wizard_share``; any other meal is logged
     by the generator's own coin (``p.logged``), at the meal, or 15 to 90 minutes later at the mode's
-    ``late_log_share``. So a missed bolus loses the calculator's entry too, and an unlogged meal goes with a missed
-    bolus more often than chance. The draws come from a stream of their own, so nothing else about the person moves.
+    ``late_log_share``, keeping only the mode's ``alone_log_share`` of those logs (a pump user without a bolus rarely
+    opens the calculator to log). So a missed bolus loses the calculator's entry too, and an unlogged meal goes with a
+    missed bolus more often than chance. The draws come from a stream of their own, so nothing else about the person moves.
     """
     rng = np.random.default_rng([p.sim_seed, 71])
     delay = int(round(float(p.person.bolus_delay)))
     sigma = float(p.person.carb_count_sigma)
     out = np.zeros(T)
-    wiz, late = float(life.wizard_share[mode]), float(life.late_log_share[mode])
+    wiz, late, alone = float(life.wizard_share[mode]), float(life.late_log_share[mode]), float(life.alone_log_share[mode])
     for mm in np.flatnonzero(meals):
         counted = float(logged[mm]) if logged[mm] > 0 else max(float(meals[mm]) * float(np.exp(rng.normal(0.0, sigma))), 0.0)
         b = given.get(int(mm) + delay)
         if b is not None and rng.random() < wiz:
             out[b] += round(counted)
-        elif logged[mm] > 0:
+        elif logged[mm] > 0 and rng.random() < alone:
             at = int(mm) + (int(rng.uniform(*life.late_log_minutes)) if rng.random() < late else 0)
             if at < T:
                 out[at] += logged[mm]
