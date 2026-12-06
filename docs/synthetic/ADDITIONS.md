@@ -632,6 +632,48 @@ full corrected iLet, and level on MetaboNet's validation people (24.44 against 2
 against R.172b. So grid 7 and the rescue gut, taken together, pass the gate and cost zero-shot. Until an addition that
 raises forecastability is in, models train on the first realistic population.
 
+## 9. Carbs logged through the bolus calculator
+
+**What it is.** Real people enter most of their carbohydrate in the pump's or the app's bolus calculator, so the
+entry sits at the bolus. The generator logs each meal at the minute it is eaten, with a per-person chance and a
+miscount, and decides the bolus apart from the log. With `wizard_logging: true` (`synthetic.gpu.life.wizard_logs`), a
+meal whose bolus was given is entered with that bolus, at the minute it was given and with the person's own count, at
+the mode's `wizard_share`; any other meal keeps the generator's coin, but only the mode's `alone_log_share` of those
+logs is kept, and the mode's `late_log_share` of them are entered 15 to 90 minutes late. A missed bolus therefore also
+loses the calculator's entry, so unlogged meals go with missed boluses. The draws come from a stream of their own:
+the meals, boluses, bodies and glucose do not move, only the logged channel.
+
+**Source.** MetaboNet's own records, read by `scripts/counterfactual/logging_pattern.py` in the forecasting
+repository (R.185 there) and by `logging_summary` here on the realism command's fit people. Of 1,102 people who log
+carbs, 56 per cent of carb entries sit at the bolus's own five-minute step (a pump without a loop 91, with a loop 51,
+injections 38), 23 per cent have no bolus of 1 U or more within an hour, and 8 per cent are entered 15 minutes or
+more after the bolus. The first realistic population puts 6 per cent at the bolus and leaves 46 per cent alone.
+
+**Realism with and without** (1,000 people over 14 days, two seeds, today's defaults otherwise; R.187 and R.187b):
+
+| Measure | Real | Grid 7 | Calculator, round 1 | Calculator, kept |
+|---|---|---|---|---|
+| Carb entries at the bolus step | 0.56 | 0.07 | 0.40 | 0.56 |
+| Carb entries with no bolus within 1 h | 0.22 | 0.44 | 0.40 | 0.34 |
+| Boluses with carbs within 1 h | 0.74 | 0.64 | 0.77 | 0.72 |
+| meal_rise (gate), mg/dL | 45.0 | 52.9 | 47.5 | 44.3 |
+| Drop per unit of a correction with no logged carbs, mg/dL | 38.1 | 19.7 | 24 to 36 | 24 to 28 |
+| Gate passes | | both seeds | both seeds | both seeds |
+
+The kept shares are loop 0.8, pump 1.0, injections 0.6 through the calculator, and loop 0.3, pump 0.1, injections 0.5
+of the other logs kept (`simulation.yaml`). Two gains came without being fitted: the meal rise reaches the real value,
+because fewer meals are logged at the meal and more at a bolus given before it; and corrections with no logged carbs
+drop further per unit, because part of what looked like a correction was a meal eaten with a bolus and logged apart
+from it. The correction statistic moves by up to 5 mg/dL between two runs of one arm, so its rows are a range.
+Carb entries alone on a pump stay too common (0.29 against 0.09); logged rescues are the likely rest.
+
+**Forecastability with and without.** Not yet measured on a population built with it; the logged channel alone did
+not move Timestral's reading (section 8), so little change is expected.
+
+**Zero-shot with and without.** Owed: the streamed forecaster reading logged carbs, trained on the second population
+as it is and on the same people with calculator logging, both scored on real people (R.188a and R.188b in the
+forecasting repository). Until then the switch stays off.
+
 ## Supplement: the second seed of the first measurement
 
 Seed 20261205 draws a different 1,000 people and repeats every direction above. Original, insulin types, rescue

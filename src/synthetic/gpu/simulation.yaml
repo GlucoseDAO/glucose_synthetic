@@ -109,7 +109,7 @@ behaviour:
   breakfast_speed: 1.0              # breakfast's gut speed against other meals
   # carbs logged through the bolus calculator (ADDITIONS.md section 9); off reproduces grid 7
   wizard_logging: false
-  wizard_share: {loop: 0.6, pump: 0.97, mdi: 0.45}    # bolused meals entered with the bolus, at its minute
+  wizard_share: {loop: 0.8, pump: 1.0, mdi: 0.6}      # bolused meals entered with the bolus, at its minute (R.187b)
   late_log_share: {loop: 0.12, pump: 0.02, mdi: 0.2}  # meals logged alone that are entered late
   late_log_minutes: [15.0, 90.0]
-  alone_log_share: {loop: 1.0, pump: 1.0, mdi: 1.0}  # of meals logged without the calculator, the share kept
+  alone_log_share: {loop: 0.3, pump: 0.1, mdi: 0.5}  # of meals logged without the calculator, the share kept (R.187b)
