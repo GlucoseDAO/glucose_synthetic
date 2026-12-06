@@ -622,7 +622,9 @@ Timestral-28M's MARD on the population against real iLet's, nearer being better.
 `scripts/counterfactual/timestral_zeroshot.py` in the forecasting repository (the run is R.182c there). The likely
 sources of real unpredictability that the simulator under-represents are unlogged and mistimed meals, exercise,
 sensor artefacts and day-to-day changes in insulin sensitivity; each is a candidate addition, to be judged by this
-measure as well as the gate.
+measure as well as the gate. Serving the simulated people's logged carbohydrate instead of what they ate leaves
+the reading where it was (18.35 against 18.26 for the first population, 17.25 against 17.18 for the second; R.182d),
+so the carbohydrate channel is not what makes them easy to forecast.
 
 **Zero-shot with and without.** The streamed JEPA trio of the forecasting repository, trained on the second
 population instead of the first, forecasts real people worse: mean MARD over 30 to 120 minutes 25.12 against 24.56 on
