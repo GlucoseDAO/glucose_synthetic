@@ -171,6 +171,12 @@ class Life:
     diet_very_low_share: float = 0.0075
     meal_speed_log_sd: float = 0.0      # per-meal log-normal speed of the gut
     breakfast_speed: float = 1.0   # 1: meal doses scaled fully by the template's over the body's correction factor
+    # Carbohydrate logged through the bolus calculator (docs/synthetic/ADDITIONS.md, section 9); off reproduces grid 7,
+    # where every meal is logged at the minute it is eaten, apart from its bolus.
+    wizard_logging: bool = False
+    wizard_share: dict = field(default_factory=lambda: {LOOP: 0.0, PUMP: 0.0, MDI: 0.0})   # bolused meals entered with the bolus
+    late_log_share: dict = field(default_factory=lambda: {LOOP: 0.0, PUMP: 0.0, MDI: 0.0})  # meals logged alone, entered late
+    late_log_minutes: tuple = (15.0, 90.0)
 
     @classmethod
     def load(cls, path: Path | None = None, **overrides) -> "Life":
@@ -237,6 +243,34 @@ def _la_kernel():
 KERNEL = _la_kernel()
 
 
+def wizard_logs(p: BT.Plan, meals: np.ndarray, logged: np.ndarray, given: dict, mode: int, life: Life, T: int) -> np.ndarray:
+    """The carbohydrate a person logs when most of it goes through the bolus calculator (ADDITIONS.md, section 9).
+
+    Real records (MetaboNet, R.185 of the forecasting repository) carry most carb entries at the bolus's own
+    five-minute step: 91 per cent on a pump without a loop, 51 with a loop, 38 on injections. The generator logs each
+    meal at the minute it is eaten, apart from its bolus. Here a meal whose bolus was given is entered with that bolus,
+    at the minute it was given, with the person's own count, at the mode's ``wizard_share``; any other meal is logged
+    by the generator's own coin (``p.logged``), at the meal, or 15 to 90 minutes later at the mode's
+    ``late_log_share``. So a missed bolus loses the calculator's entry too, and an unlogged meal goes with a missed
+    bolus more often than chance. The draws come from a stream of their own, so nothing else about the person moves.
+    """
+    rng = np.random.default_rng([p.sim_seed, 71])
+    delay = int(round(float(p.person.bolus_delay)))
+    sigma = float(p.person.carb_count_sigma)
+    out = np.zeros(T)
+    wiz, late = float(life.wizard_share[mode]), float(life.late_log_share[mode])
+    for mm in np.flatnonzero(meals):
+        counted = float(logged[mm]) if logged[mm] > 0 else max(float(meals[mm]) * float(np.exp(rng.normal(0.0, sigma))), 0.0)
+        b = given.get(int(mm) + delay)
+        if b is not None and rng.random() < wiz:
+            out[b] += round(counted)
+        elif logged[mm] > 0:
+            at = int(mm) + (int(rng.uniform(*life.late_log_minutes)) if rng.random() < late else 0)
+            if at < T:
+                out[at] += logged[mm]
+    return out
+
+
 def plan_life(p: BT.Plan, tuning, life: Life, days: int, seed: int) -> Extra:
     T = days * DAY
     rng = np.random.default_rng([p.sim_seed, 41])
@@ -257,7 +291,9 @@ def plan_life(p: BT.Plan, tuning, life: Life, days: int, seed: int) -> Extra:
     pen = float(rng.choice(life.pen_step)) if mode == MDI else 0.0
     extra_miss = _u(rng, life.mdi_extra_miss) if mode == MDI else 0.0
     bol = np.zeros(T)
+    given = {}                                      # planned bolus minute -> the minute it was given
     for m in np.flatnonzero(p.boluses):
+        m_plan = int(m)
         dose = float(p.boluses[m]) * portion * carb_factor
         if mode == MDI:
             if rng.random() < extra_miss:
@@ -268,6 +304,9 @@ def plan_life(p: BT.Plan, tuning, life: Life, days: int, seed: int) -> Extra:
             m = m + int(rng.uniform(15, 60))
         if 0 <= m < T and dose > 0:
             bol[m] += dose
+            given[m_plan] = int(m)
+    if life.wizard_logging:
+        logged = wizard_logs(p, meals, logged, given, mode, life, T)
     la = np.zeros(T)
     if mode == MDI:
         need = p.sched * DAY                                     # U a day the schedule would have given

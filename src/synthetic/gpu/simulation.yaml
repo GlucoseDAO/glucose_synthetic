@@ -107,3 +107,8 @@ behaviour:
   diet_very_low_share: 0.0075
   meal_speed_log_sd: 0.0            # per-meal log-normal speed of the gut
   breakfast_speed: 1.0              # breakfast's gut speed against other meals
+  # carbs logged through the bolus calculator (ADDITIONS.md section 9); off reproduces grid 7
+  wizard_logging: false
+  wizard_share: {loop: 0.6, pump: 0.97, mdi: 0.45}    # bolused meals entered with the bolus, at its minute
+  late_log_share: {loop: 0.12, pump: 0.02, mdi: 0.2}  # meals logged alone that are entered late
+  late_log_minutes: [15.0, 90.0]

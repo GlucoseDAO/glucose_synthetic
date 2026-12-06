@@ -188,6 +188,42 @@ def summarise_events(per_person: list[list[tuple]], names) -> dict:
     return res
 
 
+def logging_events(bolus, carbs, bolus_min=1.0, window=12):
+    """Signed five-minute offsets, carb entry minus bolus, from each carb entry to the nearest bolus of ``bolus_min``
+    units or more within ``window`` steps (NaN where none), and for each such bolus whether a carb entry is within the
+    window. A record with no carbohydrate logged at all gives nothing (its carbs are missing, not zero)."""
+    carbs = np.nan_to_num(np.asarray(carbs, dtype=float))
+    if carbs.sum() <= 0:
+        return [], []
+    b = np.flatnonzero(np.nan_to_num(np.asarray(bolus, dtype=float)) >= bolus_min)
+    c = np.flatnonzero(carbs > 0)
+
+    def nearest(a, ref):
+        if len(ref) == 0:
+            return np.full(len(a), np.nan)
+        pos = np.searchsorted(ref, a)
+        lo, hi = ref[np.clip(pos - 1, 0, len(ref) - 1)], ref[np.clip(pos, 0, len(ref) - 1)]
+        d = np.where(np.abs(lo - a) <= np.abs(hi - a), lo - a, hi - a).astype(float)
+        d[np.abs(d) > window] = np.nan
+        return d
+    return list(-nearest(c, b)), list(~np.isnan(nearest(b, c)))
+
+
+def logging_summary(series) -> dict:
+    """How carbs are logged around boluses (R.185 of the forecasting repository): the share of carb entries at the
+    bolus's own step, with no bolus within an hour, and entered 15 minutes or more after it; the share of boluses with
+    carbs within an hour."""
+    off = [e for s in series for e in logging_events(s[1], s[2])[0]]
+    hit = [e for s in series for e in logging_events(s[1], s[2])[1]]
+    if not off:
+        return {"carb_entries": 0}
+    o = np.array(off, float)
+    return {"carb_entries": len(o), "at_bolus_step": round(float((o == 0).mean()), 4),
+            "no_bolus_within_1h": round(float(np.isnan(o).mean()), 4),
+            "entered_15min_or_more_after": round(float((o >= 3).mean()), 4),
+            "boluses_with_carbs_within_1h": round(float(np.mean(hit)), 4) if hit else None}
+
+
 def aimed(series) -> dict:
     """``series``: (glucose, bolus U per step, logged carbs g per step, basal U/h per step, mode) per person; mode is
     loop, pump, mdi or None. Corrections three ways: every person with no basal condition (``correction``), people a
@@ -211,6 +247,8 @@ def aimed(series) -> dict:
     res["low_carb_days"] = {"days": len(days), "share_under_130g": round(float(np.mean(days)), 4) if days else None}
     rise = [e for s in series for e in rises(s[0], s[2])]
     res["rises"] = {"events": len(rise), "share_with_logged_carbs": round(float(np.mean(rise)), 4) if rise else None}
+    res["logging"] = {"all": logging_summary(series),
+                      **{m: logging_summary([s for s in series if s[4] == m]) for m in ("loop", "pump", "mdi")}}
     blocks = [b for s in series for b in bound_blocks(s[0])]
     res["bound"] = {"blocks": len(blocks), "share_touching_40_or_400": round(float(np.mean(blocks)), 4) if blocks else None}
     return res
@@ -428,6 +466,12 @@ def arms_of(spec: str) -> dict:
         grid = getattr(CAL, spec.split(":")[1])
         return {k: ({**OFF, "rescue_gut": True, **{a: b for a, b in v.items() if a != "generator"}}, v.get("generator"))
                 for k, v in grid.items()}
+    if spec == "logging":
+        # carbs logged through the bolus calculator (section 9), on today's defaults (grid 7, rescue gut on)
+        base = {**OFF, "rescue_gut": True}
+        return {"grid7": (base, None), "wizard": ({**base, "wizard_logging": True}, None),
+                "wizard_no_late": ({**base, "wizard_logging": True,
+                                    "late_log_share": {BL.LOOP: 0.0, BL.PUMP: 0.0, BL.MDI: 0.0}}, None)}
     if spec == "meals":
         # meal composition, piece by piece, on today's defaults (grid 7, rescue gut on)
         base = {**OFF, "rescue_gut": True}

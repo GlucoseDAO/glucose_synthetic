@@ -244,3 +244,33 @@ def test_meal_composition_leaves_the_reference_meal_and_follows_its_rules():
     for c, f, p, k in ME.DIETS.values():
         assert np.isclose(c + f + p, 1.0) and 0 < k <= 1.0
     assert ME.DIETS["low"][3] < ME.DIETS["standard"][3] and ME.DIETS["low"][1] > ME.DIETS["standard"][1]
+
+
+def test_wizard_logging_enters_bolused_meals_at_their_bolus_and_off_keeps_the_logs():
+    """Off, the logs are the generator's. On with every bolused meal entered by the calculator and nothing late, each
+    logged gram sits on a minute where a bolus was given or on a meal's own minute, the eaten carbs, boluses and modes
+    do not move, and the logs land on the bolus minutes far more often than off."""
+    t = LC.tuning()
+    off = BL.Life.load(mdi_share_of_open=0.5)
+    on = dataclasses.replace(off, wizard_logging=True, wizard_share={0: 1.0, 1: 1.0, 2: 1.0},
+                             late_log_share={0: 0.0, 1: 0.0, 2: 0.0})
+    plans = [BT.plan(i, SEED, t, 3) for i in range(8)]
+    a = [BL.plan_life(p, t, off, 3, SEED) for p in plans]
+    b = [BL.plan_life(p, t, on, 3, SEED) for p in plans]
+    assert all(np.array_equal(x.meals, y.meals) and np.array_equal(x.boluses, y.boluses) and x.mode == y.mode
+               for x, y in zip(a, b))
+    at_bolus = lambda x: float(x.logged[x.boluses > 0].sum() / max(x.logged.sum(), 1e-9))  # noqa: E731
+    assert np.mean([at_bolus(y) for y in b]) > np.mean([at_bolus(x) for x in a]) + 0.3
+    for y in b:
+        ok = (y.boluses > 0) | (y.meals > 0)
+        assert float(y.logged[~ok].sum()) == 0.0
+
+
+def test_logging_summary_reads_a_made_up_record():
+    bolus = np.zeros(100); carbs = np.zeros(100)
+    bolus[[10, 40, 70]] = 2.0
+    carbs[[10, 44, 90]] = 30.0             # at the bolus, 20 minutes after one, and alone
+    s = AD.logging_summary([(None, bolus, carbs, None, "pump")])
+    assert s["carb_entries"] == 3 and s["at_bolus_step"] == pytest.approx(1 / 3, abs=1e-3)
+    assert s["no_bolus_within_1h"] == pytest.approx(1 / 3, abs=1e-3) and s["entered_15min_or_more_after"] == pytest.approx(1 / 3, abs=1e-3)
+    assert s["boluses_with_carbs_within_1h"] == pytest.approx(2 / 3, abs=1e-3)
