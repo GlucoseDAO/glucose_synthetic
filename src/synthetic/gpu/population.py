@@ -165,6 +165,9 @@ def generate(indices, args, device="cuda", dtype=torch.float32):
         pairs = list(ex.map(_plan, [(i, args.seed, args.days) for i in indices], chunksize=8))
     plans, extras = [p for p, _ in pairs], [x for _, x in pairs]
     life = BL.Life.load()
+    if any(x.meal_gut is not None for x in extras):
+        # The branch replays do not carry the per-minute meal-composition arrays yet; they would not replay.
+        raise NotImplementedError("meal composition is not supported by the counterfactual population yet")
     plans, extras = BL.fit_settings(plans, extras, life, device=device)
     branches = [choose_moments(p, x, i, args.seed, args.days, args.moments, args.random_moments)
                 for p, x, i in zip(plans, extras, indices)]

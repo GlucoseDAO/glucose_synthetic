@@ -104,7 +104,10 @@ records by delivery mode. `rescue_gut` sends the carbohydrate eaten for a low th
 glucose-drink fit of Dalla Man 2006, emptying thresholds fixed in grams) instead of the meal's. After the
 recalibration of 5 December the rescue gut is on by default and insulin types are off. `insulin_action` scales each
 person's insulin sensitivity (Vmx, kp3) and speed of action (p2u, ki), with meal doses following the body; it is off,
-because in correction windows with no carbohydrate eaten the bodies already match MetaboNet. With all three off the
+because in correction windows with no carbohydrate eaten the bodies already match MetaboNet. The meal-composition settings
+(`meal_composition`, `meal_fat_resistance`, `meal_protein_glucose`, `diet_types`, `meal_speed_log_sd`;
+`synthetic.gpu.meals`) give each meal fat and protein and each person a diet; all are off, and the counterfactual
+population refuses them until its branch replays carry the meal arrays. With all three off the
 simulator is the original model.
 
 **Illness, as it stands and as it changes next.** An illness is an occasion lasting 5 to 9 days, about 3 a year,

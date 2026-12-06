@@ -137,6 +137,35 @@ def rises(g, carbs):
     return out
 
 
+def meal_response(g, bolus, carbs):
+    """[minutes to the peak within 5 h, late rise: mean glucose 4 to 5 h on minus glucose 2 h on] for each logged
+    meal of 20 g or more with no other carbohydrate logged from an hour before to 5 hours after, and no bolus of
+    0.5 U or more from 30 minutes to 5 hours after it (the meal bolus itself is allowed)."""
+    g = np.asarray(g, dtype=float)
+    bolus, carbs = np.nan_to_num(np.asarray(bolus, dtype=float)), np.nan_to_num(np.asarray(carbs, dtype=float))
+    n, out = len(g), []
+    for i in np.flatnonzero(carbs >= 20):
+        if i < 12 or i + 61 > n or not np.isfinite(g[i]):
+            continue
+        if carbs[i - 12: i].sum() > 0 or carbs[i + 1: i + 61].sum() > 0 or (bolus[i + 6: i + 61] >= 0.5).any():
+            continue
+        w = g[i: i + 61]
+        if not _window_ok(w) or not np.isfinite(w[24]):
+            continue
+        out.append((float(np.nanargmax(w)) * 5.0, float(np.nanmean(w[48:61]) - w[24])))
+    return out
+
+
+def low_carb_days(carbs):
+    """[1 if under 130 g] for each whole day with any carbohydrate logged."""
+    c = np.nan_to_num(np.asarray(carbs, dtype=float))
+    d = c[: len(c) // 288 * 288].reshape(-1, 288).sum(1)
+    return [(float(x < 130),) for x in d if x > 0]
+
+
+MEAL = ("peak_min", "late_rise")
+
+
 CORRECTION = ("half_drop_min", "nadir_min", "drop_per_unit", "rise_before")
 LOW = ("back_to_70_min", "back_to_80_min", "glucose_30_min", "glucose_60_min", "highest_2h")
 
@@ -177,6 +206,9 @@ def aimed(series) -> dict:
         # simulator only: the fair corrections with every carbohydrate eaten counted, logged or not
         res["correction_fair_eaten"] = summarise_events(
             [correction_response(s[0], s[1], s[5], s[3]) for s in fair], CORRECTION)
+    res["meal"] = summarise_events([meal_response(s[0], s[1], s[2]) for s in series], MEAL)
+    days = [e for s in series for e in low_carb_days(s[2])]
+    res["low_carb_days"] = {"days": len(days), "share_under_130g": round(float(np.mean(days)), 4) if days else None}
     rise = [e for s in series for e in rises(s[0], s[2])]
     res["rises"] = {"events": len(rise), "share_with_logged_carbs": round(float(np.mean(rise)), 4) if rise else None}
     blocks = [b for s in series for b in bound_blocks(s[0])]
@@ -356,7 +388,7 @@ def simulate(plans, life, days, seed, workers, generator=None, device="cuda"):
 # Targets of the recalibration: the gate's medians, the fair correction, recovery from a low, and the bound.
 GATE_TARGETS = ("tir_70_180", "tbr_70", "tbr_54", "tar_250", "meal_rise")
 AIMED_TARGETS = (("correction_fair", "drop_per_unit"), ("correction_fair", "half_drop_min"),
-                 ("correction_fair", "rise_before"),
+                 ("correction_fair", "rise_before"), ("meal", "peak_min"),
                  ("low", "glucose_30_min"), ("low", "glucose_60_min"))
 
 
@@ -396,6 +428,22 @@ def arms_of(spec: str) -> dict:
         grid = getattr(CAL, spec.split(":")[1])
         return {k: ({**OFF, "rescue_gut": True, **{a: b for a, b in v.items() if a != "generator"}}, v.get("generator"))
                 for k, v in grid.items()}
+    if spec == "meals":
+        # meal composition, piece by piece, on today's defaults (grid 7, rescue gut on)
+        base = {**OFF, "rescue_gut": True}
+        comp = {"meal_composition": True}
+        div = {"diet_types": True, "meal_speed_log_sd": 0.2, "breakfast_speed": 1.2}
+        return {"grid7": (base, None), "composition": ({**base, **comp}, None),
+                "composition_fat_resistance": ({**base, **comp, "meal_fat_resistance": True}, None),
+                "composition_protein": ({**base, **comp, "meal_protein_glucose": True}, None),
+                "composition_diets_speed": ({**base, **comp, **div}, None),
+                "all": ({**base, **comp, **div, "meal_fat_resistance": True, "meal_protein_glucose": True}, None)}
+    if spec == "meals_carbref":
+        base = {**OFF, "rescue_gut": True}
+        comp = {"meal_composition": True, "meal_reference": "carbs"}
+        div = {"diet_types": True, "meal_speed_log_sd": 0.2, "breakfast_speed": 1.2}
+        return {"composition_carbref": ({**base, **comp}, None),
+                "all_carbref": ({**base, **comp, **div, "meal_fat_resistance": True, "meal_protein_glucose": True}, None)}
     if spec.startswith("action:"):
         # action:S1,S2:R1,R2[:SD[:MEAL]] -- insulin action scaled on today's defaults, no other addition
         _, ss, rs, *rest = spec.split(":")

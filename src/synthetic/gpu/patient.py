@@ -79,6 +79,8 @@ class Patients:
         for k in ("x", "last_qsto", "last_food", "last_cho", "eating", "planned"):
             setattr(c, k, getattr(self, k).clone())
         c.substeps = self.substeps
+        if hasattr(self, "base_meal"):
+            c.base_meal = {k: v.clone() for k, v in self.base_meal.items()}
         c.rescue_gut = self.rescue_gut
         c.tau = None if self.tau is None else self.tau.clone()
         if c.tau is not None:
@@ -98,6 +100,19 @@ class Patients:
         now = self.ubuf.gather(1, self.tau_i[:, None])[:, 0]
         before = self.ubuf.gather(1, (self.tau_i + 1)[:, None])[:, 0]
         return (1.0 - self.tau_w) * now + self.tau_w * before
+
+    def set_meal(self, gut: torch.Tensor, si: torch.Tensor, ra: torch.Tensor | None = None) -> None:
+        """Meal composition for this minute (docs/synthetic/ADDITIONS.md, section 7), called after ``set_varying``:
+        ``gut`` multiplies kmax and kmin (gastric emptying), ``si`` multiplies Vmx and kp3 (insulin sensitivity, the
+        late effect of fat), and ``ra`` is extra glucose appearing from protein, g per minute."""
+        if not hasattr(self, "base_meal"):
+            self.base_meal = {k: self.p[k].clone() for k in ("kmax", "kmin", "kp3")}
+        self.p["kmax"] = self.base_meal["kmax"] * gut
+        self.p["kmin"] = self.base_meal["kmin"] * gut
+        self.p["kp3"] = self.base_meal["kp3"] * si
+        self.p["Vmx"] = self.p["Vmx"] * si
+        if ra is not None:
+            self.p["ra_extra"] = ra * 1000.0 / self.p["BW"]
 
     def step(self, cho: torch.Tensor, insulin: torch.Tensor, rescue: torch.Tensor | None = None) -> None:
         """One minute. ``cho``: carbs announced this minute (g); ``insulin``: U/min; ``rescue``: rescue carbs taken
@@ -155,6 +170,8 @@ def rhs(x, d, u, dbar, p, dr=None):
     dx[1] = p["kmax"] * x[:, 0] - x[:, 1] * kgut
     dx[2] = kgut * x[:, 1] - p["kabs"] * x[:, 2]
     rat = p["f"] * p["kabs"] * x[:, 2] / p["BW"]
+    if "ra_extra" in p:
+        rat = rat + p["ra_extra"]
     if dr is not None:
         r = RESCUE_GUT
         qr = x[:, 13] + x[:, 14]

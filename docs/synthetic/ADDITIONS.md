@@ -17,12 +17,14 @@ with the same calibration, both on the realism gate and on its own aimed statist
 | Rescue gut | on | After recalibration (grid 7) it is closer to MetaboNet than the original on both seeds, and its rebound after a low matches the real one. |
 | Insulin types | off | Right per dose, but with the same calibration it is further from MetaboNet than the original, and corrections act more slowly than they already did; scaled insulin action does not change that (section 5). |
 | Logging and correction timing (behaviour) | off | More logging closes part of the correction gap but logs more carbohydrate a day than MetaboNet and explains more glucose rises than real records do; holding corrections while glucose rises flattens the rise before a correction without moving the drop per unit (section 6). |
+| Meal composition (fat and protein slow emptying) | off; on by the rule with the carbohydrate-proportional reference, pending the counterfactual population | With the Mayo reference scaled to the meal's carbohydrate it is slightly closer to MetaboNet on both seeds; with the reference by body weight it speeds most meals and is further (section 7). |
+| Fat's late insulin resistance, protein's late glucose, diet types | off | Each moves the late part of the meal curve towards the real one but costs the gate (fewer lows, more highs, a larger meal rise) without a recalibration (section 7). |
 | Scaled insulin action | off | In correction windows with no carbohydrate eaten the simulated drop per unit already matches MetaboNet's, so the bodies need no scaling for it; the logged-only gap comes from unlogged carbohydrate (section 5). |
 
 Sections 1 to 3 are the first measurement, at the calibration then in force (grid 6). Section 4 is the
 recalibration and the measurement that sets the defaults above. Section 5 is the insulin-action scaling and what the
 correction statistic turned out to measure. Section 6 is behaviour, not physiology: how much people log and when
-they correct.
+they correct. Section 7 is meal composition.
 
 ## How the measures are taken
 
@@ -493,6 +495,107 @@ spread, and it does not touch the drop per unit it was meant to; more logging fa
 `simulation.yaml` at grid 7's values. The logged-only drop per unit (20 against 38) is therefore still open; the next
 place to look is the coupling between a missed bolus and an unlogged meal, which the generator draws independently.
 
+## 7. Meal composition: fat, protein and diet (6 December 2026)
+
+**Why.** The gut model is driven by carbohydrate alone. Fat delays the rise, protein adds late glucose, fat lowers
+insulin sensitivity hours later, and people eat different diets
+([MEAL_COMPOSITION_EVIDENCE.md](MEAL_COMPOSITION_EVIDENCE.md): Smart 2013, Wolpert 2013, Bell 2020, Paterson 2016
+and 2019, Normand 2001, Faggionato 2026, Laxminarayan 2015, MI-OMM 2024, T1DEXI, Sweden 2025, FinnDiane 2019,
+Fisher 2023). The gut parameters were fitted on the Mayo meal (10 kcal/kg, 45 % carbohydrate, 40 % fat, 15 %
+protein), so a composition term must leave that meal unchanged.
+
+**Mechanisms** (`synthetic.gpu.meals`, each a setting of `simulation.yaml`, all off by default):
+
+1. `meal_composition`. Each meal gets fat F and protein P from its carbohydrate and the person's diet: energy is the
+   carbohydrate's 4 kcal/g over the diet's carbohydrate share, split by the diet's fat and protein shares (standard
+   45, 37 and 18 % of energy). Dinner is richer (fat and protein times 1.25, breakfast 0.8, snacks 0.9), and fat and
+   protein vary from meal to meal with a log-normal spread of 0.3, correlated 0.7. kmax and kmin are multiplied by
+   exp(−kF (F − F_ref) − kP (P − P_ref)), floored at 0.5, from the meal until the next one. kP is 0.004 per g. The
+   reference (`meal_reference`) is the Mayo meal either by body weight (0.44 and 0.37 g/kg, as proposed) or in
+   proportion to the meal's carbohydrate (31 g of fat and 26 g of protein per 79 g).
+2. `meal_fat_resistance`. Vmx and kp3 are multiplied by (1 − 0.0035 F) from 2 to 10 hours after a meal (Laxminarayan).
+3. `meal_protein_glucose`. 0.2 g of glucose per g of protein appears through a gamma kernel that starts 90 minutes
+   after the meal and peaks 4.5 hours after it, from 12.5 g of protein with carbohydrate, or 75 g alone (Paterson).
+   It enters plasma glucose appearance directly.
+4. `diet_types`, `meal_speed_log_sd`, `breakfast_speed`. 7 % of people eat low-carbohydrate (20 % of energy, 45 % of
+   the standard carbohydrate) and 0.75 % very low (8 %, 18 %); energy stays, so their meals carry more fat and
+   protein, and their meals, logs and meal doses shrink with the carbohydrate. Each meal's gut speed varies
+   log-normally (0.2) and breakfast is 1.2 times faster.
+
+The counterfactual population (`synthetic.gpu.population`) does not carry the per-minute meal arrays into its branch
+replays yet, and refuses to run with any of these on rather than write branches that would not replay.
+
+**Calibration check of kF** (Faggionato 2026: the share of a meal absorbed by 2 hours falls from 0.51 to 0.40 above
+20 g of fat, a ratio of 0.78). A 50 g meal through the ten adult templates' own guts, with 10 g against 35 g of fat and
+20 g of protein, medians:
+
+| kF per g | Absorbed by 2 h, 10 g fat | Absorbed by 2 h, 35 g fat | Ratio |
+|---|---|---|---|
+| 0.01 (proposed) | 0.68 | 0.60 | 0.88 |
+| 0.02 (used) | 0.80 | 0.60 | 0.75 |
+| 0.03 | 0.90 | 0.59 | 0.65 |
+
+kF = 0.01 gives only half the measured slowing, so the setting is 0.02. The absolute shares are higher than
+Faggionato's because the template guts are faster than his fitted ones (MI-OMM's kmax is 0.030 against the templates'
+about 0.04).
+
+**Aimed statistics, computed the same way on MetaboNet's fit people and the simulator.** After a logged meal of 20 g
+or more with no other carbohydrate logged from an hour before to 5 hours after and no bolus of 0.5 U or more from 30
+minutes to 5 hours after it (13,711 real meals of 98 people): the minutes to the peak, and the late rise, mean glucose
+4 to 5 hours on minus glucose 2 hours on. Real meals peak at 112.5 minutes (per person; pooled 110) and glucose at 4 to
+5 hours is level with 2 hours (−1.2 mg/dL); grid 7's simulated meals peak at 92.5 to 95 and fall 20 mg/dL from 2 to
+5 hours. The share of logged days under 130 g of carbohydrate is 41 % in MetaboNet against 47 % simulated, but real
+logs miss carbohydrate, so it does not bound the diet types.
+
+**With and without**, on grid 7 with the rescue gut, 1,000 people over 14 days; seed 20261201, seed 20261205 in
+brackets:
+
+| Measure | Real | Grid 7 | Composition, body-weight reference | + fat resistance | + protein glucose | + diets and meal speed | All, body-weight reference | Composition, carbohydrate reference | All, carbohydrate reference |
+|---|---|---|---|---|---|---|---|---|---|
+| Score | | 0.217 (0.226) | 0.237 (0.222) | 0.278 (0.264) | 0.232 (0.224) | 0.231 (0.237) | 0.291 (0.303) | **0.208 (0.205)** | 0.289 (0.307) |
+| Gate | | passed (passed) | passed (passed) | passed (passed) | passed (passed) | not passed (passed) | passed (passed) | passed (passed) | passed (passed) |
+| Meal peak, minutes | 112.5 | 92.5 (95) | 95 (100) | 95 (97.5) | 95 (100) | 100 (100) | 100 (100) | 95 (95) | 97.5 (97.5) |
+| Late rise, mg/dL | −1.2 | −20.6 (−20.3) | −28.7 (−27.4) | −23.8 (−22.5) | −25.2 (−23.7) | −29.0 (−27.2) | −20.6 (−19.3) | −19.3 (−19.0) | −12.7 (−11.8) |
+| Rise after a meal (gate) | 45.0 | 52.9 (52.2) | 60.9 (61.2) | 58.5 (58.9) | 59.9 (60.0) | 63.4 (62.5) | 60.5 (59.6) | 51.8 (51.2) | 50.5 (49.6) |
+| Time in range % | 69.7 | 69.0 (68.6) | 66.4 (66.8) | 65.6 (65.7) | 66.0 (66.3) | 66.4 (66.9) | 64.2 (64.6) | 68.0 (68.3) | 65.3 (64.8) |
+| Below 70 % | 2.3 | 2.3 (2.4) | 2.7 (2.8) | 1.8 (1.9) | 2.2 (2.3) | 2.8 (2.8) | 1.6 (1.5) | 2.2 (2.4) | 1.2 (1.2) |
+| Above 250 % | 5.7 | 5.2 (4.9) | 5.8 (5.7) | 6.3 (6.2) | 6.3 (6.1) | 6.1 (5.7) | 7.1 (6.7) | 5.1 (4.9) | 6.3 (6.0) |
+| Logged carbohydrate, g a day | 119 | 144 (147) | 148 (151) | 142 (146) | 145 (148) | 143 (145) | 136 (138) | 145 (148) | 135 (137) |
+| Logged days under 130 g | 0.41 | 0.47 (0.47) | 0.46 (0.46) | 0.47 (0.47) | 0.47 (0.46) | 0.48 (0.49) | 0.51 (0.51) | 0.47 (0.46) | 0.51 (0.51) |
+
+The columns from "+ fat resistance" to "+ diets" add one piece each to the body-weight composition.
+
+**Reading.**
+
+- **The reference decides the composition term.** The simulator's meals are lighter than the Mayo meal: a 50 g meal
+  carries about 18 g of fat, against 0.44 g/kg × 85 kg = 37 g for an average template adult. With the reference by
+  body weight almost every meal is therefore leaner than the reference and empties faster, which raises the meal rise
+  by 8 mg/dL, lowers time in range by 2.5 points and makes the late fall steeper. Scaled to the meal's carbohydrate,
+  the reference leaves a meal of the Mayo composition unchanged at any size, and only the meal-to-meal variation of
+  fat and protein and the richer dinners act: the score is closer to MetaboNet on both seeds (0.208 and 0.205 against
+  0.217 and 0.226), the gate passes, and the late rise moves slightly towards the real one.
+- **The late pieces work on the late curve and cost the gate.** Fat's late resistance and protein's late glucose
+  each flatten the late fall (by 3.5 to 5 mg/dL alone, by 6.5 to 7 together with the carbohydrate reference, to −12 against
+  a real −1), which is the direction the real records ask for. But raising late glucose without changing any dose
+  lowers time below 70 to 1.2 to 1.9 % (real 2.3) and raises time above 250, so the score worsens (0.26 to 0.31). They
+  would need a behaviour recalibration (people dosing for rich meals, as Wolpert and Bell measured) before they could
+  be judged on the gate.
+- **The meal peak stays early** (95 to 100 minutes against 112.5) in every arm: per-meal speed and composition move it
+  by at most 7.5 minutes.
+
+**Verdicts** (rule at the top of this file).
+
+- **Fat and protein slowing emptying, carbohydrate-proportional reference: qualifies, kept off by default for now.**
+  It is at least as close as grid 7 on the gate and on its aimed statistic on both seeds, but the margin is about the
+  seed spread, and the counterfactual population cannot replay it yet. Switch on (`meal_composition: true`,
+  `meal_reference: carbs`) once `synthetic.gpu.population` carries the meal arrays.
+- **The same with the body-weight reference: reject.** It speeds most simulated meals because they are lighter than
+  the Mayo meal, and moves every target away.
+- **Fat's late insulin resistance and protein's late glucose: keep off by default.** Right in direction on the late
+  curve, wrong on the gate without a matching change in dosing.
+- **Diet types and per-meal speed: keep off by default.** They fail the gate on one seed and move no aimed statistic
+  towards MetaboNet; the share of low-carbohydrate days cannot be checked against logs that miss carbohydrate.
+
 ## Supplement: the second seed of the first measurement
 
 Seed 20261205 draws a different 1,000 people and repeats every direction above. Original, insulin types, rescue
@@ -517,7 +620,8 @@ The full outputs, with every gate row and every aimed statistic, are beside this
 statistic existed), `ADDITIONS_GRID7_s20261201.json` (the grid) and `ADDITIONS_RECALIBRATED_s20261201.json` and
 `ADDITIONS_RECALIBRATED_s20261205.json` (section 4), and `ADDITIONS_ACTION_GRID_s20261201.json` and
 `ADDITIONS_ACTION_s20261201.json` / `ADDITIONS_ACTION_s20261205.json` (section 5), and
-`ADDITIONS_GRID8_s20261201.json` / `ADDITIONS_GRID8_s20261205.json` (section 6). They were written by:
+`ADDITIONS_GRID8_s20261201.json` / `ADDITIONS_GRID8_s20261205.json` (section 6), and
+`ADDITIONS_MEALS_s20261201.json` / `ADDITIONS_MEALS_s20261205.json` (section 7). They were written by:
 
 ```bash
 uv run python -m synthetic.gpu.additions --arms variants --units --people 1000 --days 14 --seed 20261201 \
@@ -527,6 +631,7 @@ uv run python -m synthetic.gpu.additions --arms final:GRID7:prebolus_rescue_noti
 uv run python -m synthetic.gpu.additions --arms action:1.5,2.0:2.0:0.0:1.0 ...      # and :0.5
 uv run python -m synthetic.gpu.additions --arms action_final:1.5:0.0:2.0:0.5 ...
 uv run python -m synthetic.gpu.additions --arms behaviour:GRID8 ...
+uv run python -m synthetic.gpu.additions --arms meals ...            # and --arms meals_carbref
 ```
 
 Grid and final arms are built on grid 6 (`GRID6_SETTING` in `synthetic.gpu.calibrate`) and name both additions, so

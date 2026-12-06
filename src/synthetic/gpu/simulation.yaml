@@ -93,3 +93,17 @@ behaviour:
   correction_wait_share: 0.0        # people who hold a correction while glucose rises or soon after a meal
   correction_wait_slope: 0.5        # mg/dL a minute over the last 15 minutes above which they hold it
   correction_after_meal_min: 0.0    # minutes after eating 10 g or more within which they hold it
+  # meal composition (ADDITIONS.md section 7, synthetic.gpu.meals); all off reproduces grid 7
+  meal_composition: false           # fat and protein per meal slow gastric emptying (kmax, kmin)
+  meal_kf: 0.02                     # per g of fat above the Mayo meal's 0.44 g/kg; 0.02 meets Faggionato's 2 h check
+  meal_kp: 0.004                    # per g of protein above 0.37 g/kg
+  meal_gut_floor: 0.5               # the composition factor never slows emptying below half
+  meal_reference: body_weight       # or carbs: the Mayo composition in proportion to the meal's carbohydrate
+  meal_fat_protein_log_sd: 0.3      # per-meal spread of fat and protein, correlated 0.7
+  meal_fat_resistance: false        # insulin sensitivity times (1 - 0.0035 per g of fat) 2 to 10 h after a meal
+  meal_protein_glucose: false       # 0.2 g glucose per g protein, onset 90 min, mode 4.5 h
+  diet_types: false                 # standard, low-carbohydrate and very-low diets
+  diet_low_share: 0.07
+  diet_very_low_share: 0.0075
+  meal_speed_log_sd: 0.0            # per-meal log-normal speed of the gut
+  breakfast_speed: 1.0              # breakfast's gut speed against other meals

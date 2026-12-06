@@ -77,6 +77,7 @@ import torch
 
 from synthetic.gpu import generator_behaviour as BT
 from synthetic.gpu import insulin as IN
+from synthetic.gpu import meals as ME
 from synthetic.gpu import patient as U
 from synthetic.generators import uva_padova as up
 
@@ -155,7 +156,21 @@ class Life:
     rescue_log_share: float = 0.5      # chance a rescue is logged
     correction_wait_share: float = 0.0  # people who hold a correction while glucose still rises or soon after a meal
     correction_wait_slope: float = 0.5  # mg/dL a minute over the last 15 minutes above which they hold it
-    correction_after_meal_min: float = 0.0  # minutes after eating 10 g or more within which they hold it   # 1: meal doses scaled fully by the template's over the body's correction factor
+    correction_after_meal_min: float = 0.0  # minutes after eating 10 g or more within which they hold it
+    # Meal composition (docs/synthetic/ADDITIONS.md, section 7; synthetic.gpu.meals); all off reproduces grid 7.
+    meal_composition: bool = False
+    meal_kf: float = 0.02               # per g of fat above the Mayo meal's
+    meal_kp: float = 0.004              # per g of protein
+    meal_gut_floor: float = 0.5
+    meal_reference: str = "body_weight"  # or "carbs": the Mayo composition in proportion to the meal's carbohydrate
+    meal_fat_protein_log_sd: float = 0.3  # per-meal spread of fat and protein, correlated 0.7
+    meal_fat_resistance: bool = False
+    meal_protein_glucose: bool = False
+    diet_types: bool = False
+    diet_low_share: float = 0.07
+    diet_very_low_share: float = 0.0075
+    meal_speed_log_sd: float = 0.0      # per-meal log-normal speed of the gut
+    breakfast_speed: float = 1.0   # 1: meal doses scaled fully by the template's over the body's correction factor
 
     @classmethod
     def load(cls, path: Path | None = None, **overrides) -> "Life":
@@ -199,6 +214,11 @@ class Extra:
     params: np.ndarray = None        # the body with its insulin type's absorption rates (None: the plan's own)
     tau: float = 0.0                 # minutes of absorption delay
     waits: bool = False              # holds corrections while glucose rises or soon after a meal
+    diet: str = "standard"
+    meal_gut: np.ndarray = None      # (T,) per-minute meal-composition arrays, None when off
+    meal_si: np.ndarray = None
+    meal_ra: np.ndarray = None
+    meal_table: np.ndarray = None    # (meals, 4): minute, carbohydrate, fat, protein
     base_params: np.ndarray = None   # the body before its insulin action was scaled (None: no scaling)
     action: tuple = (1.0, 1.0)       # insulin sensitivity and speed multipliers
 
@@ -227,14 +247,18 @@ def plan_life(p: BT.Plan, tuning, life: Life, days: int, seed: int) -> Extra:
     # Portions follow energy need, which grows with body weight to the power 0.75 (the generator gives a child an
     # adult's portions: a median largest meal of 2.5 g/kg against 1.0 for adults, and 59 % of children above 400).
     portion = float(np.clip((float(p.params[0]) / life.portion_ref_kg) ** 0.75, 0.35, 1.3))
-    meals, logged = p.meals * portion, p.logged * portion
+    diet = "standard"
+    if life.diet_types:
+        diet = ME.draw_diet(np.random.default_rng([p.sim_seed, 67]), life.diet_low_share, life.diet_very_low_share)
+    carb_factor = ME.DIETS[diet][3]
+    meals, logged = p.meals * portion * carb_factor, p.logged * portion * carb_factor
     # Late meal boluses, for everyone.
     late_share = _u(rng, life.late_bolus_share)
     pen = float(rng.choice(life.pen_step)) if mode == MDI else 0.0
     extra_miss = _u(rng, life.mdi_extra_miss) if mode == MDI else 0.0
     bol = np.zeros(T)
     for m in np.flatnonzero(p.boluses):
-        dose = float(p.boluses[m]) * portion
+        dose = float(p.boluses[m]) * portion * carb_factor
         if mode == MDI:
             if rng.random() < extra_miss:
                 continue
@@ -303,7 +327,12 @@ def plan_life(p: BT.Plan, tuning, life: Life, days: int, seed: int) -> Extra:
         base = body if body is not None else p.params
         body = IN.apply_action(base, *action)
     waits = bool(np.random.default_rng([p.sim_seed, 61]).random() < life.correction_wait_share)
-    return Extra(waits=waits, insulin_type=kind, params=body, tau=tau, base_params=base, action=action, meals=meals, logged=logged, notice=_u(rng, life.low_notice), asleep=asleep, prebed=prebed, gap=float(life.correction_gap_min[mode]), wake_low=_u(rng, life.wake_on_low[mode]), wake_high=_u(rng, life.wake_on_high),
+    mg = msi = mra = mtab = None
+    if (life.meal_composition or life.meal_fat_resistance or life.meal_protein_glucose or life.diet_types
+            or life.meal_speed_log_sd > 0):
+        mg, msi, mra, mtab = ME.plan_meals(meals, float(p.params[0]), life, np.random.default_rng([p.sim_seed, 71]),
+                                           diet)
+    return Extra(diet=diet, meal_gut=mg, meal_si=msi, meal_ra=mra, meal_table=mtab, waits=waits, insulin_type=kind, params=body, tau=tau, base_params=base, action=action, meals=meals, logged=logged, notice=_u(rng, life.low_notice), asleep=asleep, prebed=prebed, gap=float(life.correction_gap_min[mode]), wake_low=_u(rng, life.wake_on_low[mode]), wake_high=_u(rng, life.wake_on_high),
                  mode=mode, la=la, boluses=bol, site_eff=site_eff, site_start=site_start, loop_on=loop_on,
                  checks_p=checks / (DAY / STEP), stack=_u(rng, life.stack[mode]), pen=pen,
                  rescue_g=float(np.clip(_u(rng, life.rescue_g_per_kg) * float(p.params[0]), 8.0, 35.0)), u=rng.random((T // STEP, 6)))
@@ -405,6 +434,12 @@ class LifeBatch(BT.Batch):
         self.cf = t([x.cf for x in extras])
         self.meals, self.logged = t([x.meals for x in extras]), t([x.logged for x in extras])
         self.la_cpu = np.stack([x.la for x in extras]).astype(np.float32)
+        self.meal_on = any(x.meal_gut is not None for x in extras)
+        if self.meal_on:
+            T = days * DAY
+            one = np.ones(T, np.float32)
+            self.meal_cpu = [np.stack([(getattr(x, k) if getattr(x, k) is not None else (one if k != "meal_ra" else 0 * one))
+                                       for x in extras]).astype(np.float32) for k in ("meal_gut", "meal_si", "meal_ra")]
         self.eff_cpu = np.stack([x.site_eff for x in extras]).astype(np.float32)
         self.start_cpu = np.stack([x.site_start for x in extras])
         self.loop_on = torch.as_tensor(np.stack([x.loop_on for x in extras]), device=device)
@@ -527,6 +562,11 @@ class LifeBatch(BT.Batch):
             mult, bout, la, eff, starts = (c[:, minute % DAY] for c in chunk)
             set_ok = set_ok & ~starts
             self.pts.set_varying(mult)
+            if self.meal_on:
+                if minute % DAY == 0:
+                    mchunk = [torch.as_tensor(a[:, minute:minute + DAY], device=dev, dtype=dt) for a in self.meal_cpu]
+                g_, s_, r_ = (c[:, minute % DAY] for c in mchunk)
+                self.pts.set_meal(g_, s_, r_)
             eff = torch.where(set_ok, torch.ones_like(eff), eff)
             delivered = torch.where(bout & pump, zero, rate)
             bolus = self.pend[:, minute]

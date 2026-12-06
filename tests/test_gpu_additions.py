@@ -219,3 +219,28 @@ def test_people_with_scaled_action_run_with_titrated_meal_doses():
     assert np.allclose(batch.pts.p["Vmx"].numpy(), [x.params[vmx] for x in b])   # the scaled bodies are simulated
     out = batch.run()
     assert torch.isfinite(out["gsub"]).all() and float(out["ins"].min()) >= 0.0
+
+
+def test_meal_composition_leaves_the_reference_meal_and_follows_its_rules():
+    """The Mayo meal keeps the template gut; fat slows it; fat lowers sensitivity from 2 h; protein adds late
+    glucose only past its thresholds; diets scale carbohydrate and keep energy."""
+    from synthetic.gpu import meals as ME
+    life = dataclasses.replace(BL.Life.load(), meal_composition=True, meal_fat_resistance=True,
+                               meal_protein_glucose=True, meal_fat_protein_log_sd=0.0)
+    bw = 70.0
+    T = 1440
+    meals = np.zeros(T)
+    meals[480] = 0.45 * 10 * bw / 4      # a Mayo-sized standard breakfast: 10 kcal/kg, 45 % carbohydrate
+    gut, si, ra, table = ME.plan_meals(meals, bw, life, np.random.default_rng(0), "standard")
+    fat, prot = table[0, 2], table[0, 3]
+    assert np.isclose(gut[480], max(np.exp(-life.meal_kf * (fat - ME.F_REF * bw) - life.meal_kp * (prot - ME.P_REF * bw)),
+                                    life.meal_gut_floor))
+    assert si[480 + 100] == 1.0 and np.isclose(si[480 + 200], 1 - 0.0035 * fat) and si[480 + 700] == 1.0
+    assert ra[:480 + 90].sum() == 0 and np.isclose(ra.sum(), 0.2 * prot, rtol=1e-6)
+    assert np.argmax(ra) - 480 == 270
+    small = np.zeros(T)
+    small[480] = 5.0                        # 5 g of carbohydrate brings under 12.5 g of protein
+    assert ME.plan_meals(small, bw, life, np.random.default_rng(0), "standard")[2].sum() == 0
+    for c, f, p, k in ME.DIETS.values():
+        assert np.isclose(c + f + p, 1.0) and 0 < k <= 1.0
+    assert ME.DIETS["low"][3] < ME.DIETS["standard"][3] and ME.DIETS["low"][1] > ME.DIETS["standard"][1]
