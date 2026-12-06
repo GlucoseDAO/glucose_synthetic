@@ -24,7 +24,8 @@ with the same calibration, both on the realism gate and on its own aimed statist
 Sections 1 to 3 are the first measurement, at the calibration then in force (grid 6). Section 4 is the
 recalibration and the measurement that sets the defaults above. Section 5 is the insulin-action scaling and what the
 correction statistic turned out to measure. Section 6 is behaviour, not physiology: how much people log and when
-they correct. Section 7 is meal composition.
+they correct. Section 7 is meal composition. Section 8 adds a measure the gate lacks: how hard the population is
+to forecast for a model trained on real data.
 
 ## How the measures are taken
 
@@ -595,6 +596,33 @@ The columns from "+ fat resistance" to "+ diets" add one piece each to the body-
   curve, wrong on the gate without a matching change in dosing.
 - **Diet types and per-meal speed: keep off by default.** They fail the gate on one seed and move no aimed statistic
   towards MetaboNet; the share of low-carbohydrate days cannot be checked against logs that miss carbohydrate.
+
+## 8. Forecastability: what the realism gate does not see (6 December 2026)
+
+**A population can pass the gate better and still be too easy to forecast.** The second counterfactual population,
+built with grid 7 and the rescue gut on (20,000 people over 90 days, seed 20261206), sits closer to MetaboNet on the
+gate's statistics than the first (grid 6, no rescue gut). Yet a forecaster trained only on real data finds it
+easier, not harder: Timestral-28M zero-shot, untouched, on the same held-out templates (600 people, 4,800 origins
+each), mean MARD over 30 to 120 minutes:
+
+| Data | Timestral, 72 h context | Timestral, 24 h | Holding the last reading |
+|---|---|---|---|
+| Real: full corrected iLet | 21.74 | 22.96 | 27.77 |
+| Real: MetaboNet validation | 20.96 | 21.71 | 25.58 |
+| First population (grid 6) | 18.26 | 19.60 | 24.45 |
+| Second population (grid 7 + rescue gut) | 17.18 | 18.38 | 21.85 |
+
+The gap to real iLet grows from 3.5 to 4.6 MARD. The second population is smoother: on 300 people from each, the
+coefficient of variation is 0.34 against 0.36, the spread of the one-hour change 37 against 40 mg/dL, and 201 g of
+carbohydrate a day against 231. The gate compares distributions (time in range, lows, highs, the rise after a meal);
+none of its measures says how much of the next two hours is unpredictable from the past.
+
+**Consequence.** Forecastability by a real-data model is now a measure of every addition, read beside the gate:
+Timestral-28M's MARD on the population against real iLet's, nearer being better. It is computed by
+`scripts/counterfactual/timestral_zeroshot.py` in the forecasting repository (the run is R.182c there). The likely
+sources of real unpredictability that the simulator under-represents are unlogged and mistimed meals, exercise,
+sensor artefacts and day-to-day changes in insulin sensitivity; each is a candidate addition, to be judged by this
+measure as well as the gate.
 
 ## Supplement: the second seed of the first measurement
 
